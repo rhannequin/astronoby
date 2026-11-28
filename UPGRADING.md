@@ -151,6 +151,19 @@ Astronoby::Topocentric.build_from_astrometric(
 )
 ```
 
+### Star velocities are relative to the Earth
+
+The astrometric, apparent and topocentric velocities of deep-sky objects with
+proper motion, parallax and radial velocity were the Earth's velocity minus the
+star's. They are now the star's velocity minus the Earth's, like those of solar
+system bodies, so they change sign. `StellarPropagation#velocity_vector`
+changes sign as well when given `earth_geometric:`. Code that negated these
+velocities to make up for it should stop doing so.
+
+With an ephemeris, the velocities of deep-sky objects given only coordinates
+are now the opposite of the Earth's velocity instead of zero. Positions do not
+change.
+
 ## Upgrading from 0.11.1 to 0.12.0
 
 ### Refraction has changed near the horizon

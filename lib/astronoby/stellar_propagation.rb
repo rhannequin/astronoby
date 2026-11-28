@@ -2,6 +2,11 @@
 
 module Astronoby
   class StellarPropagation
+    LIGHT_SPEED = Velocity.light_speed.aupd
+    MAX_RELATIVISTIC_ITERATIONS = 100
+    MINIMUM_PARALLAX_MILLIARCSECONDS = 1e-4
+    MAXIMUM_SPEED_RATIO = 0.5
+
     # @return [Astronoby::Vector] Propagated position vector of
     #   Astronoby::Distance components
     def self.position_for(**kwargs)
@@ -57,7 +62,7 @@ module Astronoby
     def position
       @position ||= Distance.vector_from_meters(
         initial_position_vector +
-        tangential_velocity.map(&:mps) * time_elapsed_seconds
+        space_velocity.map(&:mps) * time_elapsed_seconds
       )
     end
 
@@ -66,9 +71,9 @@ module Astronoby
     #   geometric frame is given
     def velocity_vector
       @velocity_vector ||= if @earth_geometric
-        tangential_velocity - @earth_geometric.velocity
+        space_velocity - @earth_geometric.velocity
       else
-        tangential_velocity
+        space_velocity
       end
     end
 
@@ -94,15 +99,13 @@ module Astronoby
     # @return [Astronoby::Vector<Astronoby::Velocity>] velocity of the star
     #   relative to the solar system barycentre
     def barycentric_velocity
-      tangential_velocity
+      space_velocity
     end
 
     private
 
     def distance
-      @distance ||= Distance.from_parsecs(
-        1 / (@parallax.degrees * Constants::ARCSECONDS_PER_DEGREE)
-      )
+      @distance ||= Distance.from_parsecs(1000.0 / parallax_milliarcseconds)
     end
 
     def unit_position_vector
@@ -113,53 +116,88 @@ module Astronoby
       ]
     end
 
-    def right_ascension_unit_vector
-      @right_ascension_unit_vector ||= Vector[
-        -@right_ascension.sin,
-        @right_ascension.cos,
-        0.0
-      ]
-    end
-
-    def declination_unit_vector
-      @declination_unit_vector ||= Vector[
-        -@right_ascension.cos * @declination.sin,
-        -@right_ascension.sin * @declination.sin,
-        @declination.cos
-      ]
-    end
-
     def initial_position_vector
       @initial_position_vector ||= unit_position_vector * distance.meters
     end
 
-    def tangential_velocity
-      @tangential_velocity ||= begin
-        # Doppler factor for light travel time correction
-        k = 1.0 / (1.0 - @radial_velocity.kmps / Velocity.light_speed.kmps)
+    def space_velocity
+      @space_velocity ||= inertial_space_velocity
+    end
 
-        proper_motion_ra_component =
-          @proper_motion_ra.mas_per_year / (
-            @parallax.degree_milliarcseconds * Constants::DAYS_PER_JULIAN_YEAR
-          ) * k
-        proper_motion_dec_component =
-          @proper_motion_dec.mas_per_year / (
-            @parallax.degree_milliarcseconds * Constants::DAYS_PER_JULIAN_YEAR
-          ) * k
-        radial_velocity_component = Velocity
-          .from_kmps(@radial_velocity.kmps * k)
-
-        Velocity.vector_from_astronomical_units_per_day([
-          -proper_motion_ra_component * @right_ascension.sin -
-            proper_motion_dec_component * @declination.sin * @right_ascension.cos +
-            radial_velocity_component.aupd * @declination.cos * @right_ascension.cos,
-          proper_motion_ra_component * @right_ascension.cos -
-            proper_motion_dec_component * @declination.sin * @right_ascension.sin +
-            radial_velocity_component.aupd * @declination.cos * @right_ascension.sin,
-          proper_motion_dec_component * @declination.cos +
-            radial_velocity_component.aupd * @declination.sin
-        ])
+    def inertial_space_velocity
+      right_ascension_speed = proper_motion_speed(@proper_motion_ra)
+      declination_speed = proper_motion_speed(@proper_motion_dec)
+      radial_beta = @radial_velocity.aupd / LIGHT_SPEED
+      transverse_beta = Math.sqrt(
+        right_ascension_speed**2 + declination_speed**2
+      ) / LIGHT_SPEED
+      if Math.sqrt(radial_beta**2 + transverse_beta**2) > MAXIMUM_SPEED_RATIO
+        return Velocity.vector_from_mps([0.0, 0.0, 0.0])
       end
+
+      doppler, correction = relativistic_terms(radial_beta, transverse_beta)
+      right_ascension_speed *= doppler
+      declination_speed *= doppler
+      radial_speed = LIGHT_SPEED * (doppler * radial_beta + correction)
+      sin_ra = @right_ascension.sin
+      cos_ra = @right_ascension.cos
+      sin_dec = @declination.sin
+      cos_dec = @declination.cos
+
+      Velocity.vector_from_astronomical_units_per_day([
+        -right_ascension_speed * sin_ra -
+          declination_speed * sin_dec * cos_ra +
+          radial_speed * cos_dec * cos_ra,
+        right_ascension_speed * cos_ra -
+          declination_speed * sin_dec * sin_ra +
+          radial_speed * cos_dec * sin_ra,
+        declination_speed * cos_dec + radial_speed * sin_dec
+      ])
+    end
+
+    def parallax_milliarcseconds
+      @parallax_milliarcseconds ||= [
+        @parallax.degree_milliarcseconds,
+        MINIMUM_PARALLAX_MILLIARCSECONDS
+      ].max
+    end
+
+    def proper_motion_speed(proper_motion)
+      proper_motion.mas_per_year / (
+        parallax_milliarcseconds * Constants::DAYS_PER_JULIAN_YEAR
+      )
+    end
+
+    def relativistic_terms(radial_beta, transverse_beta)
+      observed_radial_beta = radial_beta
+      observed_transverse_beta = transverse_beta
+      doppler = correction = 0.0
+      previous_doppler = previous_correction = 0.0
+      previous_doppler_step = previous_correction_step = 0.0
+
+      MAX_RELATIVISTIC_ITERATIONS.times do |iteration|
+        doppler = 1.0 + observed_radial_beta
+        beta_squared =
+          observed_radial_beta**2 + observed_transverse_beta**2
+        correction = -beta_squared / (Math.sqrt(1.0 - beta_squared) + 1.0)
+        observed_radial_beta = doppler * radial_beta + correction
+        observed_transverse_beta = doppler * transverse_beta
+
+        if iteration > 0
+          doppler_step = (doppler - previous_doppler).abs
+          correction_step = (correction - previous_correction).abs
+          break if iteration > 1 &&
+            doppler_step >= previous_doppler_step &&
+            correction_step >= previous_correction_step
+          previous_doppler_step = doppler_step
+          previous_correction_step = correction_step
+        end
+
+        previous_doppler = doppler
+        previous_correction = correction
+      end
+
+      [doppler, correction]
     end
 
     def time_elapsed_seconds

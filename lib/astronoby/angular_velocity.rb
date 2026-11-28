@@ -21,9 +21,9 @@ module Astronoby
       # @param mas_per_year [Numeric] the angular velocity in mas/yr
       # @return [Astronoby::AngularVelocity] a new AngularVelocity
       def from_milliarcseconds_per_year(mas_per_year)
-        angle = Angle.from_degree_arcseconds(mas_per_year / 1000.0)
-        radians_per_second = angle.radians / Constants::SECONDS_PER_JULIAN_YEAR
-        new(radians_per_second)
+        degrees_per_year = mas_per_year / Constants::MILLIARCSECONDS_PER_DEGREE
+        radians_per_year = degrees_per_year / Constants::PI_IN_DEGREES * Math::PI
+        new(radians_per_year / Constants::SECONDS_PER_JULIAN_YEAR)
       end
     end
 
@@ -39,8 +39,9 @@ module Astronoby
 
     # @return [Float] the angular velocity in milliarcseconds per year
     def milliarcseconds_per_year
-      angle = Angle.from_radians(@radians_per_second)
-      angle.degree_milliarcseconds * Constants::SECONDS_PER_JULIAN_YEAR
+      radians_per_year = @radians_per_second * Constants::SECONDS_PER_JULIAN_YEAR
+      radians_per_year * Constants::PI_IN_DEGREES / Math::PI *
+        Constants::MILLIARCSECONDS_PER_DEGREE
     end
     alias_method :mas_per_year, :milliarcseconds_per_year
 
