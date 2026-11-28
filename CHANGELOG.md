@@ -163,7 +163,8 @@ will be removed in 0.14.0 ([#350]):
   from `HorizontalTransformation` move by up to 0.32″ ([#353])
 * The astrometric, apparent and topocentric velocities of deep-sky objects
   with proper motion, parallax and radial velocity, and
-  `StellarPropagation#velocity_vector` with an Earth frame, change sign ([#354])
+  `StellarPropagation#velocity_vector` with an Earth frame, change sign
+  ([#354])
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334
