@@ -70,12 +70,13 @@ _If you are upgrading: please see [UPGRADING.md]._
   -190.78 mas/yr. Stars with a negative proper motion were propagated with
   that error, by up to 0.03″ over a few decades for Aldebaran and Arcturus.
   The propagated positions now agree with ERFA's `starpm` to 0.0015″
+  ([#355])
 * The space velocity of a star now applies the relativistic terms of ERFA's
   `starpv` (Stumpff, 1985), and agrees with it to 1 mm/s. Its radial part
   changes by v²/2c, 6 m/s for Aldebaran. Like `starpv`, a parallax below
   1e-7″ is taken as 1e-7″, so a zero or negative parallax no longer gives an
   infinite distance or a star on the opposite side of the sky, and a velocity
-  faster than half the speed of light is set to zero
+  faster than half the speed of light is set to zero ([#355])
 
 ### Features
 
@@ -182,7 +183,7 @@ will be removed in 0.14.0 ([#350]):
 * Propagated positions of stars with a negative proper motion move by up to
   0.03″ over a few decades, and `AngularVelocity#milliarcseconds_per_year`
   returns different values for negative angular velocities and for those
-  beyond a full turn per second
+  beyond a full turn per second ([#355])
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334
@@ -194,6 +195,7 @@ will be removed in 0.14.0 ([#350]):
 [#351]: https://github.com/rhannequin/astronoby/pull/351
 [#353]: https://github.com/rhannequin/astronoby/pull/353
 [#354]: https://github.com/rhannequin/astronoby/pull/354
+[#355]: https://github.com/rhannequin/astronoby/pull/355
 
 ## 0.12.0 - 2026-11-24
 
