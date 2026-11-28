@@ -8,8 +8,9 @@ module Astronoby
       new(**kwargs).position
     end
 
-    # @return [Astronoby::Vector] Propagated position vector of
-    #   Astronoby::Velocity components
+    # @return [Astronoby::Vector<Astronoby::Velocity>] velocity of the star
+    #   relative to the Earth, or to the solar system barycentre when no Earth
+    #   geometric frame is given
     def self.velocity_vector_for(**kwargs)
       new(**kwargs).velocity_vector
     end
