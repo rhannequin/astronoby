@@ -62,7 +62,7 @@ _If you are upgrading: please see [UPGRADING.md]._
   velocity was the Earth's velocity minus the star's, the reverse of Solar
   System bodies. Its astrometric, apparent and topocentric velocities, and
   `StellarPropagation#velocity_vector` with an Earth frame, now are the star's
-  velocity minus the Earth's. Positions do not change
+  velocity minus the Earth's. Positions do not change ([#354])
 
 ### Features
 
@@ -163,7 +163,7 @@ will be removed in 0.14.0 ([#350]):
   from `HorizontalTransformation` move by up to 0.32″ ([#353])
 * The astrometric, apparent and topocentric velocities of deep-sky objects
   with proper motion, parallax and radial velocity, and
-  `StellarPropagation#velocity_vector` with an Earth frame, change sign
+  `StellarPropagation#velocity_vector` with an Earth frame, change sign ([#354])
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334
@@ -174,6 +174,7 @@ will be removed in 0.14.0 ([#350]):
 [#350]: https://github.com/rhannequin/astronoby/pull/350
 [#351]: https://github.com/rhannequin/astronoby/pull/351
 [#353]: https://github.com/rhannequin/astronoby/pull/353
+[#354]: https://github.com/rhannequin/astronoby/pull/354
 
 ## 0.12.0 - 2026-11-24
 
