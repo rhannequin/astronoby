@@ -34,6 +34,32 @@ RSpec.describe Astronoby::Angle do
       expect(described_class.from_radians(Math::PI / 2).radians)
         .to eq Math::PI / 2
     end
+
+    it "keeps tiny negative angles exact" do
+      expect(described_class.from_radians(-7.68e-16).radians).to eq(-7.68e-16)
+
+      expect(described_class.from_radians(-1e-16).radians).to eq(-1e-16)
+    end
+
+    it "keeps negative angles inside a full circle unchanged" do
+      expect(described_class.from_radians(-0.5).radians).to eq(-0.5)
+
+      expect(described_class.from_radians(-6.28).radians).to eq(-6.28)
+    end
+
+    it "normalizes angles just below minus a full circle" do
+      expect(described_class.from_radians(-7.0).radians)
+        .to eq(-7.0 + 2 * Math::PI)
+
+      expect(described_class.from_radians(-2 * Math::PI - 1e-10).radians)
+        .to eq(-2 * Math::PI - 1e-10 + 2 * Math::PI)
+    end
+
+    it "returns zero for minus a full circle" do
+      radians = described_class.from_radians(-2 * Math::PI).radians
+
+      expect(radians).to eq 0
+    end
   end
 
   describe "::from_degrees" do
@@ -67,6 +93,12 @@ RSpec.describe Astronoby::Angle do
         .to eq(1)
       expect(described_class.from_degree_arcseconds(-1299600).degrees.round(10))
         .to eq(-1)
+    end
+
+    it "keeps tiny negative values exact" do
+      angle = described_class.from_degree_arcseconds(-0.005)
+
+      expect(angle.degree_milliarcseconds).to be_within(1e-12).of(-5)
     end
   end
 
@@ -436,7 +468,7 @@ RSpec.describe Astronoby::Angle do
         it "properly formats the angle" do
           angle = described_class.from_degrees(-10.2958)
 
-          expect(angle.str(:dms)).to eq "-10° 17′ 44.88″"
+          expect(angle.str(:dms)).to eq "-10° 17′ 44.8799″"
         end
       end
     end

@@ -205,7 +205,7 @@ RSpec.describe Astronoby::Uranus do
       # Note: mean of date distance doesn't really make sense
       # Prefer astrometric.distance
       expect(mean_of_date.distance.au)
-        .to eq(20.293369138548616)
+        .to eq(20.29336913854862)
       # IMCCE: 20.293372246358
     end
 

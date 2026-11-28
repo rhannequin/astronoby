@@ -206,7 +206,7 @@ RSpec.describe Astronoby::Instant do
     it "returns the Local Mean Sidereal Time" do
       instant = described_class.from_time(Time.utc(2025, 1, 1))
       longitude = Astronoby::Angle.from_degrees(-74.0060)
-      expect(instant.lmst(longitude: longitude)).to eq(1.7929164146953225)
+      expect(instant.lmst(longitude: longitude)).to eq(1.7929164146953216)
       # Skyfield: 1.792916402585679
     end
   end
@@ -216,7 +216,7 @@ RSpec.describe Astronoby::Instant do
       instant = described_class.from_time(Time.utc(2025, 1, 1))
       longitude = Astronoby::Angle.from_degrees(-74.0060)
 
-      expect(instant.last(longitude: longitude)).to eq(1.792919779598872)
+      expect(instant.last(longitude: longitude)).to eq(1.7929197795988712)
       # Skyfield: 1.792919759521983
     end
   end

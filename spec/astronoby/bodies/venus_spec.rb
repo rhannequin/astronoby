@@ -205,7 +205,7 @@ RSpec.describe Astronoby::Venus do
       # Note: mean of date distance doesn't really make sense
       # Prefer astrometric.distance
       expect(mean_of_date.distance.au)
-        .to eq(0.5225487824882615)
+        .to eq(0.5225487824882614)
       # IMCCE: 0.522548778247
     end
 

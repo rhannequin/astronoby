@@ -205,7 +205,7 @@ RSpec.describe Astronoby::Jupiter do
       # Note: mean of date distance doesn't really make sense
       # Prefer astrometric.distance
       expect(mean_of_date.distance.au)
-        .to eq(5.847671735829429)
+        .to eq(5.84767173582943)
       # IMCCE: 5.847671760041
     end
 
@@ -274,7 +274,7 @@ RSpec.describe Astronoby::Jupiter do
       # Note: apparent distance doesn't really make sense
       # Prefer astrometric.distance
       expect(apparent.distance.au)
-        .to eq(5.847693005504722)
+        .to eq(5.8476930055047225)
       # IMCCE:    5.847693029715
       # Skyfield: 5.847693005684232
     end

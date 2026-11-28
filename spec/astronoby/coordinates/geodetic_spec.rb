@@ -16,7 +16,7 @@ RSpec.describe Astronoby::Coordinates::Geodetic do
       # Astropy: 37.175999999999988
 
       expect(geodetic.longitude.degrees)
-        .to eq(-3.5880000000000107)
+        .to eq(-3.5880000000000245)
       # PROJ:    -3.588000000000025
       # Astropy: -3.588000000000022
 
@@ -59,7 +59,7 @@ RSpec.describe Astronoby::Coordinates::Geodetic do
 
       geodetic = described_class.from_ecef(ecef)
 
-      expect(geodetic.latitude.degrees).to eq(-33.924900000000015)
+      expect(geodetic.latitude.degrees).to eq(-33.9249)
       # PROJ:    -33.924899999999994
       # Astropy: -33.924900000000001
 
