@@ -58,6 +58,12 @@ _If you are upgrading: please see [UPGRADING.md]._
   planets agree to a few milliarcseconds, and the Moon no longer rises and
   sets 0.1 to 0.3 s early. Deep-sky objects without an ephemeris and
   `HorizontalTransformation` get the diurnal aberration too ([#353])
+* The velocity of a deep-sky object with proper motion, parallax and radial
+  velocity was the Earth's velocity minus the star's, the reverse of Solar
+  System bodies, and the velocity of one with only coordinates ignored the
+  Earth's motion. Their astrometric, apparent and topocentric velocities, and
+  `StellarPropagation#velocity_vector` with an Earth frame, now are the
+  object's velocity minus the Earth's. Positions do not change ([#354])
 
 ### Features
 
@@ -156,6 +162,11 @@ will be removed in 0.14.0 ([#350]):
 * Topocentric positions move by up to 0.4″ and their distances by up to
   600 m. Horizontal coordinates of deep-sky objects without an ephemeris and
   from `HorizontalTransformation` move by up to 0.32″ ([#353])
+* The astrometric, apparent and topocentric velocities of deep-sky objects
+  with proper motion, parallax and radial velocity, and
+  `StellarPropagation#velocity_vector` with an Earth frame, change sign. With
+  an ephemeris, those of deep-sky objects with only coordinates are the
+  opposite of the Earth's velocity instead of zero ([#354])
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334
@@ -166,6 +177,7 @@ will be removed in 0.14.0 ([#350]):
 [#350]: https://github.com/rhannequin/astronoby/pull/350
 [#351]: https://github.com/rhannequin/astronoby/pull/351
 [#353]: https://github.com/rhannequin/astronoby/pull/353
+[#354]: https://github.com/rhannequin/astronoby/pull/354
 
 ## 0.12.0 - 2026-11-24
 

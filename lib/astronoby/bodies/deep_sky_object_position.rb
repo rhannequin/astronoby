@@ -122,11 +122,12 @@ module Astronoby
     end
 
     def astrometric_velocity
-      @astrometric_velocity ||= if use_stellar_propagation?
-        stellar_propagation.velocity_vector
-      else
-        Velocity.vector_from_meters_per_second([0.0, 0.0, 0.0])
-      end
+      @astrometric_velocity ||=
+        if @earth_geometric
+          barycentric_velocity - @earth_geometric.velocity
+        else
+          barycentric_velocity
+        end
     end
 
     def use_stellar_propagation?

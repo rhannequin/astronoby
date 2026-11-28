@@ -99,17 +99,14 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       )
       astrometric = dso.astrometric
 
-      expect(astrometric.velocity.x.kmps.round(6)).to eq(-8.967842)
-      # Skyfield: -8.967842 km/s
-      # Astropy:  -8.968044 km/s
+      expect(astrometric.velocity.x.kmps.round(6)).to eq(8.967842)
+      # ERFA: 8.967771 km/s (starpv minus epv00)
 
-      expect(astrometric.velocity.y.kmps.round(6)).to eq(8.973822)
-      # Skyfield: 8.973822 km/s
-      # Astropy:  8.973012 km/s
+      expect(astrometric.velocity.y.kmps.round(6)).to eq(-8.973822)
+      # ERFA: -8.973380 km/s
 
-      expect(astrometric.velocity.z.kmps.round(6)).to eq(12.026883)
-      # Skyfield: 12.026883 km/s
-      # Astropy:  12.026898 km/s
+      expect(astrometric.velocity.z.kmps.round(6)).to eq(-12.026883)
+      # ERFA: -12.027243 km/s
     end
 
     context "when no proper motion, parallax or radial velocity is given" do
@@ -136,6 +133,49 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
           .to eq("+61° 43′ 58.2722″")
         expect(astrometric.ecliptic.longitude.str(:dms))
           .to eq("+285° 18′ 58.9754″")
+      end
+
+      it "moves at the opposite of the Earth's velocity" do
+        time = Time.utc(2025, 10, 1)
+        instant = Astronoby::Instant.from_time(time)
+        equatorial_coordinates = Astronoby::Coordinates::Equatorial.new(
+          right_ascension: Astronoby::Angle.from_hms(18, 36, 56.33635),
+          declination: Astronoby::Angle.from_dms(38, 47, 1.2802),
+          epoch: Astronoby::JulianDate::J2000
+        )
+
+        dso = described_class.new(
+          instant: instant,
+          equatorial_coordinates: equatorial_coordinates,
+          ephem: test_ephem
+        )
+        astrometric = dso.astrometric
+
+        expect(astrometric.velocity.x.kmps.round(6)).to eq(4.484611)
+        # ERFA: 4.484612 km/s (minus epv00)
+
+        expect(astrometric.velocity.y.kmps.round(6)).to eq(-26.975576)
+        # ERFA: -26.975575 km/s
+
+        expect(astrometric.velocity.z.kmps.round(6)).to eq(-11.692513)
+        # ERFA: -11.692513 km/s
+      end
+
+      it "does not move without an ephemeris" do
+        time = Time.utc(2025, 10, 1)
+        instant = Astronoby::Instant.from_time(time)
+        equatorial_coordinates = Astronoby::Coordinates::Equatorial.new(
+          right_ascension: Astronoby::Angle.from_hms(18, 36, 56.33635),
+          declination: Astronoby::Angle.from_dms(38, 47, 1.2802),
+          epoch: Astronoby::JulianDate::J2000
+        )
+
+        dso = described_class.new(
+          instant: instant,
+          equatorial_coordinates: equatorial_coordinates
+        )
+
+        expect(dso.astrometric.velocity.map(&:mps).to_a).to eq([0.0, 0.0, 0.0])
       end
     end
   end
@@ -244,17 +284,14 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       )
       apparent = dso.apparent
 
-      expect(apparent.velocity.x.kmps.round(6)).to eq(-9.049631)
-      # Skyfield: -8.967842 km/s
-      # Astropy:  -8.968044 km/s
+      expect(apparent.velocity.x.kmps.round(6)).to eq(9.049631)
+      # ERFA: 9.049559 km/s (starpv minus epv00, rotated by pnm06a)
 
-      expect(apparent.velocity.y.kmps.round(6)).to eq(8.921274)
-      # Skyfield: 8.973822 km/s
-      # Astropy:  8.973012 km/s
+      expect(apparent.velocity.y.kmps.round(6)).to eq(-8.921274)
+      # ERFA: -8.920832 km/s
 
-      expect(apparent.velocity.z.kmps.round(6)).to eq(12.004692)
-      # Skyfield: 12.026883 km/s
-      # Astropy:  12.026898 km/s
+      expect(apparent.velocity.z.kmps.round(6)).to eq(-12.004692)
+      # ERFA: -12.005052 km/s
     end
 
     context "when only ephem is given" do

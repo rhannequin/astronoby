@@ -110,6 +110,36 @@ RSpec.describe Astronoby::StellarPropagation do
     end
   end
 
+  describe "#velocity_vector" do
+    it "is the star's velocity relative to the Earth" do
+      ephem = test_ephem
+      instant = Astronoby::Instant.from_time(Time.utc(2025, 10, 1))
+      arguments = {
+        equatorial_coordinates: Astronoby::Coordinates::Equatorial.new(
+          right_ascension: Astronoby::Angle.from_hms(4, 35, 55.23907),
+          declination: Astronoby::Angle.from_dms(16, 30, 33.4885),
+          epoch: Astronoby::JulianDate::J2000
+        ),
+        proper_motion_ra: Astronoby::AngularVelocity
+          .from_milliarcseconds_per_year(63.45),
+        proper_motion_dec: Astronoby::AngularVelocity
+          .from_milliarcseconds_per_year(-188.94),
+        parallax: Astronoby::Angle.from_degree_arcseconds(48.94 / 1000.0),
+        radial_velocity: Astronoby::Velocity.from_kilometers_per_second(54.398),
+        instant: instant
+      }
+      earth_geometric = Astronoby::Earth.geometric(ephem: ephem, instant: instant)
+      propagation = described_class
+        .new(**arguments, earth_geometric: earth_geometric)
+
+      expected = propagation.barycentric_velocity.map(&:mps)
+        .zip(earth_geometric.velocity.map(&:mps))
+        .map { |star, earth| star - earth }
+
+      expect(propagation.velocity_vector.map(&:mps).to_a).to eq(expected)
+    end
+  end
+
   describe "#barycentric_velocity" do
     it "does not depend on Earth's motion" do
       ephem = test_ephem
