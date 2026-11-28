@@ -30,13 +30,15 @@ RSpec.describe Astronoby::StellarPropagation do
 
       expect(propagated_coordinates.right_ascension.str(:hms))
         .to eq("4h 35m 55.1993s")
+      # ERFA:       4h 35m 55.1994s (starpm)
       # Skyfield:   4h 35m 55.20s
       # Astropy:    4h 35m 55.1994s
       # Stellarium: 4h 35m 56.45s
       # SkySafari:  4h 35m 25.26
 
       expect(propagated_coordinates.declination.str(:dms))
-        .to eq("+16° 30′ 35.206″")
+        .to eq("+16° 30′ 35.1894″")
+      # ERFA:       +16° 30′ 35.1891″ (starpm)
       # Skyfield:   +16° 30′ 35.2″
       # Astropy:    +16° 30′ 35.1890s″
       # Stellarium: +16° 30′ 36.8″
@@ -68,14 +70,16 @@ RSpec.describe Astronoby::StellarPropagation do
       )
 
       expect(propagated_coordinates.right_ascension.str(:hms))
-        .to eq("14h 15m 36.5554s")
+        .to eq("14h 15m 36.5533s")
+      # ERFA:       14h 15m 36.5533s (starpm)
       # Skyfield:   14h 15m 36.55s
       # Astropy:    14h 15m 36.5533s
       # Stellarium: 14h 15m 38.02s
       # SkySafari:  14h 17m 32.65s
 
       expect(propagated_coordinates.declination.str(:dms))
-        .to eq("+19° 9′ 35.8276″")
+        .to eq("+19° 9′ 35.8392″")
+      # ERFA:       +19° 9′ 35.8378″ (starpm)
       # Skyfield:   +19° 9′ 35.9″
       # Astropy:    +19° 9′ 35.8378″
       # Stellarium: +19° 9′ 29.2″
@@ -99,7 +103,7 @@ RSpec.describe Astronoby::StellarPropagation do
       radial_velocity = Astronoby::Velocity.from_kilometers_per_second(54.398)
       instant = Astronoby::Instant.from_time(time)
 
-      described_class.velocity_vector_for(
+      velocity = described_class.velocity_vector_for(
         equatorial_coordinates: equatorial_coordinates,
         proper_motion_ra: proper_motion_ra,
         proper_motion_dec: proper_motion_dec,
@@ -107,6 +111,15 @@ RSpec.describe Astronoby::StellarPropagation do
         radial_velocity: radial_velocity,
         instant: instant
       )
+
+      expect(velocity.x.kmps.round(6)).to eq(14.836915)
+      # ERFA: 14.836915 km/s (starpv)
+
+      expect(velocity.y.kmps.round(6)).to eq(55.749014)
+      # ERFA: 55.749014 km/s
+
+      expect(velocity.z.kmps.round(6)).to eq(-2.090405)
+      # ERFA: -2.090405 km/s
     end
   end
 

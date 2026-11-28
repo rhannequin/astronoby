@@ -99,13 +99,13 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       )
       astrometric = dso.astrometric
 
-      expect(astrometric.velocity.x.kmps.round(6)).to eq(8.967842)
+      expect(astrometric.velocity.x.kmps.round(6)).to eq(8.96777)
       # ERFA: 8.967771 km/s (starpv minus epv00)
 
-      expect(astrometric.velocity.y.kmps.round(6)).to eq(-8.973822)
+      expect(astrometric.velocity.y.kmps.round(6)).to eq(-8.973381)
       # ERFA: -8.973380 km/s
 
-      expect(astrometric.velocity.z.kmps.round(6)).to eq(-12.026883)
+      expect(astrometric.velocity.z.kmps.round(6)).to eq(-12.027242)
       # ERFA: -12.027243 km/s
     end
 
@@ -284,13 +284,13 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       )
       apparent = dso.apparent
 
-      expect(apparent.velocity.x.kmps.round(6)).to eq(9.049631)
+      expect(apparent.velocity.x.kmps.round(6)).to eq(9.049558)
       # ERFA: 9.049559 km/s (starpv minus epv00, rotated by pnm06a)
 
-      expect(apparent.velocity.y.kmps.round(6)).to eq(-8.921274)
+      expect(apparent.velocity.y.kmps.round(6)).to eq(-8.920832)
       # ERFA: -8.920832 km/s
 
-      expect(apparent.velocity.z.kmps.round(6)).to eq(-12.004692)
+      expect(apparent.velocity.z.kmps.round(6)).to eq(-12.005052)
       # ERFA: -12.005052 km/s
     end
 
@@ -386,17 +386,14 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
         )
         apparent = dso.apparent
 
-        expect(apparent.velocity.x.kmps.round(6)).to eq(4.380062)
-        # ERFA:     4.380062 km/s
-        # Skyfield: 4.380062 km/s
+        expect(apparent.velocity.x.kmps.round(6)).to eq(4.379989)
+        # ERFA: 4.379989 km/s (starpv rotated by pnm06a)
 
-        expect(apparent.velocity.y.kmps.round(6)).to eq(18.027351)
-        # ERFA:     18.027351 km/s
-        # Skyfield: 18.027351 km/s
+        expect(apparent.velocity.y.kmps.round(6)).to eq(18.027792)
+        # ERFA: 18.027792 km/s
 
-        expect(apparent.velocity.z.kmps.round(6)).to eq(-0.322438)
-        # ERFA:     -0.322438 km/s
-        # Skyfield: -0.322438 km/s
+        expect(apparent.velocity.z.kmps.round(6)).to eq(-0.322798)
+        # ERFA: -0.322798 km/s
       end
     end
   end

@@ -58,6 +58,14 @@ RSpec.describe Astronoby::AngularVelocity do
       expect(milliarcseconds_per_year).to eq 10
     end
 
+    it "keeps a negative proper motion" do
+      milliarcseconds_per_year = described_class
+        .from_milliarcseconds_per_year(-188.94)
+        .milliarcseconds_per_year
+
+      expect(milliarcseconds_per_year).to eq(-188.94)
+    end
+
     context "when the angle is initialized from radians per second" do
       it "returns the angle value in milliarcseconds per year" do
         milliarcseconds_per_year = described_class
@@ -77,7 +85,7 @@ RSpec.describe Astronoby::AngularVelocity do
       new_angular_velocity = angular_velocity_1 + angular_velocity_2
 
       expect(new_angular_velocity.milliarcseconds_per_year)
-        .to eq 2.4193572896233696e+16
+        .to eq 6.509222249623369e+16
     end
   end
 end
