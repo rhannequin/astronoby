@@ -99,17 +99,14 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       )
       astrometric = dso.astrometric
 
-      expect(astrometric.velocity.x.kmps.round(6)).to eq(-8.967842)
-      # Skyfield: -8.967842 km/s
-      # Astropy:  -8.968044 km/s
+      expect(astrometric.velocity.x.kmps.round(6)).to eq(8.967842)
+      # ERFA: 8.967771 km/s (starpv minus epv00)
 
-      expect(astrometric.velocity.y.kmps.round(6)).to eq(8.973822)
-      # Skyfield: 8.973822 km/s
-      # Astropy:  8.973012 km/s
+      expect(astrometric.velocity.y.kmps.round(6)).to eq(-8.973822)
+      # ERFA: -8.973380 km/s
 
-      expect(astrometric.velocity.z.kmps.round(6)).to eq(12.026883)
-      # Skyfield: 12.026883 km/s
-      # Astropy:  12.026898 km/s
+      expect(astrometric.velocity.z.kmps.round(6)).to eq(-12.026883)
+      # ERFA: -12.027243 km/s
     end
 
     context "when no proper motion, parallax or radial velocity is given" do
@@ -244,17 +241,14 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       )
       apparent = dso.apparent
 
-      expect(apparent.velocity.x.kmps.round(6)).to eq(-9.049631)
-      # Skyfield: -8.967842 km/s
-      # Astropy:  -8.968044 km/s
+      expect(apparent.velocity.x.kmps.round(6)).to eq(9.049631)
+      # ERFA: 9.049559 km/s (starpv minus epv00, rotated by pnm06a)
 
-      expect(apparent.velocity.y.kmps.round(6)).to eq(8.921274)
-      # Skyfield: 8.973822 km/s
-      # Astropy:  8.973012 km/s
+      expect(apparent.velocity.y.kmps.round(6)).to eq(-8.921274)
+      # ERFA: -8.920832 km/s
 
-      expect(apparent.velocity.z.kmps.round(6)).to eq(12.004692)
-      # Skyfield: 12.026883 km/s
-      # Astropy:  12.026898 km/s
+      expect(apparent.velocity.z.kmps.round(6)).to eq(-12.004692)
+      # ERFA: -12.005052 km/s
     end
 
     context "when only ephem is given" do

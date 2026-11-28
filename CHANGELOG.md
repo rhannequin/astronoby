@@ -58,6 +58,11 @@ _If you are upgrading: please see [UPGRADING.md]._
   planets agree to a few milliarcseconds, and the Moon no longer rises and
   sets 0.1 to 0.3 s early. Deep-sky objects without an ephemeris and
   `HorizontalTransformation` get the diurnal aberration too ([#353])
+* The velocity of a deep-sky object with proper motion, parallax and radial
+  velocity was the Earth's velocity minus the star's, the reverse of Solar
+  System bodies. Its astrometric, apparent and topocentric velocities, and
+  `StellarPropagation#velocity_vector` with an Earth frame, now are the star's
+  velocity minus the Earth's. Positions do not change
 
 ### Features
 

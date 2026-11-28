@@ -60,11 +60,12 @@ module Astronoby
       )
     end
 
-    # @return [Astronoby::Vector] Propagated position vector of
-    #   Astronoby::Velocity components
+    # @return [Astronoby::Vector<Astronoby::Velocity>] velocity of the star
+    #   relative to the Earth, or to the solar system barycentre when no Earth
+    #   geometric frame is given
     def velocity_vector
       @velocity_vector ||= if @earth_geometric
-        @earth_geometric.velocity - tangential_velocity
+        tangential_velocity - @earth_geometric.velocity
       else
         tangential_velocity
       end
