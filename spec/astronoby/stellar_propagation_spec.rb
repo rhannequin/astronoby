@@ -182,5 +182,64 @@ RSpec.describe Astronoby::StellarPropagation do
       expect(without_earth.map(&:mps))
         .to eq(described_class.new(**arguments).velocity_vector.map(&:mps))
     end
+
+    it "is zero for a star that does not move" do
+      propagation = described_class.new(
+        equatorial_coordinates: Astronoby::Coordinates::Equatorial.new(
+          right_ascension: Astronoby::Angle.from_degrees(10),
+          declination: Astronoby::Angle.from_degrees(10),
+          epoch: Astronoby::JulianDate::J2000
+        ),
+        proper_motion_ra: Astronoby::AngularVelocity.zero,
+        proper_motion_dec: Astronoby::AngularVelocity.zero,
+        parallax: Astronoby::Angle.from_degree_arcseconds(0.1),
+        radial_velocity: Astronoby::Velocity.zero,
+        instant: Astronoby::Instant.from_time(Time.utc(2025, 1, 1))
+      )
+
+      expect(propagation.barycentric_velocity.map(&:mps).to_a)
+        .to eq([0.0, 0.0, 0.0])
+    end
+
+    it "is zero when the catalogue data imply more than half the speed of light" do
+      propagation = described_class.new(
+        equatorial_coordinates: Astronoby::Coordinates::Equatorial.new(
+          right_ascension: Astronoby::Angle.from_degrees(10),
+          declination: Astronoby::Angle.from_degrees(10),
+          epoch: Astronoby::JulianDate::J2000
+        ),
+        proper_motion_ra: Astronoby::AngularVelocity
+          .from_milliarcseconds_per_year(1000),
+        proper_motion_dec: Astronoby::AngularVelocity.zero,
+        parallax: Astronoby::Angle.from_degree_arcseconds(0.01 / 1000.0),
+        radial_velocity: Astronoby::Velocity.zero,
+        instant: Astronoby::Instant.from_time(Time.utc(2025, 1, 1))
+      )
+
+      expect(propagation.barycentric_velocity.map(&:mps).to_a)
+        .to eq([0.0, 0.0, 0.0])
+    end
+  end
+
+  describe "#equatorial_coordinates" do
+    it "keeps the catalogue direction of a star with a negative parallax" do
+      propagation = described_class.new(
+        equatorial_coordinates: Astronoby::Coordinates::Equatorial.new(
+          right_ascension: Astronoby::Angle.from_degrees(10),
+          declination: Astronoby::Angle.from_degrees(10),
+          epoch: Astronoby::JulianDate::J2000
+        ),
+        proper_motion_ra: Astronoby::AngularVelocity.zero,
+        proper_motion_dec: Astronoby::AngularVelocity.zero,
+        parallax: Astronoby::Angle.from_degree_arcseconds(-0.05 / 1000.0),
+        radial_velocity: Astronoby::Velocity.zero,
+        instant: Astronoby::Instant.from_time(Time.utc(2025, 1, 1))
+      )
+
+      expect(propagation.equatorial_coordinates.right_ascension.degrees.round(9))
+        .to eq(10.0)
+      expect(propagation.equatorial_coordinates.declination.degrees.round(9))
+        .to eq(10.0)
+    end
   end
 end

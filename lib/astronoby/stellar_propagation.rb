@@ -4,6 +4,8 @@ module Astronoby
   class StellarPropagation
     LIGHT_SPEED = Velocity.light_speed.aupd
     MAX_RELATIVISTIC_ITERATIONS = 100
+    MINIMUM_PARALLAX_MILLIARCSECONDS = 1e-4
+    MAXIMUM_SPEED_RATIO = 0.5
 
     # @return [Astronoby::Vector] Propagated position vector of
     #   Astronoby::Distance components
@@ -103,9 +105,7 @@ module Astronoby
     private
 
     def distance
-      @distance ||= Distance.from_parsecs(
-        1 / (@parallax.degrees * Constants::ARCSECONDS_PER_DEGREE)
-      )
+      @distance ||= Distance.from_parsecs(1000.0 / parallax_milliarcseconds)
     end
 
     def unit_position_vector
@@ -121,37 +121,50 @@ module Astronoby
     end
 
     def space_velocity
-      @space_velocity ||= begin
-        right_ascension_speed = proper_motion_speed(@proper_motion_ra)
-        declination_speed = proper_motion_speed(@proper_motion_dec)
-        radial_beta = @radial_velocity.aupd / LIGHT_SPEED
-        transverse_beta = Math.sqrt(
-          right_ascension_speed**2 + declination_speed**2
-        ) / LIGHT_SPEED
-        doppler, correction = relativistic_terms(radial_beta, transverse_beta)
-        right_ascension_speed *= doppler
-        declination_speed *= doppler
-        radial_speed = LIGHT_SPEED * (doppler * radial_beta + correction)
-        sin_ra = @right_ascension.sin
-        cos_ra = @right_ascension.cos
-        sin_dec = @declination.sin
-        cos_dec = @declination.cos
+      @space_velocity ||= inertial_space_velocity
+    end
 
-        Velocity.vector_from_astronomical_units_per_day([
-          -right_ascension_speed * sin_ra -
-            declination_speed * sin_dec * cos_ra +
-            radial_speed * cos_dec * cos_ra,
-          right_ascension_speed * cos_ra -
-            declination_speed * sin_dec * sin_ra +
-            radial_speed * cos_dec * sin_ra,
-          declination_speed * cos_dec + radial_speed * sin_dec
-        ])
+    def inertial_space_velocity
+      right_ascension_speed = proper_motion_speed(@proper_motion_ra)
+      declination_speed = proper_motion_speed(@proper_motion_dec)
+      radial_beta = @radial_velocity.aupd / LIGHT_SPEED
+      transverse_beta = Math.sqrt(
+        right_ascension_speed**2 + declination_speed**2
+      ) / LIGHT_SPEED
+      if Math.sqrt(radial_beta**2 + transverse_beta**2) > MAXIMUM_SPEED_RATIO
+        return Velocity.vector_from_mps([0.0, 0.0, 0.0])
       end
+
+      doppler, correction = relativistic_terms(radial_beta, transverse_beta)
+      right_ascension_speed *= doppler
+      declination_speed *= doppler
+      radial_speed = LIGHT_SPEED * (doppler * radial_beta + correction)
+      sin_ra = @right_ascension.sin
+      cos_ra = @right_ascension.cos
+      sin_dec = @declination.sin
+      cos_dec = @declination.cos
+
+      Velocity.vector_from_astronomical_units_per_day([
+        -right_ascension_speed * sin_ra -
+          declination_speed * sin_dec * cos_ra +
+          radial_speed * cos_dec * cos_ra,
+        right_ascension_speed * cos_ra -
+          declination_speed * sin_dec * sin_ra +
+          radial_speed * cos_dec * sin_ra,
+        declination_speed * cos_dec + radial_speed * sin_dec
+      ])
+    end
+
+    def parallax_milliarcseconds
+      @parallax_milliarcseconds ||= [
+        @parallax.degree_milliarcseconds,
+        MINIMUM_PARALLAX_MILLIARCSECONDS
+      ].max
     end
 
     def proper_motion_speed(proper_motion)
       proper_motion.mas_per_year / (
-        @parallax.degree_milliarcseconds * Constants::DAYS_PER_JULIAN_YEAR
+        parallax_milliarcseconds * Constants::DAYS_PER_JULIAN_YEAR
       )
     end
 

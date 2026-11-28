@@ -72,7 +72,10 @@ _If you are upgrading: please see [UPGRADING.md]._
   The propagated positions now agree with ERFA's `starpm` to 0.0015″
 * The space velocity of a star now applies the relativistic terms of ERFA's
   `starpv` (Stumpff, 1985), and agrees with it to 1 mm/s. Its radial part
-  changes by v²/2c, 6 m/s for Aldebaran
+  changes by v²/2c, 6 m/s for Aldebaran. Like `starpv`, a parallax below
+  1e-7″ is taken as 1e-7″, so a zero or negative parallax no longer gives an
+  infinite distance or a star on the opposite side of the sky, and a velocity
+  faster than half the speed of light is set to zero
 
 ### Features
 
