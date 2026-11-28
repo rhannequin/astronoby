@@ -77,6 +77,12 @@ _If you are upgrading: please see [UPGRADING.md]._
   1e-7″ is taken as 1e-7″, so a zero or negative parallax no longer gives an
   infinite distance or a star on the opposite side of the sky, and a velocity
   faster than half the speed of light is set to zero ([#355])
+* `Angle.from_radians` normalised negative angles with `Float#remainder`,
+  which rounds to the precision of 2π and could move any negative angle by up
+  to 8.9e-16 rad. `Angle.from_radians(-7.68e-16)` returned -8.88e-16 rad and
+  `Angle.from_degree_arcseconds(-0.005)` gave -5.0000000147 mas. Angles inside
+  a full turn now stay exact and larger ones are reduced exactly, which also
+  makes `Angle.from_radians` about twice as fast ([#356])
 
 ### Features
 
@@ -196,6 +202,7 @@ will be removed in 0.14.0 ([#350]):
 [#353]: https://github.com/rhannequin/astronoby/pull/353
 [#354]: https://github.com/rhannequin/astronoby/pull/354
 [#355]: https://github.com/rhannequin/astronoby/pull/355
+[#356]: https://github.com/rhannequin/astronoby/pull/356
 
 ## 0.12.0 - 2026-11-24
 

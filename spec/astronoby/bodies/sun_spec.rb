@@ -205,7 +205,7 @@ RSpec.describe Astronoby::Sun do
       # Note: mean of date distance doesn't really make sense
       # Prefer astrometric.distance
       expect(mean_of_date.distance.au)
-        .to eq(1.0012612012583395)
+        .to eq(1.0012612012583397)
       # IMCCE: 1.001261199767
     end
 

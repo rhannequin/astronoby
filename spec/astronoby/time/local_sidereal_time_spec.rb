@@ -22,7 +22,7 @@ RSpec.describe Astronoby::LocalSiderealTime do
       second = (minute - minute.to_i) * 60
       expect(lst.time.to_i).to eq(0)
       expect(minute.to_i).to eq(24)
-      expect(second.ceil(4)).to eq(5.2301)
+      expect(second.round(4)).to eq(5.23)
       expect(lst.type).to eq(:mean)
       expect(lst).to be_mean
       expect(lst).not_to be_apparent
@@ -120,7 +120,7 @@ RSpec.describe Astronoby::LocalSiderealTime do
       second = (minute - minute.to_i) * 60
       expect(gst.time.to_i).to eq(4)
       expect(minute.to_i).to eq(40)
-      expect(second.ceil(4)).to eq(5.2301)
+      expect(second.round(4)).to eq(5.23)
       expect(gst.type).to eq(:mean)
     end
 

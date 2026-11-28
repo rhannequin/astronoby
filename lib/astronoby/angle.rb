@@ -27,7 +27,11 @@ module Astronoby
       # @param radians [Numeric] the angle in radians
       # @return [Astronoby::Angle] a new Angle, normalized to (-2π, 2π)
       def from_radians(radians)
-        normalized_radians = radians.remainder(Constants::RADIANS_PER_CIRCLE)
+        normalized_radians = if radians.negative?
+          -(-radians % Constants::RADIANS_PER_CIRCLE)
+        else
+          radians % Constants::RADIANS_PER_CIRCLE
+        end
         new(normalized_radians)
       end
 
