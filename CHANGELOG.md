@@ -60,9 +60,10 @@ _If you are upgrading: please see [UPGRADING.md]._
   `HorizontalTransformation` get the diurnal aberration too ([#353])
 * The velocity of a deep-sky object with proper motion, parallax and radial
   velocity was the Earth's velocity minus the star's, the reverse of Solar
-  System bodies. Its astrometric, apparent and topocentric velocities, and
-  `StellarPropagation#velocity_vector` with an Earth frame, now are the star's
-  velocity minus the Earth's. Positions do not change ([#354])
+  System bodies, and the velocity of one with only coordinates ignored the
+  Earth's motion. Their astrometric, apparent and topocentric velocities, and
+  `StellarPropagation#velocity_vector` with an Earth frame, now are the
+  object's velocity minus the Earth's. Positions do not change ([#354])
 
 ### Features
 
@@ -163,8 +164,9 @@ will be removed in 0.14.0 ([#350]):
   from `HorizontalTransformation` move by up to 0.32″ ([#353])
 * The astrometric, apparent and topocentric velocities of deep-sky objects
   with proper motion, parallax and radial velocity, and
-  `StellarPropagation#velocity_vector` with an Earth frame, change sign
-  ([#354])
+  `StellarPropagation#velocity_vector` with an Earth frame, change sign. With
+  an ephemeris, those of deep-sky objects with only coordinates are the
+  opposite of the Earth's velocity instead of zero ([#354])
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334

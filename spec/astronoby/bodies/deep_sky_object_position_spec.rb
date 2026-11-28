@@ -134,6 +134,49 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
         expect(astrometric.ecliptic.longitude.str(:dms))
           .to eq("+285° 18′ 58.9754″")
       end
+
+      it "moves at the opposite of the Earth's velocity" do
+        time = Time.utc(2025, 10, 1)
+        instant = Astronoby::Instant.from_time(time)
+        equatorial_coordinates = Astronoby::Coordinates::Equatorial.new(
+          right_ascension: Astronoby::Angle.from_hms(18, 36, 56.33635),
+          declination: Astronoby::Angle.from_dms(38, 47, 1.2802),
+          epoch: Astronoby::JulianDate::J2000
+        )
+
+        dso = described_class.new(
+          instant: instant,
+          equatorial_coordinates: equatorial_coordinates,
+          ephem: test_ephem
+        )
+        astrometric = dso.astrometric
+
+        expect(astrometric.velocity.x.kmps.round(6)).to eq(4.484611)
+        # ERFA: 4.484612 km/s (minus epv00)
+
+        expect(astrometric.velocity.y.kmps.round(6)).to eq(-26.975576)
+        # ERFA: -26.975575 km/s
+
+        expect(astrometric.velocity.z.kmps.round(6)).to eq(-11.692513)
+        # ERFA: -11.692513 km/s
+      end
+
+      it "does not move without an ephemeris" do
+        time = Time.utc(2025, 10, 1)
+        instant = Astronoby::Instant.from_time(time)
+        equatorial_coordinates = Astronoby::Coordinates::Equatorial.new(
+          right_ascension: Astronoby::Angle.from_hms(18, 36, 56.33635),
+          declination: Astronoby::Angle.from_dms(38, 47, 1.2802),
+          epoch: Astronoby::JulianDate::J2000
+        )
+
+        dso = described_class.new(
+          instant: instant,
+          equatorial_coordinates: equatorial_coordinates
+        )
+
+        expect(dso.astrometric.velocity.map(&:mps).to_a).to eq([0.0, 0.0, 0.0])
+      end
     end
   end
 
