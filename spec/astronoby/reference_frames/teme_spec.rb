@@ -256,11 +256,13 @@ RSpec.describe Astronoby::Teme do
       expect(horizontal).to be_a(Astronoby::Coordinates::Horizontal)
 
       expect(horizontal.altitude.degrees)
-        .to eq(-58.64799656481932)
+        .to be_within(1e-9).of(-58.64791213331388)
+      # ERFA:     -58.6479121332 (polar motion on the observer only)
       # Skyfield: -58.64795799
 
       expect(horizontal.azimuth.degrees)
-        .to eq(223.89473411168188)
+        .to be_within(1e-9).of(223.89483026402385)
+      # ERFA:     223.8948302639 (polar motion on the observer only)
       # Skyfield: 223.89478968
     end
   end

@@ -89,6 +89,15 @@ _If you are upgrading: please see [UPGRADING.md]._
   positions move by 1.6 mas for Arcturus and 0.15″ for Barnard's star, and
   they now agree with `starpm` to better than a microarcsecond. Propagation
   is about 1 µs slower ([#357])
+* Place the observer in the celestial frame with the transpose of the polar
+  motion matrix. `Observer#earth_fixed_rotation_matrix_for` multiplied the
+  Earth rotation by ERFA's `pom00` matrix, which goes from the terrestrial
+  intermediate frame to the ITRS, instead of its transpose, so polar motion
+  was applied backwards and the observer was off by twice the polar motion,
+  about 20 m in 2025. Its GCRS position now agrees with ERFA to 0.1 m. In 2025
+  the topocentric Moon moves by about 12 mas, the Sun and the planets by less
+  than 0.2 mas, and a satellite 500 km overhead seen through
+  `Teme#observed_by` by about 9″ ([#358])
 
 ### Features
 
@@ -210,6 +219,7 @@ will be removed in 0.14.0 ([#350]):
 [#355]: https://github.com/rhannequin/astronoby/pull/355
 [#356]: https://github.com/rhannequin/astronoby/pull/356
 [#357]: https://github.com/rhannequin/astronoby/pull/357
+[#358]: https://github.com/rhannequin/astronoby/pull/358
 
 ## 0.12.0 - 2026-11-24
 

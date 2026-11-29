@@ -382,7 +382,7 @@ RSpec.describe Astronoby::Jupiter do
         # Skyfield:   +22° 55′ 11.7″
 
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+323° 49′ 59.9317″")
+          .to eq("+323° 49′ 59.9316″")
         # IMCCE:      +323° 49′ 59.520″
         # Skyfield:   +323° 50′ 0.2″
         # Stellarium: +323° 49′ 59.2″

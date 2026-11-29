@@ -98,7 +98,7 @@ module Astronoby
     # Converts TEME to topocentric coordinates as seen from an observer.
     #
     # Both satellite (via equation of equinoxes) and observer (via
-    # R₃(GAST) * W) are placed in the TOD frame, then subtracted.
+    # R₃(GAST) * RPOMᵀ) are placed in the TOD frame, then subtracted.
     #
     # @param observer [Astronoby::Observer] the observer
     # @return [Astronoby::Topocentric] topocentric frame

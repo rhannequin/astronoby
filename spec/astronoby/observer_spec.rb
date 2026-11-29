@@ -176,5 +176,49 @@ RSpec.describe Astronoby::Observer do
 
       expect(matrix).to be_a(Matrix)
     end
+
+    it "places the observer in the GCRS as ERFA does, Paris on 2025-06-01" do
+      instant = Astronoby::Instant.from_time(Time.utc(2025, 6, 1))
+      observer = described_class.new(
+        latitude: Astronoby::Angle.from_degrees(48.8566),
+        longitude: Astronoby::Angle.from_degrees(2.3522),
+        elevation: Astronoby::Distance.from_meters(35)
+      )
+      true_of_date = Astronoby::Nutation.matrix_for(instant) *
+        Astronoby::Precession.matrix_for(instant)
+
+      position = true_of_date.transpose *
+        observer.earth_fixed_rotation_matrix_for(instant) *
+        observer.geocentric_position.map(&:m)
+
+      # ERFA (pvtob, c2i06a): -1304230.597, -3993033.592, 4783487.278
+      aggregate_failures do
+        expect(position[0]).to be_within(0.2).of(-1_304_230.597)
+        expect(position[1]).to be_within(0.2).of(-3_993_033.592)
+        expect(position[2]).to be_within(0.2).of(4_783_487.278)
+      end
+    end
+
+    it "places the observer in the GCRS as ERFA does, Paranal on 2010-03-15" do
+      instant = Astronoby::Instant.from_time(Time.utc(2010, 3, 15, 18, 30))
+      observer = described_class.new(
+        latitude: Astronoby::Angle.from_degrees(-24.6272),
+        longitude: Astronoby::Angle.from_degrees(-70.4042),
+        elevation: Astronoby::Distance.from_meters(2635)
+      )
+      true_of_date = Astronoby::Nutation.matrix_for(instant) *
+        Astronoby::Precession.matrix_for(instant)
+
+      position = true_of_date.transpose *
+        observer.earth_fixed_rotation_matrix_for(instant) *
+        observer.geocentric_position.map(&:m)
+
+      # ERFA (pvtob, c2i06a): 5443544.706, 2005393.294, -2648286.671
+      aggregate_failures do
+        expect(position[0]).to be_within(0.2).of(5_443_544.706)
+        expect(position[1]).to be_within(0.2).of(2_005_393.294)
+        expect(position[2]).to be_within(0.2).of(-2_648_286.671)
+      end
+    end
   end
 end
