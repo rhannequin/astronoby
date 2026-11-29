@@ -36,6 +36,7 @@ module Astronoby
     def self.load(target)
       spk = ::Ephem::SPK.open(target)
       unless SUPPORTED_TYPES.include?(spk&.type)
+        spk&.close
         raise(
           EphemerisError,
           "#{target} is not a valid type. Accepted: #{SUPPORTED_TYPES.join(", ")}"

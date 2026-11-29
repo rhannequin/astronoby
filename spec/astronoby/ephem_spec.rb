@@ -48,7 +48,7 @@ RSpec.describe Astronoby::Ephem do
 
     context "when the ephemeris type is not supported" do
       it "raises an EphemerisError" do
-        spk_double = double(type: "Unsupported Type")
+        spk_double = double(type: "Unsupported Type", close: nil)
         allow(::Ephem::SPK).to receive(:open).and_return(spk_double)
 
         expect {
@@ -57,6 +57,15 @@ RSpec.describe Astronoby::Ephem do
           Astronoby::EphemerisError,
           "tmp/de440.bsp is not a valid type. Accepted: IMCCE INPOP, JPL DE"
         )
+      end
+
+      it "closes the kernel" do
+        spk_double = double(type: "Unsupported Type", close: nil)
+        allow(::Ephem::SPK).to receive(:open).and_return(spk_double)
+
+        expect { described_class.load("tmp/de440.bsp") }
+          .to raise_error(Astronoby::EphemerisError)
+        expect(spk_double).to have_received(:close)
       end
     end
   end
