@@ -3,13 +3,13 @@
 module Astronoby
   class StellarPropagation
     LIGHT_SPEED = Velocity.light_speed.aupd
-    LIGHT_SPEED_MPS = Velocity.light_speed.mps
     MAX_RELATIVISTIC_ITERATIONS = 100
     MINIMUM_PARALLAX_MILLIARCSECONDS = 1e-4
     MAXIMUM_SPEED_RATIO = 0.5
 
-    # @return [Astronoby::Vector] Propagated position vector of
-    #   Astronoby::Distance components
+    # @return [Astronoby::Vector] Position of the star, as Astronoby::Distance
+    #   components, where it is seen from the solar system barycentre at the
+    #   instant, corrected for light time like ERFA's starpm
     def self.position_for(**kwargs)
       new(**kwargs).position
     end
@@ -58,8 +58,9 @@ module Astronoby
       @earth_geometric = earth_geometric
     end
 
-    # @return [Astronoby::Vector] Propagated position vector of
-    #   Astronoby::Distance components
+    # @return [Astronoby::Vector] Position of the star, as Astronoby::Distance
+    #   components, where it is seen from the solar system barycentre at the
+    #   instant, corrected for light time like ERFA's starpm
     def position
       @position ||= Distance.vector_from_meters(
         initial_position_vector +
@@ -131,7 +132,7 @@ module Astronoby
 
     def light_time_corrected_elapsed_seconds
       initial_distance = distance.meters
-      initial_light_time = initial_distance / LIGHT_SPEED_MPS
+      initial_light_time = initial_distance / Constants::LIGHT_SPEED_M_PER_S
       geometric_time = time_elapsed_seconds + initial_light_time
       velocity_x, velocity_y, velocity_z = space_velocity_mps.to_a
       unit_x, unit_y, unit_z = unit_position_vector.to_a
@@ -143,7 +144,7 @@ module Astronoby
       squared_distance = initial_distance**2 +
         2 * geometric_time * initial_distance * radial_speed +
         geometric_time**2 * squared_speed
-      speed_difference = LIGHT_SPEED_MPS**2 - squared_speed
+      speed_difference = Constants::LIGHT_SPEED_M_PER_S**2 - squared_speed
       final_light_time = (
         -distance_rate +
         Math.sqrt(distance_rate**2 + speed_difference * squared_distance)

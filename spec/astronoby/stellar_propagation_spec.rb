@@ -118,6 +118,86 @@ RSpec.describe Astronoby::StellarPropagation do
         .to eq("+4° 55′ 26.5545″")
       # ERFA: +4° 55′ 26.55458″ (starpm)
     end
+
+    it "returns the catalogue coordinates at the catalogue epoch" do
+      equatorial_coordinates = Astronoby::Coordinates::Equatorial.new(
+        right_ascension: Astronoby::Angle.from_hms(17, 57, 48.49803),
+        declination: Astronoby::Angle.from_dms(4, 41, 36.2072),
+        epoch: Astronoby::JulianDate::J2000
+      )
+      instant = Astronoby::Instant
+        .from_terrestrial_time(Astronoby::JulianDate::J2000)
+
+      propagated_coordinates = described_class.equatorial_coordinates_for(
+        equatorial_coordinates: equatorial_coordinates,
+        proper_motion_ra: Astronoby::AngularVelocity
+          .from_milliarcseconds_per_year(-798.58),
+        proper_motion_dec: Astronoby::AngularVelocity
+          .from_milliarcseconds_per_year(10328.12),
+        parallax: Astronoby::Angle.from_degree_arcseconds(548.31 / 1000.0),
+        radial_velocity: Astronoby::Velocity.from_kilometers_per_second(-110.51),
+        instant: instant
+      )
+
+      expect(propagated_coordinates.right_ascension.radians)
+        .to be_within(1e-15).of(equatorial_coordinates.right_ascension.radians)
+      expect(propagated_coordinates.declination.radians)
+        .to be_within(1e-15).of(equatorial_coordinates.declination.radians)
+    end
+
+    it "keeps a star without parallax at its catalogue coordinates" do
+      equatorial_coordinates = Astronoby::Coordinates::Equatorial.new(
+        right_ascension: Astronoby::Angle.from_hms(17, 57, 48.49803),
+        declination: Astronoby::Angle.from_dms(4, 41, 36.2072),
+        epoch: Astronoby::JulianDate::J2000
+      )
+      instant = Astronoby::Instant.from_terrestrial_time(2466306.5)
+
+      propagated_coordinates = described_class.equatorial_coordinates_for(
+        equatorial_coordinates: equatorial_coordinates,
+        proper_motion_ra: Astronoby::AngularVelocity
+          .from_milliarcseconds_per_year(5),
+        proper_motion_dec: Astronoby::AngularVelocity
+          .from_milliarcseconds_per_year(5),
+        parallax: Astronoby::Angle.zero,
+        radial_velocity: Astronoby::Velocity.from_kilometers_per_second(300),
+        instant: instant
+      )
+
+      expect(propagated_coordinates.right_ascension.radians)
+        .to be_within(1e-15).of(equatorial_coordinates.right_ascension.radians)
+      expect(propagated_coordinates.declination.radians)
+        .to be_within(1e-15).of(equatorial_coordinates.declination.radians)
+    end
+
+    it "propagates a star close to the speed limit like ERFA" do
+      equatorial_coordinates = Astronoby::Coordinates::Equatorial.new(
+        right_ascension: Astronoby::Angle.from_hms(17, 57, 48.49803),
+        declination: Astronoby::Angle.from_dms(4, 41, 36.2072),
+        epoch: Astronoby::JulianDate::J2000
+      )
+      instant = Astronoby::Instant.from_terrestrial_time(2466306.5)
+
+      propagated_coordinates = described_class.equatorial_coordinates_for(
+        equatorial_coordinates: equatorial_coordinates,
+        proper_motion_ra: Astronoby::AngularVelocity
+          .from_milliarcseconds_per_year(-798.58),
+        proper_motion_dec: Astronoby::AngularVelocity
+          .from_milliarcseconds_per_year(10328.12),
+        parallax: Astronoby::Angle.from_degree_arcseconds(548.31 / 1000.0),
+        radial_velocity: Astronoby::Velocity
+          .from_kilometers_per_second(140_000),
+        instant: instant
+      )
+
+      expect(propagated_coordinates.right_ascension.radians)
+        .to be_within(1e-12).of(4.702780139855891)
+      # ERFA: 4.702780139855891 rad (starpm)
+
+      expect(propagated_coordinates.declination.radians)
+        .to be_within(1e-12).of(0.08250476754174872)
+      # ERFA: 0.08250476754174872 rad (starpm)
+    end
   end
 
   describe ".velocity_vector_for" do
