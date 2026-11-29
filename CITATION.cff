@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: Astronoby
+abstract: "Astronomy and astrometry Ruby library for astronomical data and events."
+type: software
+authors:
+  - family-names: Hannequin
+    given-names: Rémy
+version: "0.12.0"
+date-released: 2026-11-24
+license: MIT
+repository-code: "https://github.com/rhannequin/astronoby"
+url: "https://github.com/rhannequin/astronoby"
+keywords:
+  - astronomy
+  - astrometry
+  - ephemeris
+  - ruby
