@@ -162,6 +162,8 @@ _If you are upgrading: please see [UPGRADING.md]._
 * Altitude crossings are about 35% faster and twilights 15%, as culminations
   are searched in time order with the hour angle rate they measure. Passes
   are about 20% faster and transits 12% ([#351])
+* Keep the list of supported kernel types in Astronoby instead of reading
+  `Ephem::SPK::TYPES`, which the next ephem release deprecates ([#360])
 
 ### Deprecations
 
@@ -229,6 +231,7 @@ will be removed in 0.14.0 ([#350]):
 [#357]: https://github.com/rhannequin/astronoby/pull/357
 [#358]: https://github.com/rhannequin/astronoby/pull/358
 [#359]: https://github.com/rhannequin/astronoby/pull/359
+[#360]: https://github.com/rhannequin/astronoby/pull/360
 
 ## 0.12.0 - 2026-11-24
 

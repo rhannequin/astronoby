@@ -8,6 +8,9 @@ module Astronoby
   # another.
   class Ephem
     LIGHT_TIME_MARGIN_IN_DAYS = 0.25
+    SUPPORTED_TYPES = [::Ephem::SPK::INPOP, ::Ephem::SPK::JPL_DE].freeze
+    private_constant :SUPPORTED_TYPES
+
     # Download an ephemeris file.
     #
     # @param name [String] Name of the ephemeris file, supported by the Ephem
@@ -32,10 +35,10 @@ module Astronoby
     #   Astronoby::Ephem.load("tmp/de440t.bsp")
     def self.load(target)
       spk = ::Ephem::SPK.open(target)
-      unless ::Ephem::SPK::TYPES.include?(spk&.type)
+      unless SUPPORTED_TYPES.include?(spk&.type)
         raise(
           EphemerisError,
-          "#{target} is not a valid type. Accepted: #{::Ephem::SPK::TYPES.join(", ")}"
+          "#{target} is not a valid type. Accepted: #{SUPPORTED_TYPES.join(", ")}"
         )
       end
 
@@ -54,7 +57,7 @@ module Astronoby
       if types.empty?
         raise EphemerisError,
           "No kernel is of a supported type. Accepted: " \
-          "#{::Ephem::SPK::TYPES.join(", ")}"
+          "#{SUPPORTED_TYPES.join(", ")}"
       end
 
       @type = types.first
