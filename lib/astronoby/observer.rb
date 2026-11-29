@@ -84,13 +84,15 @@ module Astronoby
       end
     end
 
-    # Computes the Earth-fixed rotation matrix R₃(GAST) * W (polar motion)
-    # for a given instant.
+    # Computes the rotation matrix from the Earth-fixed frame (ITRS) to the
+    # true equator and equinox of date, R₃(GAST) * Wᵀ, where W is the
+    # polar motion matrix, for a given instant.
     #
     # @param instant [Astronoby::Instant] the time instant
     # @return [Matrix] 3x3 rotation matrix
     def earth_fixed_rotation_matrix_for(instant)
-      EarthRotation.matrix_for(instant) * polar_motion_matrix_for(instant)
+      EarthRotation.matrix_for(instant) *
+        polar_motion_matrix_for(instant).transpose
     end
 
     # @param other [Astronoby::Observer] observer to compare with

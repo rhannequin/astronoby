@@ -256,11 +256,13 @@ RSpec.describe Astronoby::Teme do
       expect(horizontal).to be_a(Astronoby::Coordinates::Horizontal)
 
       expect(horizontal.altitude.degrees)
-        .to eq(-58.64799656481932)
+        .to eq(-58.64791213331388)
+      # ERFA:     -58.64800062
       # Skyfield: -58.64795799
 
       expect(horizontal.azimuth.degrees)
-        .to eq(223.89473411168188)
+        .to eq(223.89483026402385)
+      # ERFA:     223.89467492
       # Skyfield: 223.89478968
     end
   end

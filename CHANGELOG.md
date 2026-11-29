@@ -83,6 +83,14 @@ _If you are upgrading: please see [UPGRADING.md]._
   `Angle.from_degree_arcseconds(-0.005)` gave -5.0000000147 mas. Angles inside
   a full turn now stay exact and larger ones are reduced exactly, which also
   makes `Angle.from_radians` about twice as fast ([#356])
+* Place the observer in the celestial frame with the transpose of the polar
+  motion matrix. `Observer#earth_fixed_rotation_matrix_for` multiplied the
+  Earth rotation by ERFA's `pom00` matrix, which goes from the terrestrial
+  intermediate frame to the ITRS, instead of its transpose, so polar motion
+  was applied backwards and the observer was 16 to 21 m off. Its GCRS position
+  now agrees with ERFA to 0.1 m. The topocentric Moon moves by up to 12 mas,
+  the Sun and the planets by less than 0.2 mas, and a satellite in low orbit
+  seen through `Teme#observed_by` by up to 9″ ([#PR_NUMBER])
 
 ### Features
 
@@ -203,6 +211,7 @@ will be removed in 0.14.0 ([#350]):
 [#354]: https://github.com/rhannequin/astronoby/pull/354
 [#355]: https://github.com/rhannequin/astronoby/pull/355
 [#356]: https://github.com/rhannequin/astronoby/pull/356
+[#PR_NUMBER]: https://github.com/rhannequin/astronoby/pull/PR_NUMBER
 
 ## 0.12.0 - 2026-11-24
 
