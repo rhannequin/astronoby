@@ -88,7 +88,7 @@ _If you are upgrading: please see [UPGRADING.md]._
   instant instead of moving its geometric position. In 2040, positions move
   by 1.6 mas for Arcturus and 0.15″ for Barnard's star, and they now agree
   with `starpm` to better than a microarcsecond. Propagation is about 1 µs
-  slower ([#XXX])
+  slower ([#357])
 
 ### Features
 
@@ -209,7 +209,7 @@ will be removed in 0.14.0 ([#350]):
 [#354]: https://github.com/rhannequin/astronoby/pull/354
 [#355]: https://github.com/rhannequin/astronoby/pull/355
 [#356]: https://github.com/rhannequin/astronoby/pull/356
-[#XXX]: https://github.com/rhannequin/astronoby/pull/XXX
+[#357]: https://github.com/rhannequin/astronoby/pull/357
 
 ## 0.12.0 - 2026-11-24
 
