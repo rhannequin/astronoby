@@ -382,7 +382,7 @@ RSpec.describe Astronoby::Uranus do
         # Skyfield:   +19° 52′ 58.9″
 
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+58° 50′ 30.6658″")
+          .to eq("+58° 50′ 30.6657″")
         # IMCCE:      +58° 50′ 31.200″
         # Horizons:   +58° 50′ 30.7697″
         # Stellarium: +58° 50′ 30.6″

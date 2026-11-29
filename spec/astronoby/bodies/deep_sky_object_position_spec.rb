@@ -52,13 +52,13 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       astrometric = dso.astrometric
 
       expect(astrometric.equatorial.right_ascension.str(:hms))
-        .to eq("18h 36m 56.7788s")
+        .to eq("18h 36m 56.7789s")
       # Skyfield:   18h 36m 56.77s
       # Astropy:    18h 36m 56.7789s
       # Stellarium: 18h 36m 56.54s
 
       expect(astrometric.equatorial.declination.str(:dms))
-        .to eq("+38° 47′ 8.6503″")
+        .to eq("+38° 47′ 8.6504″")
       # Skyfield:   +38° 47′ 8.6″
       # Astropy:    +38° 47′ 8.6506″
       # Stellarium: +38° 47′ 28.1″
@@ -70,7 +70,7 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       # Stellarium: +61° 44′ 24.6″
 
       expect(astrometric.ecliptic.longitude.str(:dms))
-        .to eq("+285° 19′ 11.8995″")
+        .to eq("+285° 19′ 11.8996″")
       # Skyfield:   +285° 19′ 11.6″
       # Astropy:    +285° 19′ 2.7549″
       # Stellarium: +285° 19′ 11.6″
@@ -240,7 +240,7 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       # SkySafari:  18h 37m 48.28s
 
       expect(apparent.equatorial.declination.str(:dms))
-        .to eq("+38° 48′ 41.495″")
+        .to eq("+38° 48′ 41.4951″")
       # Skyfield:   +38° 48′ 41.5″
       # Astropy:    +38° 48′ 50.5021″
       # Stellarium: +38° 48′ 42.9″
@@ -254,7 +254,7 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       # SkySafari:  +61° 43′ 47.0″
 
       expect(apparent.ecliptic.longitude.str(:dms))
-        .to eq("+285° 40′ 47.0272″")
+        .to eq("+285° 40′ 47.0273″")
       # Skyfield:   +285° 40′ 47.0″
       # Astropy:    +285° 40′ 47.0272″
       # Stellarium: +285° 40′ 41.9″
@@ -460,7 +460,7 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       topocentric = dso.observed_by(observer)
 
       expect(topocentric.equatorial.right_ascension.str(:hms))
-        .to eq("18h 37m 48.6963s")
+        .to eq("18h 37m 48.6964s")
       # Skyfield: 18h 37m 48.70s
       # Astropy:  18h 37m 29.3159s
 

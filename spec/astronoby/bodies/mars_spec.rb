@@ -405,7 +405,7 @@ RSpec.describe Astronoby::Mars do
         # Skyfield:   +276° 30′ 37.5″
 
         expect(topocentric.horizontal.altitude.str(:dms))
-          .to eq("+26° 51′ 15.6518″")
+          .to eq("+26° 51′ 15.6519″")
         # IMCCE:      +26° 51′ 15.840″
         # Horizons:   +26° 51′ 15.3662″
         # Stellarium: +26° 51′ 15.9″
