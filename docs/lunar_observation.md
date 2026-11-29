@@ -17,8 +17,8 @@ Libration is the apparent oscillation that lets an observer on Earth see slightl
 ```rb
 libration = moon.libration
 
-libration.longitude.str(:dms) # => "-2° 5′ 4.4219″"
-libration.latitude.str(:dms)  # => "+0° 28′ 45.9616″"
+libration.longitude.str(:dms) # => "-2° 5′ 4.419″"
+libration.latitude.str(:dms)  # => "+0° 28′ 45.9583″"
 ```
 
 By default this is the analytic optical plus physical libration from Meeus's series. Compared with the lunar orientation integrated in the JPL DE solution (as reported by JPL Horizons), the libration in longitude and the position angle of the axis agree to within a few arcseconds, while the libration in latitude agrees to about 0.02 degrees. That residual is the well known difference between the mean lunar equator used by the classical Meeus method and the DE mean-Earth frame. It is eliminated by loading an orientation kernel.
@@ -55,7 +55,7 @@ Astronoby::Orientation.download(
 `Astronoby::Moon#position_angle_of_axis` returns the position angle of the Moon's axis of rotation, the angle of the projection of the lunar north pole, measured eastward from the north point of the disk. It is returned as an `Astronoby::Angle`.
 
 ```rb
-moon.position_angle_of_axis.str(:dms) # => "-21° 48′ 46.657″"
+moon.position_angle_of_axis.str(:dms) # => "-21° 48′ 46.658″"
 ```
 
 ## Position angle of the bright limb
@@ -63,7 +63,7 @@ moon.position_angle_of_axis.str(:dms) # => "-21° 48′ 46.657″"
 `Astronoby::Moon#bright_limb_position_angle` returns the position angle of the midpoint of the illuminated limb, measured eastward from the north point of the disk, between 0 and 360 degrees. It is a geocentric quantity computed from the apparent equatorial coordinates of the Moon and the Sun, and it points towards the Sun, since the bright limb is the limb facing the Sun.
 
 ```rb
-moon.bright_limb_position_angle.str(:dms) # => "+248° 1′ 57.9467″"
+moon.bright_limb_position_angle.str(:dms) # => "+248° 1′ 57.932″"
 ```
 
 ## Parallactic angle
@@ -76,7 +76,7 @@ observer = Astronoby::Observer.new(
   longitude: Astronoby::Angle.from_degrees(2.3522)
 )
 
-moon.parallactic_angle(observer: observer).str(:dms) # => "+11° 42′ 47.1246″"
+moon.parallactic_angle(observer: observer).str(:dms) # => "+11° 42′ 46.9682″"
 ```
 
 ## See also

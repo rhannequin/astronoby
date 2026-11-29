@@ -69,7 +69,7 @@ topocentric.horizontal.azimuth.str(:dms)
 # => "+175° 34′ 32.4967″"
 
 topocentric.horizontal.altitude.str(:dms)
-# => "+64° 22′ 58.1962″"
+# => "+64° 22′ 58.1963″"
 ```
 
 You can learn more about coordinates on the [Coordinates page].

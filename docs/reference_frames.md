@@ -237,7 +237,7 @@ ecef.position[0].km
 # Convert ECEF to geodetic (WGS-84)
 geodetic = ecef.geodetic
 geodetic.latitude.str(:dms)
-# => "+10° 29′ 51.7526″"
+# => "-51° 45′ 29.7655″"
 
 # Convert to GCRS
 gcrs = teme.to_gcrs
