@@ -84,11 +84,11 @@ _If you are upgrading: please see [UPGRADING.md]._
   a full turn now stay exact and larger ones are reduced exactly, which also
   makes `Angle.from_radians` about twice as fast ([#356])
 * Propagate stars with the light-time term of ERFA's `starpm`, which moves
-  the star from where it was seen at J2000 to where it is seen at the target
-  instant instead of moving its geometric position. In 2040, positions move
-  by 1.6 mas for Arcturus and 0.15″ for Barnard's star, and they now agree
-  with `starpm` to better than a microarcsecond. Propagation is about 1 µs
-  slower ([#357])
+  the star from where it was seen at the catalogue epoch to where it is seen
+  at the target instant instead of moving its geometric position. In 2040,
+  positions move by 1.6 mas for Arcturus and 0.15″ for Barnard's star, and
+  they now agree with `starpm` to better than a microarcsecond. Propagation
+  is about 1 µs slower ([#357])
 
 ### Features
 
