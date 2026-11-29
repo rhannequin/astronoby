@@ -257,12 +257,12 @@ RSpec.describe Astronoby::Teme do
 
       expect(horizontal.altitude.degrees)
         .to be_within(1e-9).of(-58.64791213331388)
-      # ERFA:     -58.64800062 (alt/az frame without polar motion here)
+      # ERFA:     -58.6479121332 (polar motion on the observer only)
       # Skyfield: -58.64795799
 
       expect(horizontal.azimuth.degrees)
         .to be_within(1e-9).of(223.89483026402385)
-      # ERFA:     223.89467492 (alt/az frame without polar motion here)
+      # ERFA:     223.8948302639 (polar motion on the observer only)
       # Skyfield: 223.89478968
     end
   end
