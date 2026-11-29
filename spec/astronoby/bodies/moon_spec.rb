@@ -55,7 +55,7 @@ RSpec.describe Astronoby::Moon do
       # Skyfield: 10h 48m 34.87s
 
       expect(geometric.equatorial.declination.str(:dms))
-        .to eq("+7° 34′ 51.4355″")
+        .to eq("+7° 34′ 51.4356″")
       # IMCCE:    +7° 34′ 51.439″
       # Skyfield: +7° 34′ 51.4″
 
@@ -65,7 +65,7 @@ RSpec.describe Astronoby::Moon do
       # Skyfield: +0° 0′ 33.1″
 
       expect(geometric.ecliptic.longitude.str(:dms))
-        .to eq("+160° 39′ 3.3774″")
+        .to eq("+160° 39′ 3.3775″")
       # IMCCE:    +160° 39′ 3.365″
       # Skyfield: +161° 0′ 10.3″
 
@@ -136,7 +136,7 @@ RSpec.describe Astronoby::Moon do
       # Skyfield: 23h 36m 54.83s
 
       expect(astrometric.equatorial.declination.str(:dms))
-        .to eq("-2° 50′ 44.4776″")
+        .to eq("-2° 50′ 44.4777″")
       # IMCCE:    -2° 50′ 44.459″
       # Skyfield: -2° 50′ 44.5″
 
@@ -146,7 +146,7 @@ RSpec.describe Astronoby::Moon do
       # Skyfield: -0° 19′ 14.9″
 
       expect(astrometric.ecliptic.longitude.str(:dms))
-        .to eq("+353° 34′ 30.5794″")
+        .to eq("+353° 34′ 30.5795″")
       # IMCCE:    +353° 34′ 30.636″
       # Skyfield: +353° 55′ 37.5″
 
@@ -200,7 +200,7 @@ RSpec.describe Astronoby::Moon do
       mean_of_date = planet.mean_of_date
 
       expect(mean_of_date.equatorial.right_ascension.str(:hms))
-        .to eq("23h 38m 11.1834s")
+        .to eq("23h 38m 11.1835s")
       # IMCCE:  23h 38m 11.1872s
 
       expect(mean_of_date.equatorial.declination.str(:dms))
@@ -212,7 +212,7 @@ RSpec.describe Astronoby::Moon do
       # IMCCE:  -0° 19′ 14.850″
 
       expect(mean_of_date.ecliptic.longitude.str(:dms))
-        .to eq("+353° 55′ 16.7499″")
+        .to eq("+353° 55′ 16.75″")
       # IMCCE:  +353° 55′ 16.808″
 
       # Note: mean of date distance doesn't really make sense
@@ -265,22 +265,22 @@ RSpec.describe Astronoby::Moon do
       apparent = planet.apparent
 
       expect(apparent.equatorial.right_ascension.str(:hms))
-        .to eq("23h 38m 11.26s")
+        .to eq("23h 38m 11.2601s")
       # IMCCE:    23h 38m 11.2637s
       # Skyfield: 23h 38m 11.26s
 
       expect(apparent.equatorial.declination.str(:dms))
-        .to eq("-2° 42′ 30.9506″")
+        .to eq("-2° 42′ 30.9507″")
       # IMCCE:    -2° 42′ 30.932″
       # Skyfield: -2° 42′ 31.0″
 
       expect(apparent.ecliptic.latitude.str(:dms))
-        .to eq("-0° 19′ 14.9146″")
+        .to eq("-0° 19′ 14.9147″")
       # IMCCE:    -0° 19′ 14.911″
       # Skyfield: -0° 19′ 14.9″
 
       expect(apparent.ecliptic.longitude.str(:dms))
-        .to eq("+353° 55′ 17.4735″")
+        .to eq("+353° 55′ 17.4736″")
       # IMCCE:    +353° 55′ 17.473″
       # Skyfield: +353° 55′ 17.5″
 
@@ -388,14 +388,14 @@ RSpec.describe Astronoby::Moon do
         # Skyfield:   23h 42m 13.10s
 
         expect(topocentric.equatorial.declination.str(:dms))
-          .to eq("-2° 43′ 50.1246″")
+          .to eq("-2° 43′ 50.1247″")
         # IMCCE:      -2° 43′ 50.110″
         # Horizons:   -2° 43′ 50.12197″
         # Stellarium: -2° 43′ 49.9″
         # Skyfield:   -2° 43′ 50.1″
 
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+92° 40′ 8.7363″")
+          .to eq("+92° 40′ 8.7364″")
         # IMCCE:      +92° 40′ 8.760″
         # Horizons:   +92° 40′ 8.7334″
         # Stellarium: +92° 40′ 8.7″
@@ -426,7 +426,7 @@ RSpec.describe Astronoby::Moon do
 
         aggregate_failures do
           expect(horizontal.azimuth.str(:dms))
-            .to eq("+270° 40′ 41.7474″")
+            .to eq("+270° 40′ 41.7475″")
           # Horizons:   +270° 40′ 41.7498″
           # Stellarium: +270° 40′ 42.5″
           # Skyfield:   +270° 40′ 41.7″
@@ -474,7 +474,7 @@ RSpec.describe Astronoby::Moon do
 
       phase_angle = moon.phase_angle
 
-      expect(phase_angle.str(:dms)).to eq "+38° 15′ 23.8188″"
+      expect(phase_angle.str(:dms)).to eq "+38° 15′ 23.8189″"
       # IMCCE:    +38° 15′ 3.9599″
       # Horizons: +38° 15′ 8.64″
       # Skyfield: +38° 15′ 3.7″
@@ -624,7 +624,7 @@ RSpec.describe Astronoby::Moon do
       angular_diameter = planet.angular_diameter
 
       expect(angular_diameter.str(:dms))
-        .to eq("+0° 32′ 56.662″")
+        .to eq("+0° 32′ 56.6621″")
       # IMCCE:    +0° 32′ 56.662″
       # Horizons: +0° 32′ 56.662″
       # Skyfield: +0° 32′ 56.662″
@@ -777,7 +777,7 @@ RSpec.describe Astronoby::Moon do
 
         aggregate_failures do
           expect(libration.longitude.str(:dms))
-            .to eq("-2° 4′ 44.4367″")
+            .to eq("-2° 4′ 44.4368″")
           # Horizons: -2° 4′ 44.4396″
           expect(libration.latitude.str(:dms))
             .to eq("+0° 27′ 27.7225″")
@@ -797,7 +797,7 @@ RSpec.describe Astronoby::Moon do
       position_angle = moon.position_angle_of_axis
 
       expect(position_angle.str(:dms))
-        .to eq("-21° 48′ 46.658″")
+        .to eq("-21° 48′ 46.6581″")
       # Horizons: 338° 11′ 26.9″
       # IMCCE:    338° 11′ 24″
     end
@@ -811,7 +811,7 @@ RSpec.describe Astronoby::Moon do
       position_angle = moon.position_angle_of_axis
 
       expect(position_angle.str(:dms))
-        .to eq("+20° 11′ 28.1054″")
+        .to eq("+20° 11′ 28.1055″")
       # Horizons: +20° 11′ 15.7″
       # IMCCE:    +20° 11′ 24″
     end
@@ -827,7 +827,7 @@ RSpec.describe Astronoby::Moon do
         )
 
         expect(moon.position_angle_of_axis.str(:dms))
-          .to eq("+20° 11′ 15.8242″")
+          .to eq("+20° 11′ 15.8243″")
         # Horizons: +20° 11′ 15.72″
       end
     end
@@ -847,7 +847,7 @@ RSpec.describe Astronoby::Moon do
       moon = described_class.new(instant: instant, ephem: test_ephem_inpop_full)
 
       expect(moon.bright_limb_position_angle.str(:dms))
-        .to eq("+285° 2′ 38.6751″")
+        .to eq("+285° 2′ 38.6752″")
       # Meeus: 285°
     end
 
@@ -858,7 +858,7 @@ RSpec.describe Astronoby::Moon do
       moon = described_class.new(instant: instant, ephem: ephem)
 
       expect(moon.bright_limb_position_angle.str(:dms))
-        .to eq("+248° 1′ 57.9302″")
+        .to eq("+248° 1′ 57.9303″")
     end
   end
 

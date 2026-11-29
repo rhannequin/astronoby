@@ -98,6 +98,10 @@ _If you are upgrading: please see [UPGRADING.md]._
   the topocentric Moon moves by about 12 mas, the Sun and the planets by less
   than 0.2 mas, and a satellite 500 km overhead seen through
   `Teme#observed_by` by about 9″ ([#358])
+* `Angle#str(:dms)` and `Angle#str(:hms)` truncated the seconds to the
+  precision instead of rounding them, so 35.18939999…″ printed as 35.1893″.
+  They are now rounded, and a rounding to 60 carries into the minutes and
+  the degrees or hours ([#359])
 
 ### Features
 
@@ -205,6 +209,10 @@ will be removed in 0.14.0 ([#350]):
   0.03″ over a few decades, and `AngularVelocity#milliarcseconds_per_year`
   returns different values for negative angular velocities and for those
   beyond a full turn per second ([#355])
+* `Angle#str(:dms)`, `Angle#str(:hms)`, `Dms#format` and `Hms#format` round
+  the seconds instead of truncating them, so the last digit can go up by
+  one. A value rounding up to a full turn prints as `+360° 0′ 0.0″` or
+  `24h 0m 0.0s` ([#359])
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334
@@ -220,6 +228,7 @@ will be removed in 0.14.0 ([#350]):
 [#356]: https://github.com/rhannequin/astronoby/pull/356
 [#357]: https://github.com/rhannequin/astronoby/pull/357
 [#358]: https://github.com/rhannequin/astronoby/pull/358
+[#359]: https://github.com/rhannequin/astronoby/pull/359
 
 ## 0.12.0 - 2026-11-24
 

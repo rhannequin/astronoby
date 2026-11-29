@@ -76,7 +76,7 @@ RSpec.describe Astronoby::Precession do
         eq("12h 34m 34.1434s")
       )
       expect(precessed_coordinates.declination.str(:dms)).to(
-        eq("+29° 49′ 8.3259″")
+        eq("+29° 49′ 8.326″")
       )
     end
 
@@ -103,7 +103,7 @@ RSpec.describe Astronoby::Precession do
         eq("12h 35m 18.383s")
       )
       expect(precessed_coordinates.declination.str(:dms)).to(
-        eq("+29° 44′ 10.8629″")
+        eq("+29° 44′ 10.863″")
       )
     end
   end

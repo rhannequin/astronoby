@@ -34,7 +34,7 @@ RSpec.describe Astronoby::Nutation do
       nutation_in_longitude = nutation.nutation_in_longitude
 
       expect(nutation_in_longitude.str(:dms))
-        .to eq("+0° 0′ 15.1713″")
+        .to eq("+0° 0′ 15.1714″")
       # Skyfield: +0° 0′ 15.1714″
     end
 
@@ -72,7 +72,7 @@ RSpec.describe Astronoby::Nutation do
       nutation_in_obliquity = nutation.nutation_in_obliquity
 
       expect(nutation_in_obliquity.str(:dms))
-        .to eq("+0° 0′ 8.9108″")
+        .to eq("+0° 0′ 8.9109″")
       # Skyfield: +0° 0′ 8.9108″
     end
 

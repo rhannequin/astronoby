@@ -69,7 +69,7 @@ topocentric.horizontal.azimuth.str(:dms)
 # => "+175° 34′ 32.4967″"
 
 topocentric.horizontal.altitude.str(:dms)
-# => "+64° 22′ 58.1962″"
+# => "+64° 22′ 58.1963″"
 ```
 
 You can learn more about coordinates on the [Coordinates page].
@@ -177,7 +177,7 @@ moon.libration.latitude.str(:dms)
 # => "+0° 28′ 45.9577″"
 
 moon.position_angle_of_axis.str(:dms)
-# => "-21° 48′ 46.6579″"
+# => "-21° 48′ 46.658″"
 
 moon.bright_limb_position_angle.str(:dms)
 # => "+248° 1′ 57.9314″"
@@ -265,7 +265,7 @@ vega_j2000 = Astronoby::Coordinates::Equatorial.new(
 vega = Astronoby::DeepSkyObject.new(equatorial_coordinates: vega_j2000)
 
 sky[vega].at(instant).apparent.equatorial.right_ascension.str(:hms)
-# => "18h 37m 48.2676s"
+# => "18h 37m 48.2677s"
 ```
 
 You can learn more about deep-sky objects, and about converting many points to

@@ -50,12 +50,12 @@ RSpec.describe Astronoby::Neptune do
       # Skyfield: 4469473874 45168128 -92786635
 
       expect(geometric.equatorial.right_ascension.str(:hms))
-        .to eq("0h 2m 18.9615s")
+        .to eq("0h 2m 18.9616s")
       # IMCCE:    0h 2m 18.96305s
       # Skyfield: 0h 2m 18.96s
 
       expect(geometric.equatorial.declination.str(:dms))
-        .to eq("-1° 11′ 21.2402″")
+        .to eq("-1° 11′ 21.2403″")
       # IMCCE:    -1° 11′ 21.197″
       # Skyfield: -1° 11′ 21.2″
 
@@ -65,7 +65,7 @@ RSpec.describe Astronoby::Neptune do
       # Skyfield: -1° 19′ 16.0″
 
       expect(geometric.ecliptic.longitude.str(:dms))
-        .to eq("+0° 3′ 29.1763″")
+        .to eq("+0° 3′ 29.1764″")
       # IMCCE:    +0° 3′ 29.214″
       # Skyfield: +0° 24′ 59.8″
 
@@ -118,22 +118,22 @@ RSpec.describe Astronoby::Neptune do
       astrometric = planet.astrometric
 
       expect(astrometric.equatorial.right_ascension.str(:hms))
-        .to eq("0h 8m 5.7504s")
+        .to eq("0h 8m 5.7505s")
       # IMCCE:    0h 8m 5.7519s
       # Skyfield: 0h 8m 5.75s
 
       expect(astrometric.equatorial.declination.str(:dms))
-        .to eq("-0° 35′ 37.2556″")
+        .to eq("-0° 35′ 37.2557″")
       # IMCCE:    -0° 35′ 37.211″
       # Skyfield: -0° 35′ 37.3″
 
       expect(astrometric.ecliptic.latitude.str(:dms))
-        .to eq("-1° 20′ 58.8551″")
+        .to eq("-1° 20′ 58.8552″")
       # IMCCE:    -1° 20′ 58.823″
       # Skyfield: -1° 20′ 57.5″
 
       expect(astrometric.ecliptic.longitude.str(:dms))
-        .to eq("+1° 37′ 15.5231″")
+        .to eq("+1° 37′ 15.5232″")
       # IMCCE:    +1° 37′ 15.560″
       # Skyfield: +1° 58′ 46.1″
 
@@ -191,15 +191,15 @@ RSpec.describe Astronoby::Neptune do
       # IMCCE:  0h 9m 24.6353s
 
       expect(mean_of_date.equatorial.declination.str(:dms))
-        .to eq("-0° 27′ 3.5542″")
+        .to eq("-0° 27′ 3.5543″")
       # IMCCE:  -0° 27′ 3.510″
 
       expect(mean_of_date.ecliptic.latitude.str(:dms))
-        .to eq("-1° 20′ 57.526″")
+        .to eq("-1° 20′ 57.5261″")
       # IMCCE:  -1° 20′ 57.494″
 
       expect(mean_of_date.ecliptic.longitude.str(:dms))
-        .to eq("+1° 58′ 46.0673″")
+        .to eq("+1° 58′ 46.0674″")
       # IMCCE:  +1° 58′ 46.105″
 
       # Note: mean of date distance doesn't really make sense
@@ -257,7 +257,7 @@ RSpec.describe Astronoby::Neptune do
       # Skyfield: 0h 9m 25.38s
 
       expect(apparent.equatorial.declination.str(:dms))
-        .to eq("-0° 26′ 57.8668″")
+        .to eq("-0° 26′ 57.8669″")
       # IMCCE:    -0° 26′ 57.822″
       # Skyfield: -0° 26′ 57.9″
 
@@ -267,7 +267,7 @@ RSpec.describe Astronoby::Neptune do
       # Skyfield: -1° 20′ 57.1″
 
       expect(apparent.ecliptic.longitude.str(:dms))
-        .to eq("+1° 58′ 58.4126″")
+        .to eq("+1° 58′ 58.4127″")
       # IMCCE:    +1° 58′ 58.450″
       # Skyfield: +1° 58′ 58.4″
 
@@ -368,28 +368,28 @@ RSpec.describe Astronoby::Neptune do
 
       aggregate_failures do
         expect(topocentric.equatorial.right_ascension.str(:hms))
-          .to eq("0h 9m 25.4006s")
+          .to eq("0h 9m 25.4007s")
         # IMCCE:      0h 9m 25.4021s
         # Horizons:   0h 9m 25.397981s
         # Stellarium: 0h 9m 25.47s
         # Skyfield:   0h 9m 25.40s
 
         expect(topocentric.equatorial.declination.str(:dms))
-          .to eq("-0° 26′ 58.0917″")
+          .to eq("-0° 26′ 58.0918″")
         # IMCCE:      -0° 26′ 58.047″
         # Horizons:   -0° 26′ 58.08781″
         # Stellarium: -0° 26′ 57.5″
         # Skyfield:   -0° 26′ 58.1″
 
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+122° 25′ 48.3759″")
+          .to eq("+122° 25′ 48.376″")
         # IMCCE:      +122° 25′ 47.640″
         # Horizons:   +122° 25′ 48.4763″
         # Stellarium: +122° 25′ 46.1″
         # Skyfield:   +122° 25′ 48.3″
 
         expect(topocentric.horizontal.altitude.str(:dms))
-          .to eq("+24° 33′ 48.7151″")
+          .to eq("+24° 33′ 48.7152″")
         # IMCCE:      +24° 33′ 48.240″
         # Horizons:   +24° 33′ 48.7809″
         # Stellarium: +24° 33′ 48.0″
@@ -455,7 +455,7 @@ RSpec.describe Astronoby::Neptune do
       angular_diameter = planet.angular_diameter
 
       expect(angular_diameter.str(:dms))
-        .to eq("+0° 0′ 2.3333″")
+        .to eq("+0° 0′ 2.3334″")
       # IMCCE:    +0° 0′ 2.3333″
       # Horizons: +0° 0′ 2.3333″
       # Skyfield: +0° 0′ 2.3333″

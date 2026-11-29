@@ -36,7 +36,7 @@ RSpec.describe Astronoby::MeanObliquity do
         instant = Astronoby::Instant.from_time(Time.utc(2009, 7, 6, 0, 0, 0))
         obliquity = described_class.at(instant)
 
-        expect(obliquity.str(:dms)).to eq "+23° 26′ 16.9518″"
+        expect(obliquity.str(:dms)).to eq "+23° 26′ 16.9519″"
       end
     end
 

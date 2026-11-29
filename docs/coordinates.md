@@ -38,7 +38,7 @@ saturn = sky.saturn.at(instant)
 equatorial = saturn.apparent.equatorial
 
 equatorial.right_ascension.str(:hms)
-# => "20h 45m 2.6687s"
+# => "20h 45m 2.6688s"
 ```
 
 You can learn more about angles on the [Angle page].
@@ -51,7 +51,7 @@ is at -90°.
 
 ```rb
 equatorial.declination.str(:dms)
-# => "-18° 46′ 16.0992″"
+# => "-18° 46′ 16.0993″"
 ```
 
 ### Hour angle
@@ -65,7 +65,7 @@ time. By convention, the hour angle is usually displayed in hours.
 longitude = Astronoby::Angle.from_degrees(2)
 
 equatorial.compute_hour_angle(longitude: longitude, time: time).str(:hms)
-# => "23h 27m 54.1918s"
+# => "23h 27m 54.1919s"
 ```
 
 ## Ecliptic
@@ -103,7 +103,7 @@ saturn = sky.saturn.at(instant)
 ecliptic = saturn.apparent.ecliptic
 
 ecliptic.latitude.str(:dms)
-# => "-0° 41′ 32.2025″"
+# => "-0° 41′ 32.2026″"
 ```
 
 ### Longitude
@@ -233,6 +233,8 @@ is particularly useful for satellite tracking, where a propagator produces ECEF
 positions via `Astronoby::Teme#to_ecef`:
 
 ```rb
+instant = Astronoby::Instant.from_time(Time.utc(2004, 4, 6, 7, 51, 28.386))
+
 teme = Astronoby::Teme.new(
   position: Astronoby::Distance.vector_from_meters(
     [5_094_180.16, 6_127_644.66, 6_380_344.53]
@@ -249,7 +251,7 @@ geodetic.latitude.str(:dms)
 # => "+38° 48′ 3.3038″"
 
 geodetic.longitude.str(:dms)
-# => "+97° 27′ 6.7374″"
+# => "+97° 27′ 6.7375″"
 
 geodetic.elevation.km.round
 # => 3838

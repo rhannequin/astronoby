@@ -42,7 +42,7 @@ RSpec.describe Astronoby::Refraction do
         observer: observer
       )
 
-      expect(angle.str(:dms, precision: 2)).to eq "+0° 21′ 48.78″"
+      expect(angle.str(:dms, precision: 2)).to eq "+0° 21′ 48.79″"
       # Skyfield: 21′ 48.60″
     end
 
@@ -57,7 +57,7 @@ RSpec.describe Astronoby::Refraction do
         observer: observer
       )
 
-      expect(angle.str(:dms, precision: 2)).to eq "+0° 9′ 39.63″"
+      expect(angle.str(:dms, precision: 2)).to eq "+0° 9′ 39.64″"
       # Skyfield: 9′ 39.55″
     end
 
@@ -72,7 +72,7 @@ RSpec.describe Astronoby::Refraction do
         observer: observer
       )
 
-      expect(angle.str(:dms, precision: 2)).to eq "+0° 0′ 59.81″"
+      expect(angle.str(:dms, precision: 2)).to eq "+0° 0′ 59.82″"
       # Skyfield: 59.81″
     end
 

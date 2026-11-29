@@ -60,7 +60,7 @@ RSpec.describe Astronoby::Sun do
       # Skyfield: -18° 0′ 31.7″
 
       expect(geometric.ecliptic.latitude.str(:dms))
-        .to eq("+1° 14′ 30.7985″")
+        .to eq("+1° 14′ 30.7986″")
       # IMCCE:    +1° 14′ 30.684″
       # Skyfield: +1° 14′ 20.2″
 
@@ -128,12 +128,12 @@ RSpec.describe Astronoby::Sun do
       # Skyfield: -3° 3′ 50.9″
 
       expect(astrometric.ecliptic.latitude.str(:dms))
-        .to eq("+0° 0′ 2.2275″")
+        .to eq("+0° 0′ 2.2276″")
       # IMCCE:    +0° 0′ 2.228″
       # Skyfield: -0° 0′ 0.5″
 
       expect(astrometric.ecliptic.longitude.str(:dms))
-        .to eq("+187° 43′ 27.346″")
+        .to eq("+187° 43′ 27.3461″")
       # IMCCE:    +187° 43′ 27.364″
       # Skyfield: +187° 5′ 5.6″
 
@@ -191,15 +191,15 @@ RSpec.describe Astronoby::Sun do
       # IMCCE:  12h 29m 41.9518s
 
       expect(mean_of_date.equatorial.declination.str(:dms))
-        .to eq("-3° 12′ 22.7194″")
+        .to eq("-3° 12′ 22.7195″")
       # IMCCE:  -3° 12′ 22.726″
 
       expect(mean_of_date.ecliptic.latitude.str(:dms))
-        .to eq("-0° 0′ 0.4544″")
+        .to eq("-0° 0′ 0.4545″")
       # IMCCE:  -0° 0′ 0.454″
 
       expect(mean_of_date.ecliptic.longitude.str(:dms))
-        .to eq("+188° 5′ 2.2487″")
+        .to eq("+188° 5′ 2.2488″")
       # IMCCE:  +188° 5′ 2.267″
 
       # Note: mean of date distance doesn't really make sense
@@ -375,21 +375,21 @@ RSpec.describe Astronoby::Sun do
         # Skyfield:   12h 29m 41.43s
 
         expect(topocentric.equatorial.declination.str(:dms))
-          .to eq("-3° 12′ 17.5006″")
+          .to eq("-3° 12′ 17.5007″")
         # IMCCE:      -3° 12′ 17.508″
         # Horizons:   -3° 12′ 17.50513″
         # Stellarium: -3° 12′ 17.5″
         # Skyfield:   -3° 12′ 17.5″
 
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+93° 44′ 20.1997″")
+          .to eq("+93° 44′ 20.1998″")
         # IMCCE:      +93° 44′ 20.040″
         # Horizons:   +93° 44′ 20.1653″
         # Stellarium: +93° 44′ 20.1″
         # Skyfield:   +93° 44′ 20.2″
 
         expect(topocentric.horizontal.altitude.str(:dms))
-          .to eq("+16° 16′ 19.7087″")
+          .to eq("+16° 16′ 19.7088″")
         # IMCCE:      +16° 16′ 18.120″
         # Horizons:   +16° 16′ 18.804″
         # Stellarium: +16° 16′ 18.3″
@@ -414,7 +414,7 @@ RSpec.describe Astronoby::Sun do
         aggregate_failures do
           expect(horizontal).to be_refracted
           expect(horizontal.azimuth.str(:dms))
-            .to eq("+93° 44′ 20.1997″")
+            .to eq("+93° 44′ 20.1998″")
           # Horizons:   +93° 44′ 20.1644″
           # Stellarium: +93° 44′ 20.2″
           # Skyfield:   +93° 44′ 20.2″
@@ -451,7 +451,7 @@ RSpec.describe Astronoby::Sun do
       sun = described_class.new(instant: instant, ephem: ephem)
 
       expect(sun.angular_diameter.str(:dms))
-        .to eq "+0° 32′ 22.499″"
+        .to eq "+0° 32′ 22.4991″"
       # Result from the book: 0° 32′″
     end
 
@@ -467,7 +467,7 @@ RSpec.describe Astronoby::Sun do
       sun = described_class.new(instant: instant, ephem: ephem)
 
       expect(sun.angular_diameter.str(:dms))
-        .to eq "+0° 31′ 32.0754″"
+        .to eq "+0° 31′ 32.0755″"
       # Result from the book: 0° 32′″
     end
 
@@ -496,7 +496,7 @@ RSpec.describe Astronoby::Sun do
       angular_diameter = sun.angular_diameter
 
       expect(angular_diameter.str(:dms))
-        .to eq("+0° 31′ 56.0457″")
+        .to eq("+0° 31′ 56.0458″")
       # IMCCE:    +0° 31′ 56.0457″
       # Horizons: +0° 31′ 56.046″
       # Skyfield: +0° 31′ 56.8719″

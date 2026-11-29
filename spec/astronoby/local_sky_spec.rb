@@ -348,7 +348,7 @@ RSpec.describe Astronoby::LocalSky do
       expect(culminations[1].instant.to_time)
         .to be_within(0.01).of(Time.utc(2025, 10, 1, 23, 40, 5.21))
       expect(culminations.map { _1.altitude.str(:dms, precision: 3) })
-        .to eq(["+37° 46′ 5.69″", "-44° 45′ 6.788″"])
+        .to eq(["+37° 46′ 5.691″", "-44° 45′ 6.789″"])
       # IMCCE, true altitude at these instants: +37° 46′ 5.6912″,
       #   -44° 45′ 6.7886″
       # Skyfield: 2025-10-01T11:40:14.85Z +37° 46′ 5.6908″,
@@ -423,7 +423,7 @@ RSpec.describe Astronoby::LocalSky do
       sky = Astronoby::Sky.new(test_ephem)
 
       expect(sky.over(paris).inspect)
-        .to eq("#<Astronoby::LocalSky +48° 50′ 11.8103″ +2° 20′ 12.03″>")
+        .to eq("#<Astronoby::LocalSky +48° 50′ 11.8104″ +2° 20′ 12.03″>")
     end
   end
 end

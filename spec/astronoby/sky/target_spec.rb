@@ -305,13 +305,13 @@ RSpec.describe Astronoby::Sky::Target do
       sky = Astronoby::Sky.new(test_ephem)
       vega = Astronoby::DeepSkyObject.new(
         equatorial_coordinates: Astronoby::Coordinates::Equatorial.new(
-          right_ascension: Astronoby::Angle.from_hms(18, 36, 56.33635),
+          right_ascension: Astronoby::Angle.from_hms(18, 36, 56.3364),
           declination: Astronoby::Angle.from_dms(38, 47, 1.2802)
         )
       )
 
       expect(sky[vega].inspect).to eq(
-        "#<Astronoby::Sky::Target 18h 36m 56.3363s +38° 47′ 1.2801″>"
+        "#<Astronoby::Sky::Target 18h 36m 56.3364s +38° 47′ 1.2802″>"
       )
     end
   end

@@ -52,13 +52,13 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       astrometric = dso.astrometric
 
       expect(astrometric.equatorial.right_ascension.str(:hms))
-        .to eq("18h 36m 56.7788s")
+        .to eq("18h 36m 56.7789s")
       # Skyfield:   18h 36m 56.77s
       # Astropy:    18h 36m 56.7789s
       # Stellarium: 18h 36m 56.54s
 
       expect(astrometric.equatorial.declination.str(:dms))
-        .to eq("+38° 47′ 8.6503″")
+        .to eq("+38° 47′ 8.6504″")
       # Skyfield:   +38° 47′ 8.6″
       # Astropy:    +38° 47′ 8.6506″
       # Stellarium: +38° 47′ 28.1″
@@ -70,7 +70,7 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       # Stellarium: +61° 44′ 24.6″
 
       expect(astrometric.ecliptic.longitude.str(:dms))
-        .to eq("+285° 19′ 11.8995″")
+        .to eq("+285° 19′ 11.8996″")
       # Skyfield:   +285° 19′ 11.6″
       # Astropy:    +285° 19′ 2.7549″
       # Stellarium: +285° 19′ 11.6″
@@ -125,12 +125,12 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
         )
         astrometric = dso.astrometric
 
-        expect(astrometric.equatorial.right_ascension.str(:hms))
-          .to eq("18h 36m 56.3363s")
+        expect(astrometric.equatorial.right_ascension.str(:hms, precision: 5))
+          .to eq("18h 36m 56.33635s")
         expect(astrometric.equatorial.declination.str(:dms))
-          .to eq("+38° 47′ 1.2801″")
+          .to eq("+38° 47′ 1.2802″")
         expect(astrometric.ecliptic.latitude.str(:dms))
-          .to eq("+61° 43′ 58.2722″")
+          .to eq("+61° 43′ 58.2723″")
         expect(astrometric.ecliptic.longitude.str(:dms))
           .to eq("+285° 18′ 58.9754″")
       end
@@ -233,14 +233,14 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       apparent = dso.apparent
 
       expect(apparent.equatorial.right_ascension.str(:hms))
-        .to eq("18h 37m 48.6972s")
+        .to eq("18h 37m 48.6973s")
       # Skyfield:   18h 37m 48.70s
       # Astropy:    18h 37m 48.6459s
       # Stellarium: 18h 37m 48.47s
       # SkySafari:  18h 37m 48.28s
 
       expect(apparent.equatorial.declination.str(:dms))
-        .to eq("+38° 48′ 41.495″")
+        .to eq("+38° 48′ 41.4951″")
       # Skyfield:   +38° 48′ 41.5″
       # Astropy:    +38° 48′ 50.5021″
       # Stellarium: +38° 48′ 42.9″
@@ -254,7 +254,7 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       # SkySafari:  +61° 43′ 47.0″
 
       expect(apparent.ecliptic.longitude.str(:dms))
-        .to eq("+285° 40′ 47.0272″")
+        .to eq("+285° 40′ 47.0273″")
       # Skyfield:   +285° 40′ 47.0″
       # Astropy:    +285° 40′ 47.0272″
       # Stellarium: +285° 40′ 41.9″
@@ -313,14 +313,14 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
         apparent = dso.apparent
 
         expect(apparent.equatorial.right_ascension.str(:hms))
-          .to eq("18h 37m 48.2676s")
+          .to eq("18h 37m 48.2677s")
         expect(apparent.equatorial.declination.str(:dms))
           .to eq("+38° 48′ 34.1103″")
         expect(apparent.ecliptic.latitude.str(:dms))
-          .to eq("+61° 44′ 4.8409″")
+          .to eq("+61° 44′ 4.841″")
         # Skyfield: +61° 44′ 4.8410″
         expect(apparent.ecliptic.longitude.str(:dms))
-          .to eq("+285° 40′ 34.3736″")
+          .to eq("+285° 40′ 34.3737″")
         # Skyfield: +285° 40′ 34.3736″
       end
     end
@@ -342,18 +342,18 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
         apparent = dso.apparent
 
         expect(apparent.equatorial.right_ascension.str(:hms))
-          .to eq("18h 37m 48.2779s")
+          .to eq("18h 37m 48.278s")
         # Angle#str floors; the unrounded value is 18h 37m 48.2779991s
         # ERFA:     18h 37m 48.2780s
         # Skyfield: 18h 37m 48.2780s
         # Astropy:  18h 37m 48.2780s
         expect(apparent.equatorial.declination.str(:dms))
-          .to eq("+38° 48′ 16.054″")
+          .to eq("+38° 48′ 16.0541″")
         # ERFA:     +38° 48′ 16.0542″
         # Skyfield: +38° 48′ 16.0542″
         # Astropy:  +38° 48′ 16.0542″
         expect(apparent.ecliptic.latitude.str(:dms))
-          .to eq("+61° 43′ 46.9405″")
+          .to eq("+61° 43′ 46.9406″")
         # ERFA:     +61° 43′ 46.9406″
         # Skyfield: +61° 43′ 46.9407″
         # Astropy:  +61° 43′ 46.9406″
@@ -460,7 +460,7 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       topocentric = dso.observed_by(observer)
 
       expect(topocentric.equatorial.right_ascension.str(:hms))
-        .to eq("18h 37m 48.6963s")
+        .to eq("18h 37m 48.6964s")
       # Skyfield: 18h 37m 48.70s
       # Astropy:  18h 37m 29.3159s
 
@@ -505,13 +505,13 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
         topocentric = dso.observed_by(observer)
 
         expect(topocentric.equatorial.right_ascension.str(:hms))
-          .to eq("18h 37m 48.2667s")
+          .to eq("18h 37m 48.2668s")
         expect(topocentric.equatorial.declination.str(:dms))
-          .to eq("+38° 48′ 34.2423″")
+          .to eq("+38° 48′ 34.2424″")
         expect(topocentric.horizontal.altitude.str(:dms))
-          .to eq("+26° 29′ 55.5863″")
+          .to eq("+26° 29′ 55.5864″")
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+299° 35′ 14.2403″")
+          .to eq("+299° 35′ 14.2404″")
       end
     end
 
@@ -536,15 +536,15 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
         topocentric = dso.observed_by(observer)
 
         expect(topocentric.equatorial.right_ascension.str(:hms))
-          .to eq("18h 37m 48.277s")
+          .to eq("18h 37m 48.2771s")
         expect(topocentric.equatorial.declination.str(:dms))
-          .to eq("+38° 48′ 16.186″")
+          .to eq("+38° 48′ 16.1861″")
         expect(topocentric.horizontal.altitude.str(:dms))
           .to eq("+26° 29′ 43.4168″")
         # ERFA: +26° 29′ 43.4173″ (c2t06a and ab with the observer's
         #   velocity, polar motion ignored)
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+299° 34′ 59.335″")
+          .to eq("+299° 34′ 59.3351″")
         # ERFA: +299° 34′ 59.3347″ (c2t06a and ab with the observer's
         #   velocity, polar motion ignored)
       end

@@ -21,7 +21,7 @@ RSpec.describe Astronoby::Coordinates::Equatorial do
       coordinates = described_class.from_position_vector(position)
 
       expect(coordinates.right_ascension.str(:hms)).to eq("3h 0m 0.0s")
-      expect(coordinates.declination.str(:dms)).to eq("+35° 15′ 51.8028″")
+      expect(coordinates.declination.str(:dms)).to eq("+35° 15′ 51.8029″")
     end
 
     context "when the distance is null" do
@@ -155,7 +155,7 @@ RSpec.describe Astronoby::Coordinates::Equatorial do
         ).to_horizontal(time: time, observer: observer)
 
         expect(horizontal_coordinates.altitude.str(:dms)).to(
-          eq("-59° 41′ 58.7214″")
+          eq("-59° 41′ 58.7215″")
         )
         expect(horizontal_coordinates.azimuth.str(:dms)).to(
           eq("+224° 15′ 26.6575″")
@@ -186,7 +186,7 @@ RSpec.describe Astronoby::Coordinates::Equatorial do
           eq("+19° 20′ 3.6428″")
         )
         expect(horizontal_coordinates.azimuth.str(:dms)).to(
-          eq("+283° 16′ 15.6981″")
+          eq("+283° 16′ 15.6982″")
         )
       end
     end
@@ -240,7 +240,7 @@ RSpec.describe Astronoby::Coordinates::Equatorial do
           eq("+6° 41′ 3.0508″")
         )
         expect(ecliptic_coordinates.longitude.str(:dms)).to(
-          eq("+113° 12′ 56.2671″")
+          eq("+113° 12′ 56.2672″")
         )
       end
     end

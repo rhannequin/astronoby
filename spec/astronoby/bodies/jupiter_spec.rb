@@ -55,17 +55,17 @@ RSpec.describe Astronoby::Jupiter do
       # Skyfield: 5h 53m 5.34s
 
       expect(geometric.equatorial.declination.str(:dms))
-        .to eq("+23° 9′ 24.1204″")
+        .to eq("+23° 9′ 24.1205″")
       # IMCCE:    +23° 9′ 24.118″
       # Skyfield: +23° 9′ 24.1″
 
       expect(geometric.ecliptic.latitude.str(:dms))
-        .to eq("-0° 16′ 22.9896″")
+        .to eq("-0° 16′ 22.9897″")
       # IMCCE:    -0° 16′ 22.992″
       # Skyfield: -0° 16′ 11.1″
 
       expect(geometric.ecliptic.longitude.str(:dms))
-        .to eq("+88° 24′ 41.303″")
+        .to eq("+88° 24′ 41.3031″")
       # IMCCE:    +88° 24′ 41.297″
       # Skyfield: +88° 24′ 55.4″
 
@@ -118,12 +118,12 @@ RSpec.describe Astronoby::Jupiter do
       astrometric = planet.astrometric
 
       expect(astrometric.equatorial.right_ascension.str(:hms))
-        .to eq("5h 20m 58.7874s")
+        .to eq("5h 20m 58.7875s")
       # IMCCE:    5h 20m 58.7876s
       # Skyfield: 5h 20m 58.79s
 
       expect(astrometric.equatorial.declination.str(:dms))
-        .to eq("+22° 53′ 40.7551″")
+        .to eq("+22° 53′ 40.7552″")
       # IMCCE:    +22° 53′ 40.753″
       # Skyfield: +22° 53′ 40.8″
 
@@ -133,7 +133,7 @@ RSpec.describe Astronoby::Jupiter do
       # Skyfield: -0° 14′ 15.9″
 
       expect(astrometric.ecliptic.longitude.str(:dms))
-        .to eq("+81° 1′ 11.9605″")
+        .to eq("+81° 1′ 11.9606″")
       # IMCCE:    +81° 1′ 11.962″
       # Skyfield: +81° 22′ 26.1″
 
@@ -199,7 +199,7 @@ RSpec.describe Astronoby::Jupiter do
       # IMCCE:  -0° 14′ 15.705″
 
       expect(mean_of_date.ecliptic.longitude.str(:dms))
-        .to eq("+81° 22′ 34.8813″")
+        .to eq("+81° 22′ 34.8814″")
       # IMCCE:  +81° 22′ 34.883″
 
       # Note: mean of date distance doesn't really make sense
@@ -257,17 +257,17 @@ RSpec.describe Astronoby::Jupiter do
       # Skyfield: 5h 22m 29.65s
 
       expect(apparent.equatorial.declination.str(:dms))
-        .to eq("+22° 55′ 12.9683″")
+        .to eq("+22° 55′ 12.9684″")
       # IMCCE:    +22° 55′ 12.966″
       # Skyfield: +22° 55′ 13.0″
 
       expect(apparent.ecliptic.latitude.str(:dms))
-        .to eq("-0° 14′ 15.9561″")
+        .to eq("-0° 14′ 15.9562″")
       # IMCCE:    -0° 14′ 15.999″
       # Skyfield: -0° 14′ 16.0″
 
       expect(apparent.ecliptic.longitude.str(:dms))
-        .to eq("+81° 22′ 10.8244″")
+        .to eq("+81° 22′ 10.8245″")
       # IMCCE:    +81° 22′ 10.8235″
       # Skyfield: +81° 22′ 10.8″
 
@@ -375,21 +375,21 @@ RSpec.describe Astronoby::Jupiter do
         # Skyfield:   5h 22m 29.60s
 
         expect(topocentric.equatorial.declination.str(:dms))
-          .to eq("+22° 55′ 11.6823″")
+          .to eq("+22° 55′ 11.6824″")
         # IMCCE:      +22° 55′ 11.680″
         # Horizons:   +22° 55′ 11.68271″
         # Stellarium: +22° 55′ 11.6″
         # Skyfield:   +22° 55′ 11.7″
 
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+323° 49′ 59.9316″")
+          .to eq("+323° 49′ 59.9317″")
         # IMCCE:      +323° 49′ 59.520″
         # Skyfield:   +323° 50′ 0.2″
         # Stellarium: +323° 49′ 59.2″
         # Horizons:   +323° 50′ 0.3937″
 
         expect(topocentric.horizontal.altitude.str(:dms))
-          .to eq("-10° 11′ 49.0606″")
+          .to eq("-10° 11′ 49.0607″")
         # IMCCE:      -10° 11′ 48.840″
         # Skyfield:   -10° 11′ 49.2″
         # Stellarium: -10° 11′ 48.8″
@@ -407,7 +407,7 @@ RSpec.describe Astronoby::Jupiter do
 
       phase_angle = planet.phase_angle
 
-      expect(phase_angle.str(:dms)).to eq "+2° 45′ 2.2414″"
+      expect(phase_angle.str(:dms)).to eq "+2° 45′ 2.2415″"
       # IMCCE:    +2° 44′ 42.7199″
       # Horizons: +2° 45′ 11.5199″
       # Skyfield: +2° 45′ 6.0″

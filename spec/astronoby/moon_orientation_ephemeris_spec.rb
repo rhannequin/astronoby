@@ -16,7 +16,7 @@ RSpec.describe Astronoby::MoonOrientationEphemeris do
 
       aggregate_failures do
         expect(libration.longitude.str(:dms))
-          .to eq("-2° 4′ 44.4367″")
+          .to eq("-2° 4′ 44.4368″")
         # Horizons: -2° 4′ 44.4396″
         expect(libration.latitude.str(:dms))
           .to eq("+0° 27′ 27.7225″")
@@ -36,10 +36,10 @@ RSpec.describe Astronoby::MoonOrientationEphemeris do
 
       aggregate_failures do
         expect(libration.longitude.str(:dms))
-          .to eq("+5° 26′ 26.2659″")
+          .to eq("+5° 26′ 26.266″")
         # Horizons: +5° 26′ 26.2644″
         expect(libration.latitude.str(:dms))
-          .to eq("-1° 23′ 48.791″")
+          .to eq("-1° 23′ 48.7911″")
         # Horizons: -1° 23′ 48.7896″
       end
     end
@@ -57,7 +57,7 @@ RSpec.describe Astronoby::MoonOrientationEphemeris do
       position_angle = described_class.new(moon).position_angle_of_axis
 
       expect(position_angle.str(:dms))
-        .to eq("+20° 11′ 15.8242″")
+        .to eq("+20° 11′ 15.8243″")
       # Horizons: +20° 11′ 15.72″
     end
   end

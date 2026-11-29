@@ -55,17 +55,17 @@ RSpec.describe Astronoby::Mars do
       # Skyfield: 10h 8m 53.15s
 
       expect(geometric.equatorial.declination.str(:dms))
-        .to eq("+13° 22′ 23.0448″")
+        .to eq("+13° 22′ 23.0449″")
       # IMCCE:    +13° 22′ 23.048″
       # Skyfield: +13° 22′ 23.0″
 
       expect(geometric.ecliptic.latitude.str(:dms))
-        .to eq("+1° 49′ 29.7912″")
+        .to eq("+1° 49′ 29.7913″")
       # IMCCE:    +1° 49′ 29.791″
       # Skyfield: +1° 49′ 34.9″
 
       expect(geometric.ecliptic.longitude.str(:dms))
-        .to eq("+149° 27′ 6.5812″")
+        .to eq("+149° 27′ 6.5813″")
       # IMCCE:    +149° 27′ 6.571″
       # Skyfield: +149° 27′ 17.0″
 
@@ -123,12 +123,12 @@ RSpec.describe Astronoby::Mars do
       # Skyfield: 7h 42m 19.26s
 
       expect(astrometric.equatorial.declination.str(:dms))
-        .to eq("+24° 3′ 35.8679″")
+        .to eq("+24° 3′ 35.868″")
       # IMCCE:    +24° 3′ 35.868″
       # Skyfield: +24° 3′ 35.9″
 
       expect(astrometric.ecliptic.latitude.str(:dms))
-        .to eq("+2° 39′ 41.3341″")
+        .to eq("+2° 39′ 41.3342″")
       # IMCCE:    +2° 39′ 41.334″
       # Skyfield: +2° 39′ 51.8″
 
@@ -187,7 +187,7 @@ RSpec.describe Astronoby::Mars do
       mean_of_date = planet.mean_of_date
 
       expect(mean_of_date.equatorial.right_ascension.str(:hms))
-        .to eq("7h 43m 51.3349s")
+        .to eq("7h 43m 51.335s")
       # IMCCE:  7h 43m 51.3351s
 
       expect(mean_of_date.equatorial.declination.str(:dms))
@@ -195,11 +195,11 @@ RSpec.describe Astronoby::Mars do
       # IMCCE:  +23° 59′ 54.056″
 
       expect(mean_of_date.ecliptic.latitude.str(:dms))
-        .to eq("+2° 39′ 52.0976″")
+        .to eq("+2° 39′ 52.0977″")
       # IMCCE:  +2° 39′ 52.098″
 
       expect(mean_of_date.ecliptic.longitude.str(:dms))
-        .to eq("+113° 36′ 9.7814″")
+        .to eq("+113° 36′ 9.7815″")
       # IMCCE:  +113° 36′ 9.784″
 
       # Note: mean of date distance doesn't really make sense
@@ -257,17 +257,17 @@ RSpec.describe Astronoby::Mars do
       # Skyfield: 7h 43m 50.94s
 
       expect(apparent.equatorial.declination.str(:dms))
-        .to eq("+24° 0′ 4.5781″")
+        .to eq("+24° 0′ 4.5782″")
       # IMCCE:    +24° 0′ 4.578″
       # Skyfield: +24° 0′ 4.6″
 
       expect(apparent.ecliptic.latitude.str(:dms))
-        .to eq("+2° 39′ 52.6976″")
+        .to eq("+2° 39′ 52.6977″")
       # IMCCE:    +2° 39′ 52.660″
       # Skyfield: +2° 39′ 52.7″
 
       expect(apparent.ecliptic.longitude.str(:dms))
-        .to eq("+113° 36′ 2.3963″")
+        .to eq("+113° 36′ 2.3964″")
       # IMCCE:    +113° 36′ 2.396″
       # Skyfield: +113° 36′ 2.4″
 
@@ -291,7 +291,7 @@ RSpec.describe Astronoby::Mars do
       # IMCCE: 18h 55m 30.9497s
 
       expect(apparent.equatorial.declination.str(:dms))
-        .to eq("-23° 43′ 12.2184″")
+        .to eq("-23° 43′ 12.2185″")
       # IMCCE: -23° 43′ 12.2187″
     end
 
@@ -405,7 +405,7 @@ RSpec.describe Astronoby::Mars do
         # Skyfield:   +276° 30′ 37.5″
 
         expect(topocentric.horizontal.altitude.str(:dms))
-          .to eq("+26° 51′ 15.6518″")
+          .to eq("+26° 51′ 15.6519″")
         # IMCCE:      +26° 51′ 15.840″
         # Horizons:   +26° 51′ 15.3662″
         # Stellarium: +26° 51′ 15.9″
@@ -423,7 +423,7 @@ RSpec.describe Astronoby::Mars do
 
       phase_angle = planet.phase_angle
 
-      expect(phase_angle.str(:dms)).to eq "+30° 8′ 42.3905″"
+      expect(phase_angle.str(:dms)).to eq "+30° 8′ 42.3906″"
       # IMCCE:    +30° 8′ 53.88″
       # Horizons: +30° 8′ 26.52″
       # Skyfield: +30° 8′ 41.0″
@@ -471,7 +471,7 @@ RSpec.describe Astronoby::Mars do
       angular_diameter = planet.angular_diameter
 
       expect(angular_diameter.str(:dms))
-        .to eq("+0° 0′ 8.2224″")
+        .to eq("+0° 0′ 8.2225″")
       # IMCCE:    +0° 0′ 8.2224″
       # Horizons: +0° 0′ 8.2224″
       # Skyfield: +0° 0′ 8.2224″

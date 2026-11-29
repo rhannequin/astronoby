@@ -60,12 +60,12 @@ RSpec.describe Astronoby::Earth do
       # Skyfield: +7° 34′ 11.4″
 
       expect(geometric.ecliptic.latitude.str(:dms))
-        .to eq("+0° 0′ 32.9716″")
+        .to eq("+0° 0′ 32.9717″")
       # IMCCE:    +0° 0′ 32.971″
       # Skyfield: +0° 0′ 33.2″
 
       expect(geometric.ecliptic.longitude.str(:dms))
-        .to eq("+160° 40′ 55.8065″")
+        .to eq("+160° 40′ 55.8066″")
       # IMCCE:    +160° 40′ 55.794″
       # Skyfield: +160° 40′ 56.4″
 
