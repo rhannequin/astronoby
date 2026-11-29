@@ -7,8 +7,9 @@ module Astronoby
     MINIMUM_PARALLAX_MILLIARCSECONDS = 1e-4
     MAXIMUM_SPEED_RATIO = 0.5
 
-    # @return [Astronoby::Vector] Propagated position vector of
-    #   Astronoby::Distance components
+    # @return [Astronoby::Vector] Position of the star, as Astronoby::Distance
+    #   components, where it is seen from the solar system barycentre at the
+    #   instant, corrected for light time like ERFA's starpm
     def self.position_for(**kwargs)
       new(**kwargs).position
     end
@@ -57,12 +58,13 @@ module Astronoby
       @earth_geometric = earth_geometric
     end
 
-    # @return [Astronoby::Vector] Propagated position vector of
-    #   Astronoby::Distance components
+    # @return [Astronoby::Vector] Position of the star, as Astronoby::Distance
+    #   components, where it is seen from the solar system barycentre at the
+    #   instant, corrected for light time like ERFA's starpm
     def position
       @position ||= Distance.vector_from_meters(
         initial_position_vector +
-        space_velocity.map(&:mps) * time_elapsed_seconds
+        space_velocity_mps * light_time_corrected_elapsed_seconds
       )
     end
 
@@ -122,6 +124,33 @@ module Astronoby
 
     def space_velocity
       @space_velocity ||= inertial_space_velocity
+    end
+
+    def space_velocity_mps
+      @space_velocity_mps ||= space_velocity.map(&:mps)
+    end
+
+    def light_time_corrected_elapsed_seconds
+      initial_distance = distance.meters
+      initial_light_time = initial_distance / Constants::LIGHT_SPEED_M_PER_S
+      geometric_time = time_elapsed_seconds + initial_light_time
+      velocity_x, velocity_y, velocity_z = space_velocity_mps.to_a
+      unit_x, unit_y, unit_z = unit_position_vector.to_a
+      radial_speed = unit_x * velocity_x + unit_y * velocity_y +
+        unit_z * velocity_z
+      squared_speed = velocity_x**2 + velocity_y**2 + velocity_z**2
+      distance_rate = initial_distance * radial_speed +
+        geometric_time * squared_speed
+      squared_distance = initial_distance**2 +
+        2 * geometric_time * initial_distance * radial_speed +
+        geometric_time**2 * squared_speed
+      speed_difference = Constants::LIGHT_SPEED_M_PER_S**2 - squared_speed
+      final_light_time = (
+        -distance_rate +
+        Math.sqrt(distance_rate**2 + speed_difference * squared_distance)
+      ) / speed_difference
+
+      time_elapsed_seconds + initial_light_time - final_light_time
     end
 
     def inertial_space_velocity

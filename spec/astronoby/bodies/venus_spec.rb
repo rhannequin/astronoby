@@ -382,7 +382,7 @@ RSpec.describe Astronoby::Venus do
         # Skyfield:   +0° 45′ 49.9″
 
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+88° 15′ 49.9806″")
+          .to eq("+88° 15′ 49.9805″")
         # IMCCE:      +88° 15′ 49.981″
         # Horizons:   +88° 15′ 49.9797″
         # Stellarium: +88° 15′ 49.9″

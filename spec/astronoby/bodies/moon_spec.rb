@@ -388,14 +388,14 @@ RSpec.describe Astronoby::Moon do
         # Skyfield:   23h 42m 13.10s
 
         expect(topocentric.equatorial.declination.str(:dms))
-          .to eq("-2° 43′ 50.1364″")
+          .to eq("-2° 43′ 50.1246″")
         # IMCCE:      -2° 43′ 50.110″
         # Horizons:   -2° 43′ 50.12197″
         # Stellarium: -2° 43′ 49.9″
         # Skyfield:   -2° 43′ 50.1″
 
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+92° 40′ 8.7481″")
+          .to eq("+92° 40′ 8.7363″")
         # IMCCE:      +92° 40′ 8.760″
         # Horizons:   +92° 40′ 8.7334″
         # Stellarium: +92° 40′ 8.7″
@@ -426,7 +426,7 @@ RSpec.describe Astronoby::Moon do
 
         aggregate_failures do
           expect(horizontal.azimuth.str(:dms))
-            .to eq("+270° 40′ 41.7356″")
+            .to eq("+270° 40′ 41.7474″")
           # Horizons:   +270° 40′ 41.7498″
           # Stellarium: +270° 40′ 42.5″
           # Skyfield:   +270° 40′ 41.7″
@@ -874,7 +874,7 @@ RSpec.describe Astronoby::Moon do
       moon = described_class.new(instant: instant, ephem: ephem)
 
       expect(moon.parallactic_angle(observer: observer).str(:dms))
-        .to eq("+11° 42′ 46.9613″")
+        .to eq("+11° 42′ 46.969″")
     end
   end
 end

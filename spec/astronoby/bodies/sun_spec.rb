@@ -375,7 +375,7 @@ RSpec.describe Astronoby::Sun do
         # Skyfield:   12h 29m 41.43s
 
         expect(topocentric.equatorial.declination.str(:dms))
-          .to eq("-3° 12′ 17.5007″")
+          .to eq("-3° 12′ 17.5006″")
         # IMCCE:      -3° 12′ 17.508″
         # Horizons:   -3° 12′ 17.50513″
         # Stellarium: -3° 12′ 17.5″
