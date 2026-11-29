@@ -87,10 +87,11 @@ _If you are upgrading: please see [UPGRADING.md]._
   motion matrix. `Observer#earth_fixed_rotation_matrix_for` multiplied the
   Earth rotation by ERFA's `pom00` matrix, which goes from the terrestrial
   intermediate frame to the ITRS, instead of its transpose, so polar motion
-  was applied backwards and the observer was 16 to 21 m off. Its GCRS position
-  now agrees with ERFA to 0.1 m. The topocentric Moon moves by up to 12 mas,
-  the Sun and the planets by less than 0.2 mas, and a satellite in low orbit
-  seen through `Teme#observed_by` by up to 9″ ([#PR_NUMBER])
+  was applied backwards and the observer was off by twice the polar motion,
+  about 20 m in 2025. Its GCRS position now agrees with ERFA to 0.1 m. In 2025
+  the topocentric Moon moves by about 12 mas, the Sun and the planets by less
+  than 0.2 mas, and a satellite 500 km overhead seen through
+  `Teme#observed_by` by about 9″ ([#PR_NUMBER])
 
 ### Features
 

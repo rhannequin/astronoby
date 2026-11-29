@@ -85,8 +85,8 @@ module Astronoby
     end
 
     # Computes the rotation matrix from the Earth-fixed frame (ITRS) to the
-    # true equator and equinox of date, R₃(GAST) * Wᵀ, where W is the
-    # polar motion matrix, for a given instant.
+    # true equator and equinox of date, R₃(GAST) * RPOMᵀ, where RPOM is
+    # ERFA's pom00 polar motion matrix (TIRS to ITRS), for a given instant.
     #
     # @param instant [Astronoby::Instant] the time instant
     # @return [Matrix] 3x3 rotation matrix
