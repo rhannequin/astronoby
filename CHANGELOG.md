@@ -83,6 +83,10 @@ _If you are upgrading: please see [UPGRADING.md]._
   `Angle.from_degree_arcseconds(-0.005)` gave -5.0000000147 mas. Angles inside
   a full turn now stay exact and larger ones are reduced exactly, which also
   makes `Angle.from_radians` about twice as fast ([#356])
+* `Angle#str(:dms)` and `Angle#str(:hms)` truncated the seconds to the
+  precision instead of rounding them, so 35.18939999…″ printed as 35.1893″.
+  They are now rounded, and a rounding to 60 carries into the minutes and
+  the degrees or hours ([#TBD])
 
 ### Features
 
@@ -190,6 +194,10 @@ will be removed in 0.14.0 ([#350]):
   0.03″ over a few decades, and `AngularVelocity#milliarcseconds_per_year`
   returns different values for negative angular velocities and for those
   beyond a full turn per second ([#355])
+* `Angle#str(:dms)`, `Angle#str(:hms)`, `Dms#format` and `Hms#format` round
+  the seconds instead of truncating them, so the last digit can go up by
+  one. A value rounding up to a full turn prints as `+360° 0′ 0.0″` or
+  `24h 0m 0.0s` ([#TBD])
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334
@@ -203,6 +211,7 @@ will be removed in 0.14.0 ([#350]):
 [#354]: https://github.com/rhannequin/astronoby/pull/354
 [#355]: https://github.com/rhannequin/astronoby/pull/355
 [#356]: https://github.com/rhannequin/astronoby/pull/356
+[#TBD]: https://github.com/rhannequin/astronoby/pull/TBD
 
 ## 0.12.0 - 2026-11-24
 

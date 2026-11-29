@@ -133,7 +133,7 @@ RSpec.describe Astronoby::Venus do
       # Skyfield: +1° 56′ 24.3″
 
       expect(astrometric.ecliptic.longitude.str(:dms))
-        .to eq("+357° 5′ 49.9079″")
+        .to eq("+357° 5′ 49.908″")
       # IMCCE:    +357° 5′ 49.909″
       # Skyfield: +357° 26′ 52.6″
 
@@ -187,7 +187,7 @@ RSpec.describe Astronoby::Venus do
       mean_of_date = planet.mean_of_date
 
       expect(mean_of_date.equatorial.right_ascension.str(:hms))
-        .to eq("23h 47m 32.443s")
+        .to eq("23h 47m 32.4431s")
       # IMCCE:  23h 47m 32.4432s
 
       expect(mean_of_date.equatorial.declination.str(:dms))
@@ -195,7 +195,7 @@ RSpec.describe Astronoby::Venus do
       # IMCCE:  +0° 45′ 55.161″
 
       expect(mean_of_date.ecliptic.latitude.str(:dms))
-        .to eq("+1° 56′ 26.3668″")
+        .to eq("+1° 56′ 26.3669″")
       # IMCCE:  +1° 56′ 26.367″
 
       expect(mean_of_date.ecliptic.longitude.str(:dms))
@@ -252,7 +252,7 @@ RSpec.describe Astronoby::Venus do
       apparent = planet.apparent
 
       expect(apparent.equatorial.right_ascension.str(:hms))
-        .to eq("23h 47m 32.0449s")
+        .to eq("23h 47m 32.045s")
       # IMCCE:    23h 47m 32.0451s
       # Skyfield: 23h 47m 32.04s
 
@@ -262,12 +262,12 @@ RSpec.describe Astronoby::Venus do
       # Skyfield: +0° 45′ 50.4″
 
       expect(apparent.ecliptic.latitude.str(:dms))
-        .to eq("+1° 56′ 24.7716″")
+        .to eq("+1° 56′ 24.7717″")
       # IMCCE:    +1° 56′ 24.773″
       # Skyfield: +1° 56′ 24.8″
 
       expect(apparent.ecliptic.longitude.str(:dms))
-        .to eq("+357° 26′ 38.0557″")
+        .to eq("+357° 26′ 38.0558″")
       # IMCCE:    +357° 26′ 38.057″
       # Skyfield: +357° 26′ 38.1″
 
@@ -368,14 +368,14 @@ RSpec.describe Astronoby::Venus do
 
       aggregate_failures do
         expect(topocentric.equatorial.right_ascension.str(:hms))
-          .to eq("23h 47m 32.989s")
+          .to eq("23h 47m 32.9891s")
         # IMCCE:      23h 47m 32.9892s
         # Horizons:   23h 47m 32.985655s
         # Stellarium: 23h 47m 33.0s
         # Skyfield:   23h 47m 32.99s
 
         expect(topocentric.equatorial.declination.str(:dms))
-          .to eq("+0° 45′ 49.8706″")
+          .to eq("+0° 45′ 49.8707″")
         # IMCCE:      +0° 45′ 49.871″
         # Horizons:   +0° 45′ 49.87128″
         # Stellarium: +0° 45′ 49.9″
@@ -389,7 +389,7 @@ RSpec.describe Astronoby::Venus do
         # Skyfield:   +88° 15′ 50.0″
 
         expect(topocentric.horizontal.altitude.str(:dms))
-          .to eq("-31° 34′ 29.5363″")
+          .to eq("-31° 34′ 29.5364″")
         # IMCCE:      -31° 34′ 29.536″
         # Horizons:   -31° 34′ 29.5386″
         # Stellarium: -31° 34′ 30.5″
@@ -485,7 +485,7 @@ RSpec.describe Astronoby::Venus do
       angular_diameter = planet.angular_diameter
 
       expect(angular_diameter.str(:dms))
-        .to eq("+0° 0′ 31.9328″")
+        .to eq("+0° 0′ 31.9329″")
       # IMCCE:    +0° 0′ 31.9328″
       # Horizons: +0° 0′ 31.9328″
       # Skyfield: +0° 0′ 31.9328″

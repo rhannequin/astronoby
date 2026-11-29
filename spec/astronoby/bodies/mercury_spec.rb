@@ -55,17 +55,17 @@ RSpec.describe Astronoby::Mercury do
       # Skyfield: 13h 29m 31.56s
 
       expect(geometric.equatorial.declination.str(:dms))
-        .to eq("-6° 7′ 53.676″")
+        .to eq("-6° 7′ 53.6761″")
       # IMCCE:    -6° 7′ 53.680″
       # Skyfield: -6° 7′ 53.7″
 
       expect(geometric.ecliptic.latitude.str(:dms))
-        .to eq("+3° 0′ 54.0546″")
+        .to eq("+3° 0′ 54.0547″")
       # IMCCE:    +3° 0′ 54.055″
       # Skyfield: +3° 0′ 48.5″
 
       expect(geometric.ecliptic.longitude.str(:dms))
-        .to eq("+202° 58′ 41.4609″")
+        .to eq("+202° 58′ 41.461″")
       # IMCCE:    +202° 58′ 41.473″
       # Skyfield: +202° 58′ 39.5″
 
@@ -118,17 +118,17 @@ RSpec.describe Astronoby::Mercury do
       astrometric = planet.astrometric
 
       expect(astrometric.equatorial.right_ascension.str(:hms))
-        .to eq("17h 14m 48.548s")
+        .to eq("17h 14m 48.5481s")
       # IMCCE:    17h 14m 48.548s
       # Skyfield: 17h 14m 48.55s
 
       expect(astrometric.equatorial.declination.str(:dms))
-        .to eq("-21° 54′ 45.5571″")
+        .to eq("-21° 54′ 45.5572″")
       # IMCCE:    -21° 54′ 45.557″
       # Skyfield: -21° 54′ 45.6″
 
       expect(astrometric.ecliptic.latitude.str(:dms))
-        .to eq("+1° 7′ 0.4395″")
+        .to eq("+1° 7′ 0.4396″")
       # IMCCE:    +1° 7′ 0.440″
       # Skyfield: +1° 6′ 48.8″
 
@@ -187,7 +187,7 @@ RSpec.describe Astronoby::Mercury do
       mean_of_date = planet.mean_of_date
 
       expect(mean_of_date.equatorial.right_ascension.str(:hms))
-        .to eq("17h 16m 19.4063s")
+        .to eq("17h 16m 19.4064s")
       # IMCCE:  17h 16m 19.4064s
 
       expect(mean_of_date.equatorial.declination.str(:dms))
@@ -199,7 +199,7 @@ RSpec.describe Astronoby::Mercury do
       # IMCCE:  +1° 6′ 45.252″
 
       expect(mean_of_date.ecliptic.longitude.str(:dms))
-        .to eq("+259° 52′ 42.4446″")
+        .to eq("+259° 52′ 42.4447″")
       # IMCCE:  +259° 52′ 42.445″
 
       # Note: mean of date distance doesn't really make sense
@@ -252,7 +252,7 @@ RSpec.describe Astronoby::Mercury do
       apparent = planet.apparent
 
       expect(apparent.equatorial.right_ascension.str(:hms))
-        .to eq("17h 16m 17.1948s")
+        .to eq("17h 16m 17.1949s")
       # IMCCE:    17h 16m 17.1948s
       # Skyfield: 17h 16m 17.19s
 
@@ -262,12 +262,12 @@ RSpec.describe Astronoby::Mercury do
       # Skyfield: -21° 56′ 29.1″
 
       expect(apparent.ecliptic.latitude.str(:dms))
-        .to eq("+1° 6′ 48.6067″")
+        .to eq("+1° 6′ 48.6068″")
       # IMCCE:    +1° 6′ 48.647″
       # Skyfield: +1° 6′ 48.6″
 
       expect(apparent.ecliptic.longitude.str(:dms))
-        .to eq("+259° 52′ 11.931″")
+        .to eq("+259° 52′ 11.9311″")
       # IMCCE:    +259° 52′ 11.930″
       # Skyfield: +259° 52′ 11.9″
 
@@ -407,7 +407,7 @@ RSpec.describe Astronoby::Mercury do
 
       phase_angle = planet.phase_angle
 
-      expect(phase_angle.str(:dms)).to eq "+121° 7′ 10.7527″"
+      expect(phase_angle.str(:dms)).to eq "+121° 7′ 10.7528″"
       # IMCCE:    +121° 7′ 32.16″
       # Horizons: +121° 6′ 47.16″
       # Skyfield: +121° 7′ 46.2″
@@ -455,7 +455,7 @@ RSpec.describe Astronoby::Mercury do
       angular_diameter = planet.angular_diameter
 
       expect(angular_diameter.str(:dms))
-        .to eq("+0° 0′ 5.8608″")
+        .to eq("+0° 0′ 5.8609″")
       # IMCCE:    +0° 0′ 5.8628″
       # Horizons: +0° 0′ 5.8628″
       # Skyfield: +0° 0′ 5.8608″

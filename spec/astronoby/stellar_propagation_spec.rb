@@ -29,7 +29,7 @@ RSpec.describe Astronoby::StellarPropagation do
       )
 
       expect(propagated_coordinates.right_ascension.str(:hms))
-        .to eq("4h 35m 55.1993s")
+        .to eq("4h 35m 55.1994s")
       # ERFA:       4h 35m 55.1994s (starpm)
       # Skyfield:   4h 35m 55.20s
       # Astropy:    4h 35m 55.1994s
@@ -70,7 +70,7 @@ RSpec.describe Astronoby::StellarPropagation do
       )
 
       expect(propagated_coordinates.right_ascension.str(:hms))
-        .to eq("14h 15m 36.5533s")
+        .to eq("14h 15m 36.5534s")
       # ERFA:       14h 15m 36.5533s (starpm)
       # Skyfield:   14h 15m 36.55s
       # Astropy:    14h 15m 36.5533s

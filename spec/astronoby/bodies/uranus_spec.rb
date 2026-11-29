@@ -50,7 +50,7 @@ RSpec.describe Astronoby::Uranus do
       # Skyfield: 1570711513 2262283647 968602638
 
       expect(geometric.equatorial.right_ascension.str(:hms))
-        .to eq("3h 40m 54.6278s")
+        .to eq("3h 40m 54.6279s")
       # IMCCE:    3h 40m 54.6210s
       # Skyfield: 3h 40m 54.63s
 
@@ -60,12 +60,12 @@ RSpec.describe Astronoby::Uranus do
       # Skyfield: +19° 22′ 35.4″
 
       expect(geometric.ecliptic.latitude.str(:dms))
-        .to eq("-0° 13′ 11.9158″")
+        .to eq("-0° 13′ 11.9159″")
       # IMCCE:    -0° 13′ 11.922″
       # Skyfield: -0° 13′ 1.3″
 
       expect(geometric.ecliptic.longitude.str(:dms))
-        .to eq("+57° 27′ 4.2182″")
+        .to eq("+57° 27′ 4.2183″")
       # IMCCE:    +57° 27′ 4.118″
       # Skyfield: +57° 48′ 29.4″
 
@@ -118,7 +118,7 @@ RSpec.describe Astronoby::Uranus do
       astrometric = planet.astrometric
 
       expect(astrometric.equatorial.right_ascension.str(:hms))
-        .to eq("3h 48m 47.1234s")
+        .to eq("3h 48m 47.1235s")
       # IMCCE:    3h 48m 47.1169s
       # Skyfield: 3h 48m 47.12s
 
@@ -128,12 +128,12 @@ RSpec.describe Astronoby::Uranus do
       # Skyfield: +19° 48′ 18.8″
 
       expect(astrometric.ecliptic.latitude.str(:dms))
-        .to eq("-0° 12′ 43.8064″")
+        .to eq("-0° 12′ 43.8065″")
       # IMCCE:    -0° 12′ 43.812″
       # Skyfield: -0° 12′ 33.0″
 
       expect(astrometric.ecliptic.longitude.str(:dms))
-        .to eq("+59° 21′ 17.3492″")
+        .to eq("+59° 21′ 17.3493″")
       # IMCCE:    +59° 21′ 17.253″
       # Skyfield: +59° 42′ 42.6″
 
@@ -187,15 +187,15 @@ RSpec.describe Astronoby::Uranus do
       mean_of_date = planet.mean_of_date
 
       expect(mean_of_date.equatorial.right_ascension.str(:hms))
-        .to eq("3h 50m 16.1974s")
+        .to eq("3h 50m 16.1975s")
       # IMCCE:  3h 50m 16.1910s
 
       expect(mean_of_date.equatorial.declination.str(:dms))
-        .to eq("+19° 52′ 55.2741″")
+        .to eq("+19° 52′ 55.2742″")
       # IMCCE:  +19° 52′ 55.249″
 
       expect(mean_of_date.ecliptic.latitude.str(:dms))
-        .to eq("-0° 12′ 32.9454″")
+        .to eq("-0° 12′ 32.9455″")
       # IMCCE:  -0° 12′ 32.951″
 
       expect(mean_of_date.ecliptic.longitude.str(:dms))
@@ -252,17 +252,17 @@ RSpec.describe Astronoby::Uranus do
       apparent = planet.apparent
 
       expect(apparent.equatorial.right_ascension.str(:hms))
-        .to eq("3h 50m 14.8973s")
+        .to eq("3h 50m 14.8974s")
       # IMCCE:    3h 50m 14.8908s
       # Skyfield: 3h 50m 14.90s
 
       expect(apparent.equatorial.declination.str(:dms))
-        .to eq("+19° 52′ 58.858″")
+        .to eq("+19° 52′ 58.8581″")
       # IMCCE:    +19° 52′ 58.833″
       # Skyfield: +19° 52′ 58.9″
 
       expect(apparent.ecliptic.latitude.str(:dms))
-        .to eq("-0° 12′ 32.958″")
+        .to eq("-0° 12′ 32.9581″")
       # IMCCE:    -0° 12′ 32.999″
       # Skyfield: -0° 12′ 33.0″
 
@@ -382,14 +382,14 @@ RSpec.describe Astronoby::Uranus do
         # Skyfield:   +19° 52′ 58.9″
 
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+58° 50′ 30.6657″")
+          .to eq("+58° 50′ 30.6658″")
         # IMCCE:      +58° 50′ 31.200″
         # Horizons:   +58° 50′ 30.7697″
         # Stellarium: +58° 50′ 30.6″
         # Skyfield:   +58° 50′ 30.6″
 
         expect(topocentric.horizontal.altitude.str(:dms))
-          .to eq("+51° 34′ 45.2774″")
+          .to eq("+51° 34′ 45.2775″")
         # IMCCE:      +51° 34′ 44.760″
         # Horizons:   +51° 34′ 45.1039″
         # Stellarium: +51° 34′ 46.0″
@@ -407,7 +407,7 @@ RSpec.describe Astronoby::Uranus do
 
       phase_angle = planet.phase_angle
 
-      expect(phase_angle.str(:dms)).to eq "+2° 20′ 13.0039″"
+      expect(phase_angle.str(:dms)).to eq "+2° 20′ 13.004″"
       # IMCCE:    +2° 20′ 0.5999″
       # Horizons: +2° 20′ 17.8799″
       # Skyfield: +2° 20′ 13.6″

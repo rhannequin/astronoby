@@ -58,7 +58,7 @@ You can format an angle in HMS or DMS formatted strings.
 ```rb
 angle = Astronoby::Angle.from_degrees(155.76479)
 
-angle.str(:dms) # => "+155° 45′ 53.2439″"
+angle.str(:dms) # => "+155° 45′ 53.244″"
 angle.str(:hms) # => "10h 23m 3.5496s"
 ```
 

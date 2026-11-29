@@ -460,7 +460,7 @@ RSpec.describe Astronoby::Angle do
         it "properly formats the angle" do
           angle = described_class.from_degrees(10.2958)
 
-          expect(angle.str(:dms)).to eq "+10° 17′ 44.8799″"
+          expect(angle.str(:dms)).to eq "+10° 17′ 44.88″"
         end
       end
 
@@ -468,8 +468,26 @@ RSpec.describe Astronoby::Angle do
         it "properly formats the angle" do
           angle = described_class.from_degrees(-10.2958)
 
-          expect(angle.str(:dms)).to eq "-10° 17′ 44.8799″"
+          expect(angle.str(:dms)).to eq "-10° 17′ 44.88″"
         end
+      end
+
+      it "rounds the arcseconds instead of truncating them" do
+        angle = described_class.from_dms(10, 20, 35.18939999999)
+
+        expect(angle.str(:dms)).to eq "+10° 20′ 35.1894″"
+      end
+
+      it "carries a rounding up to a full circle" do
+        angle = described_class.from_dms(359, 59, 59.99996)
+
+        expect(angle.str(:dms)).to eq "+360° 0′ 0.0″"
+      end
+
+      it "keeps the sign of a tiny negative angle" do
+        angle = described_class.from_degrees(-1e-10)
+
+        expect(angle.str(:dms)).to eq "-0° 0′ 0.0″"
       end
     end
 
@@ -477,7 +495,13 @@ RSpec.describe Astronoby::Angle do
       it "properly formats the angle" do
         angle = described_class.from_hours(12.345678)
 
-        expect(angle.str(:hms)).to eq "12h 20m 44.4407s"
+        expect(angle.str(:hms)).to eq "12h 20m 44.4408s"
+      end
+
+      it "carries a rounding up to a full circle" do
+        angle = described_class.from_hms(23, 59, 59.99996)
+
+        expect(angle.str(:hms)).to eq "24h 0m 0.0s"
       end
     end
 

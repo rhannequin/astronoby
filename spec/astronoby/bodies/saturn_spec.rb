@@ -50,7 +50,7 @@ RSpec.describe Astronoby::Saturn do
       # Skyfield: 1425287156 -107081762 -105619617
 
       expect(geometric.equatorial.right_ascension.str(:hms))
-        .to eq("23h 42m 48.8261s")
+        .to eq("23h 42m 48.8262s")
       # IMCCE:    23h 42m 48.8263s
       # Skyfield: 23h 42m 48.83s
 
@@ -60,12 +60,12 @@ RSpec.describe Astronoby::Saturn do
       # Skyfield: -4° 13′ 34.5″
 
       expect(geometric.ecliptic.latitude.str(:dms))
-        .to eq("-2° 10′ 18.0315″")
+        .to eq("-2° 10′ 18.0316″")
       # IMCCE:    -2° 10′ 18.032″
       # Skyfield: -2° 10′ 18.1″
 
       expect(geometric.ecliptic.longitude.str(:dms))
-        .to eq("+354° 22′ 47.1817″")
+        .to eq("+354° 22′ 47.1818″")
       # IMCCE:    +354° 22′ 47.182″
       # Skyfield: +354° 44′ 7.3″
 
@@ -123,12 +123,12 @@ RSpec.describe Astronoby::Saturn do
       # Skyfield: 0h 3m 50.37s
 
       expect(astrometric.equatorial.declination.str(:dms))
-        .to eq("-1° 52′ 50.7215″")
+        .to eq("-1° 52′ 50.7216″")
       # IMCCE:    -1° 52′ 50.722″
       # Skyfield: -1° 52′ 50.7″
 
       expect(astrometric.ecliptic.latitude.str(:dms))
-        .to eq("-2° 6′ 26.3397″")
+        .to eq("-2° 6′ 26.3398″")
       # IMCCE:    -2° 6′ 26.340″
       # Skyfield: -2° 6′ 25.3″
 
@@ -187,7 +187,7 @@ RSpec.describe Astronoby::Saturn do
       mean_of_date = planet.mean_of_date
 
       expect(mean_of_date.equatorial.right_ascension.str(:hms))
-        .to eq("0h 5m 8.9046s")
+        .to eq("0h 5m 8.9047s")
       # IMCCE:  0h 5m 8.9047s
 
       expect(mean_of_date.equatorial.declination.str(:dms))
@@ -195,11 +195,11 @@ RSpec.describe Astronoby::Saturn do
       # IMCCE:  -1° 44′ 18.997″
 
       expect(mean_of_date.ecliptic.latitude.str(:dms))
-        .to eq("-2° 6′ 25.3682″")
+        .to eq("-2° 6′ 25.3683″")
       # IMCCE:  -2° 6′ 25.369″
 
       expect(mean_of_date.ecliptic.longitude.str(:dms))
-        .to eq("+0° 29′ 21.2502″")
+        .to eq("+0° 29′ 21.2503″")
       # IMCCE:  +0° 29′ 21.251″
 
       # Note: mean of date distance doesn't really make sense
@@ -252,22 +252,22 @@ RSpec.describe Astronoby::Saturn do
       apparent = planet.apparent
 
       expect(apparent.equatorial.right_ascension.str(:hms))
-        .to eq("0h 5m 8.1635s")
+        .to eq("0h 5m 8.1636s")
       # IMCCE:    0h 5m 8.1636s
       # Skyfield: 0h 5m 8.16s
 
       expect(apparent.equatorial.declination.str(:dms))
-        .to eq("-1° 44′ 22.85″")
+        .to eq("-1° 44′ 22.8501″")
       # IMCCE:    -1° 44′ 22.850″
       # Skyfield: -1° 44′ 22.9″
 
       expect(apparent.ecliptic.latitude.str(:dms))
-        .to eq("-2° 6′ 24.5556″")
+        .to eq("-2° 6′ 24.5557″")
       # IMCCE:    -2° 6′ 24.557″
       # Skyfield: -2° 6′ 24.6″
 
       expect(apparent.ecliptic.longitude.str(:dms))
-        .to eq("+0° 29′ 9.1983″")
+        .to eq("+0° 29′ 9.1984″")
       # IMCCE:    +0° 29′ 9.197″
       # Skyfield: +0° 29′ 9.2″
 
@@ -375,14 +375,14 @@ RSpec.describe Astronoby::Saturn do
         # Skyfield:   0h 5m 8.20s
 
         expect(topocentric.equatorial.declination.str(:dms))
-          .to eq("-1° 44′ 23.5049″")
+          .to eq("-1° 44′ 23.505″")
         # IMCCE:      -1° 44′ 23.505″
         # Horizons:   -1° 44′ 23.50701″
         # Stellarium: -1° 44′ 23.5″
         # Skyfield:   -1° 44′ 23.5″
 
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+76° 26′ 43.7438″")
+          .to eq("+76° 26′ 43.7439″")
         # IMCCE:      +76° 26′ 43.440″
         # Horizons:   +76° 26′ 44.2263″
         # Stellarium: +76° 26′ 43.2″

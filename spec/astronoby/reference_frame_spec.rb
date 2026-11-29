@@ -61,7 +61,7 @@ RSpec.describe Astronoby::ReferenceFrame do
 
         separation = jupiter.astrometric.separation_from(saturn.astrometric)
 
-        expect(separation.str(:dms)).to eq "+0° 6′ 6.4068″"
+        expect(separation.str(:dms)).to eq "+0° 6′ 6.4069″"
         # Skyfield: +0° 6′ 6.4068″
       end
     end
@@ -80,7 +80,7 @@ RSpec.describe Astronoby::ReferenceFrame do
 
         separation = mars.astrometric.separation_from(antares.astrometric)
 
-        expect(separation.str(:dms)).to eq "+1° 47′ 20.8465″"
+        expect(separation.str(:dms)).to eq "+1° 47′ 20.8466″"
         # Skyfield: +1° 47′ 20.8″
       end
     end

@@ -53,7 +53,7 @@ geometric.distance.au
 # => 1.0095091268183067
 
 geometric.equatorial.right_ascension.str(:hms, precision: 0)
-# => "20h 13m 52s"
+# => "20h 13m 53s"
 ```
 
 ## Astrometric
@@ -98,7 +98,7 @@ moon = sky.moon.at(instant)
 mean_of_date = moon.mean_of_date
 
 mean_of_date.equatorial.right_ascension.str(:hms, precision: 0)
-# => "1h 52m 29s"
+# => "1h 52m 30s"
 ```
 
 ## Apparent
@@ -127,7 +127,7 @@ moon = sky.moon.at(instant)
 apparent = moon.apparent
 
 apparent.equatorial.right_ascension.str(:hms, precision: 0)
-# => "1h 52m 28s"
+# => "1h 52m 29s"
 ```
 
 ## Topocentric
@@ -242,7 +242,7 @@ geodetic.latitude.str(:dms)
 # Convert to GCRS
 gcrs = teme.to_gcrs
 gcrs.equatorial.right_ascension.str(:hms, precision: 0)
-# => "0h 40m 42s"
+# => "0h 40m 43s"
 
 # Observe from a location
 observer = Astronoby::Observer.new(

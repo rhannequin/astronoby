@@ -311,7 +311,7 @@ RSpec.describe Astronoby::Sky::Target do
       )
 
       expect(sky[vega].inspect).to eq(
-        "#<Astronoby::Sky::Target 18h 36m 56.3363s +38° 47′ 1.2801″>"
+        "#<Astronoby::Sky::Target 18h 36m 56.3364s +38° 47′ 1.2802″>"
       )
     end
   end

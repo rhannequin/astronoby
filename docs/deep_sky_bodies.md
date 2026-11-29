@@ -55,7 +55,7 @@ vega
   .equatorial
   .right_ascension
   .str(:hms)
-# => "18h 37m 48.2779s"
+# => "18h 37m 48.278s"
 
 sky[vega_with_proper_motion]
   .at(instant)
@@ -63,7 +63,7 @@ sky[vega_with_proper_motion]
   .equatorial
   .right_ascension
   .str(:hms)
-# => "18h 37m 48.6972s"
+# => "18h 37m 48.6973s"
 ```
 
 You can learn more about the [sky], [ephemerides] and [reference frames].
@@ -124,7 +124,7 @@ transformation = Astronoby::HorizontalTransformation.new(
 horizontal = transformation.apply(sirius)
 
 horizontal.altitude.str(:dms, precision: 0)
-# => "+10° 36′ 27″"
+# => "+10° 36′ 28″"
 horizontal.azimuth.str(:dms, precision: 0)
 # => "+134° 56′ 25″"
 ```

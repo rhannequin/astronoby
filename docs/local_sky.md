@@ -98,8 +98,8 @@ local_sky
   .on(Date.new(2025, 10, 1))
   .map { |culmination| [culmination.kind, culmination.altitude.str(:dms)] }
 # => [
-#   [:upper_culmination, "+37° 46′ 5.6906″"],
-#   [:lower_culmination, "-44° 45′ 6.7885″"]
+#   [:upper_culmination, "+37° 46′ 5.6907″"],
+#   [:lower_culmination, "-44° 45′ 6.7886″"]
 # ]
 ```
 
