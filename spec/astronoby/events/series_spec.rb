@@ -69,7 +69,7 @@ RSpec.describe Astronoby::Events::Series do
       start = instant_at(Time.utc(2025, 10, 1))
       series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) do |window_start, _|
         if window_start.tt >= start.tt + 2
-          raise ::Ephem::OutOfRangeError.new("out", window_start.tt)
+          raise ::Ephem::OutOfRangeError.new("out", [window_start.tt])
         end
 
         [Astronoby::Instant.from_terrestrial_time(window_start.tt + 0.5)]
@@ -108,12 +108,14 @@ RSpec.describe Astronoby::Events::Series do
       ) { [] }
 
       expect { series.from(start).first }
-        .to raise_error(::Ephem::OutOfRangeError)
+        .to raise_error(::Ephem::OutOfRangeError) { |error|
+          expect(error.out_of_range_times).to eq([start.tt])
+        }
     end
 
     it "raises when the ephemeris does not cover the start" do
       series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) do |start, _|
-        raise ::Ephem::OutOfRangeError.new("out", start.tt)
+        raise ::Ephem::OutOfRangeError.new("out", [start.tt])
       end
 
       expect { series.from(instant_at(Time.utc(2025, 10, 1))).first }

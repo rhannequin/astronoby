@@ -54,7 +54,7 @@ module Astronoby
           if start_tt > @last_tt
             raise ::Ephem::OutOfRangeError.new(
               "The ephemeris ends before #{start_time}",
-              start_tt
+              [start_tt]
             )
           end
           limit = [limit, @last_tt].min

@@ -483,7 +483,7 @@ module Astronoby
         raise ::Ephem::OutOfRangeError.new(
           "The ephemeris starts after " \
             "#{Instant.from_terrestrial_time(@start_tt).to_time}",
-          @start_tt
+          [@start_tt]
         )
       end
 

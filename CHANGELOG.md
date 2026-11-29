@@ -102,6 +102,10 @@ _If you are upgrading: please see [UPGRADING.md]._
   precision instead of rounding them, so 35.18939999…″ printed as 35.1893″.
   They are now rounded, and a rounding to 60 carries into the minutes and
   the degrees or hours ([#359])
+* `Ephem.load` closes the kernel when it rejects its type ([#360])
+* The `Ephem::OutOfRangeError` that event searches raise gives
+  `out_of_range_times` as an Array, like the errors ephem raises from 0.6
+  ([#360])
 
 ### Features
 
@@ -162,6 +166,8 @@ _If you are upgrading: please see [UPGRADING.md]._
 * Altitude crossings are about 35% faster and twilights 15%, as culminations
   are searched in time order with the hour angle rate they measure. Passes
   are about 20% faster and transits 12% ([#351])
+* Keep the list of supported kernel types in Astronoby instead of reading
+  `Ephem::SPK::TYPES` ([#360])
 
 ### Deprecations
 
@@ -229,6 +235,7 @@ will be removed in 0.14.0 ([#350]):
 [#357]: https://github.com/rhannequin/astronoby/pull/357
 [#358]: https://github.com/rhannequin/astronoby/pull/358
 [#359]: https://github.com/rhannequin/astronoby/pull/359
+[#360]: https://github.com/rhannequin/astronoby/pull/360
 
 ## 0.12.0 - 2026-11-24
 
