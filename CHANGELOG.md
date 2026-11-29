@@ -91,7 +91,7 @@ _If you are upgrading: please see [UPGRADING.md]._
   about 20 m in 2025. Its GCRS position now agrees with ERFA to 0.1 m. In 2025
   the topocentric Moon moves by about 12 mas, the Sun and the planets by less
   than 0.2 mas, and a satellite 500 km overhead seen through
-  `Teme#observed_by` by about 9″ ([#PR_NUMBER])
+  `Teme#observed_by` by about 9″ ([#358])
 
 ### Features
 
@@ -212,7 +212,7 @@ will be removed in 0.14.0 ([#350]):
 [#354]: https://github.com/rhannequin/astronoby/pull/354
 [#355]: https://github.com/rhannequin/astronoby/pull/355
 [#356]: https://github.com/rhannequin/astronoby/pull/356
-[#PR_NUMBER]: https://github.com/rhannequin/astronoby/pull/PR_NUMBER
+[#358]: https://github.com/rhannequin/astronoby/pull/358
 
 ## 0.12.0 - 2026-11-24
 
