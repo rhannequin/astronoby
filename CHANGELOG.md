@@ -83,6 +83,12 @@ _If you are upgrading: please see [UPGRADING.md]._
   `Angle.from_degree_arcseconds(-0.005)` gave -5.0000000147 mas. Angles inside
   a full turn now stay exact and larger ones are reduced exactly, which also
   makes `Angle.from_radians` about twice as fast ([#356])
+* Propagate stars with the light-time term of ERFA's `starpm`, which moves
+  the star from where it was seen at the catalogue epoch to where it is seen
+  at the target instant instead of moving its geometric position. In 2040,
+  positions move by 1.6 mas for Arcturus and 0.15″ for Barnard's star, and
+  they now agree with `starpm` to better than a microarcsecond. Propagation
+  is about 1 µs slower ([#357])
 
 ### Features
 
@@ -203,6 +209,7 @@ will be removed in 0.14.0 ([#350]):
 [#354]: https://github.com/rhannequin/astronoby/pull/354
 [#355]: https://github.com/rhannequin/astronoby/pull/355
 [#356]: https://github.com/rhannequin/astronoby/pull/356
+[#357]: https://github.com/rhannequin/astronoby/pull/357
 
 ## 0.12.0 - 2026-11-24
 
