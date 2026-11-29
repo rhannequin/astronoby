@@ -125,8 +125,8 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
         )
         astrometric = dso.astrometric
 
-        expect(astrometric.equatorial.right_ascension.str(:hms))
-          .to eq("18h 36m 56.3364s")
+        expect(astrometric.equatorial.right_ascension.str(:hms, precision: 5))
+          .to eq("18h 36m 56.33635s")
         expect(astrometric.equatorial.declination.str(:dms))
           .to eq("+38° 47′ 1.2802″")
         expect(astrometric.ecliptic.latitude.str(:dms))
