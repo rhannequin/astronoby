@@ -37,7 +37,7 @@ RSpec.describe Astronoby::StellarPropagation do
       # SkySafari:  4h 35m 25.26
 
       expect(propagated_coordinates.declination.str(:dms))
-        .to eq("+16° 30′ 35.1894″")
+        .to eq("+16° 30′ 35.1891″")
       # ERFA:       +16° 30′ 35.1891″ (starpm)
       # Skyfield:   +16° 30′ 35.2″
       # Astropy:    +16° 30′ 35.1890s″
@@ -78,12 +78,45 @@ RSpec.describe Astronoby::StellarPropagation do
       # SkySafari:  14h 17m 32.65s
 
       expect(propagated_coordinates.declination.str(:dms))
-        .to eq("+19° 9′ 35.8392″")
+        .to eq("+19° 9′ 35.8378″")
       # ERFA:       +19° 9′ 35.8378″ (starpm)
       # Skyfield:   +19° 9′ 35.9″
       # Astropy:    +19° 9′ 35.8378″
       # Stellarium: +19° 9′ 29.2″
       # SkySafari:  +18° 59′ 49.5″
+    end
+
+    it "returns propagated coordinates for Barnard's star on 2080-01-01" do
+      time = Time.utc(2080, 1, 1)
+      equatorial_coordinates = Astronoby::Coordinates::Equatorial.new(
+        right_ascension: Astronoby::Angle.from_hms(17, 57, 48.49803),
+        declination: Astronoby::Angle.from_dms(4, 41, 36.2072),
+        epoch: Astronoby::JulianDate::J2000
+      )
+      proper_motion_ra = Astronoby::AngularVelocity
+        .from_milliarcseconds_per_year(-798.58)
+      proper_motion_dec = Astronoby::AngularVelocity
+        .from_milliarcseconds_per_year(10328.12)
+      parallax = Astronoby::Angle.from_degree_arcseconds(548.31 / 1000.0)
+      radial_velocity = Astronoby::Velocity.from_kilometers_per_second(-110.51)
+      instant = Astronoby::Instant.from_time(time)
+
+      propagated_coordinates = described_class.equatorial_coordinates_for(
+        equatorial_coordinates: equatorial_coordinates,
+        proper_motion_ra: proper_motion_ra,
+        proper_motion_dec: proper_motion_dec,
+        parallax: parallax,
+        radial_velocity: radial_velocity,
+        instant: instant
+      )
+
+      expect(propagated_coordinates.right_ascension.str(:hms))
+        .to eq("17h 57m 44.2019s")
+      # ERFA: 17h 57m 44.20197s (starpm)
+
+      expect(propagated_coordinates.declination.str(:dms))
+        .to eq("+4° 55′ 26.5545″")
+      # ERFA: +4° 55′ 26.55458″ (starpm)
     end
   end
 

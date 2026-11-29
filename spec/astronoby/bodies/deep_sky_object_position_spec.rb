@@ -58,19 +58,19 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       # Stellarium: 18h 36m 56.54s
 
       expect(astrometric.equatorial.declination.str(:dms))
-        .to eq("+38° 47′ 8.65″")
+        .to eq("+38° 47′ 8.6503″")
       # Skyfield:   +38° 47′ 8.6″
       # Astropy:    +38° 47′ 8.6506″
       # Stellarium: +38° 47′ 28.1″
 
       expect(astrometric.ecliptic.latitude.str(:dms))
-        .to eq("+61° 44′ 4.8773″")
+        .to eq("+61° 44′ 4.8776″")
       # Skyfield:   +61° 44′ 4.9″
       # Astropy:    +61° 44′ 22.7949″
       # Stellarium: +61° 44′ 24.6″
 
       expect(astrometric.ecliptic.longitude.str(:dms))
-        .to eq("+285° 19′ 11.8989″")
+        .to eq("+285° 19′ 11.8995″")
       # Skyfield:   +285° 19′ 11.6″
       # Astropy:    +285° 19′ 2.7549″
       # Stellarium: +285° 19′ 11.6″
@@ -240,21 +240,21 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       # SkySafari:  18h 37m 48.28s
 
       expect(apparent.equatorial.declination.str(:dms))
-        .to eq("+38° 48′ 41.4947″")
+        .to eq("+38° 48′ 41.495″")
       # Skyfield:   +38° 48′ 41.5″
       # Astropy:    +38° 48′ 50.5021″
       # Stellarium: +38° 48′ 42.9″
       # SkySafari:  +38° 48′ 16.1″
 
       expect(apparent.ecliptic.latitude.str(:dms))
-        .to eq("+61° 44′ 11.4621″")
+        .to eq("+61° 44′ 11.4624″")
       # Skyfield:   +61° 44′ 11.5″
       # Astropy:    +61° 44′ 11.4624″
       # Stellarium: +61° 44′ 13.2″
       # SkySafari:  +61° 43′ 47.0″
 
       expect(apparent.ecliptic.longitude.str(:dms))
-        .to eq("+285° 40′ 47.0266″")
+        .to eq("+285° 40′ 47.0272″")
       # Skyfield:   +285° 40′ 47.0″
       # Astropy:    +285° 40′ 47.0272″
       # Stellarium: +285° 40′ 41.9″
@@ -465,18 +465,18 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       # Astropy:  18h 37m 29.3159s
 
       expect(topocentric.equatorial.declination.str(:dms))
-        .to eq("+38° 48′ 41.6267″")
+        .to eq("+38° 48′ 41.6271″")
       # Skyfield: +38° 48′ 41.6″
       # Astropy:  +38° 48′ 41.6272″
 
       expect(topocentric.horizontal.altitude.str(:dms))
-        .to eq("+26° 30′ 4.2862″")
+        .to eq("+26° 30′ 4.2866″")
       # Skyfield:   +26° 30′ 4.2″
       # Astropy:    +26° 30′ 4.1613″
       # Stellarium: +26° 30′ 4.1″
 
       expect(topocentric.horizontal.azimuth.str(:dms))
-        .to eq("+299° 35′ 16.4901″")
+        .to eq("+299° 35′ 16.4902″")
       # Skyfield:   +299° 35′ 16.6″
       # Astropy:    +299° 35′ 16.1035″
       # Stellarium: +299° 35′ 18.7″
