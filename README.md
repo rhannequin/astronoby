@@ -60,6 +60,8 @@ sky.saturn.at(instant).observed_by(observer).horizontal.altitude.str(:dms)
   and objects
 - [Reference Frames](docs/reference_frames.md) - for coordinate systems
 - [Observer Setup](docs/observer.md) - for location configuration
+- [Accuracy](docs/accuracy.md) - for how Astronoby compares with Opale, from the
+  Paris Observatory, step by step
 - [IERS Data](docs/iers.md) - for Delta T and Greenwich Mean Sidereal Time
   (GMST) data management
 - [Glossary](docs/glossary.md) - for astronomical and technical terms
@@ -75,16 +77,17 @@ described in the [UPGRADING] document.
 
 ## Precision
 
-The current precision for the major Solar System bodies' locations in the sky
-as seen from an observer on Earth is around 1-2 arc seconds, with sub-arcsecond
-often achieved. This corresponds to less than the apparent size of Neptune when
-it is closest to Earth.
+Given the same ephemeris, positions of the Sun, the Moon and the planets agree
+with [Opale], the ephemeris service of the Paris Observatory (LTE, formerly
+IMCCE), to a few milliarcseconds at every step of the reduction: within 1.5 mas
+for geometric and astrometric positions, 7 mas for apparent positions between
+1900 and 2100, and 3 mas for horizontal coordinates of the Sun and the planets
+between 1973 and 2026 (12 mas for the Moon). The
+[accuracy documentation](docs/accuracy.md) gives the figures and explains each
+remaining difference.
 
-While the precision is not enough for spacecraft navigation, it is enough for
-automated guiding of amateur telescopes and some professional use-cases.
-
-The sources used for comparison are: [IMCCE], [JPL Horizons], [Stellarium],
-and the [Skyfield] library.
+The specs also compare results with [IMCCE], [JPL Horizons], [Stellarium] and
+the [Skyfield] library.
 
 ## Performance
 
@@ -159,6 +162,7 @@ rooms and mailing lists is expected to follow the [code of conduct].
 [CHANGELOG]: https://github.com/rhannequin/astronoby/blob/main/CHANGELOG.md
 [UPGRADING]: https://github.com/rhannequin/astronoby/blob/main/UPGRADING.md
 [IMCCE]: https://www.imcce.fr
+[Opale]: https://opale.imcce.fr/
 [JPL Horizons]: https://ssd.jpl.nasa.gov/horizons.cgi
 [Stellarium]: https://stellarium.org
 [Skyfield]: https://rhodesmill.org/skyfield/

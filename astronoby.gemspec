@@ -26,6 +26,7 @@ Gem::Specification.new do |spec|
     ls.readlines("\x0", chomp: true).reject do |f|
       (f == gemspec) || (f == "CITATION.cff") || f.start_with?(
         *%w[
+          accuracy/
           benchmarks/
           bin/
           spec/
@@ -46,6 +47,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "matrix", "~> 0.4.2"
 
   spec.add_development_dependency "benchmark", "~> 0.4"
+  spec.add_development_dependency "csv", "~> 3.3"
   spec.add_development_dependency "irb", "~> 1.14"
   spec.add_development_dependency "rake", "~> 13.0"
   spec.add_development_dependency "rspec", "~> 3.0"

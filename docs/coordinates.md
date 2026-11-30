@@ -251,7 +251,7 @@ geodetic.latitude.str(:dms)
 # => "+38° 48′ 3.3038″"
 
 geodetic.longitude.str(:dms)
-# => "+97° 27′ 6.7375″"
+# => "+97° 27′ 6.7374″"
 
 geodetic.elevation.km.round
 # => 3838
