@@ -272,8 +272,8 @@ will be removed in 0.14.0 ([#350]):
 [#363]: https://github.com/rhannequin/astronoby/pull/363
 [#365]: https://github.com/rhannequin/astronoby/pull/365
 [#366]: https://github.com/rhannequin/astronoby/pull/366
-[#368]: https://github.com/rhannequin/astronoby/pull/368
 [#367]: https://github.com/rhannequin/astronoby/pull/367
+[#368]: https://github.com/rhannequin/astronoby/pull/368
 
 ## 0.12.0 - 2026-11-24
 

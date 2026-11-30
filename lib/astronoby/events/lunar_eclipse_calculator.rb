@@ -7,8 +7,9 @@ module Astronoby
   # see the Moon, so no observer is involved. The geometry is built from the
   # apparent geocentric positions of the Sun and Moon: this matches the standard
   # reduction used by IMCCE, validated against IMCCE (Opale, INPOP19A) where the
-  # eclipse kind, greatest eclipse, magnitudes, and contact times all agree to
-  # within a second or two.
+  # eclipse kind and magnitudes match, greatest eclipse agrees within 0.8 s,
+  # penumbral and partial contacts within about 2 s, and the second and third
+  # contacts within 6.5 s, the most for the shortest totalities.
   #
   # Candidate full moons are seeded analytically from Events::MoonPhases, then
   # refined against the ephemeris: full moons far from a node are skipped, the
@@ -155,8 +156,8 @@ module Astronoby
         )
       end
 
-      def axis_separation
-        axis_distance / moon_distance
+      def angular_axis_distance
+        Math.asin(axis_distance / moon_distance)
       end
 
       def umbral_magnitude
@@ -263,7 +264,7 @@ module Astronoby
     def greatest_eclipse_jd(seed_jd)
       ExtremumFinder
         .new(
-          value_at: ->(jd) { geometry_at(jd).axis_separation },
+          value_at: ->(jd) { geometry_at(jd).angular_axis_distance },
           period: 2 * GREATEST_HALF_WINDOW,
           samples_per_period: SEARCH_SAMPLES
         )

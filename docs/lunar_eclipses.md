@@ -29,7 +29,7 @@ eclipse = eclipses.first
 
 eclipse.kind                 # => :total
 eclipse.total?               # => true
-eclipse.instant.to_time      # => 2025-03-14 06:58:46 UTC
+eclipse.instant.to_time      # => 2025-03-14 06:58:47 UTC
 eclipse.greatest_eclipse_instant # => same as #instant
 ```
 
