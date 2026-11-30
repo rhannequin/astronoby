@@ -181,8 +181,12 @@ _If you are upgrading: please see [UPGRADING.md]._
   and rise, transit, set and twilight times, from 1973 to 2099 ([#367])
 * Remove the accuracy benchmark in `benchmarks/`, which compared rise, transit
   and set times of 2024 with IMCCE and SunCalc within 5 minutes. The Opale
-  comparison checks them to the second. The `rubyzip` development dependency
-  goes with it ([#369])
+  comparison checks them to the second, at four observers. The Moon's
+  illuminated fraction, which it also compared, is left to the specs for now.
+  The `rubyzip` development dependency goes with it ([#369])
+* The performance benchmark times the event searches of `Sky` and `LocalSky`
+  instead of the deprecated calculators, with a fixed observer for each planet,
+  and prints the fastest run next to the mean ([#369])
 
 ### Deprecations
 
