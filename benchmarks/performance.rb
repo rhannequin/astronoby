@@ -5,33 +5,29 @@ class PerformanceBenchmark
   attr_reader :warmup_runs,
     :measure_runs,
     :iterations_per_run,
-    :planets,
-    :ephem
+    :sky
 
   BENCHMARK_METRICS = [
-    :rts_event_on,
-    :rts_events_between,
-    :twilight_event_on,
+    :passes_on,
+    :passes_between,
+    :twilights_on,
     :moon_phases,
-    :lunar_eclipse_events,
+    :lunar_eclipses,
     :lunar_eclipse_visibility
   ]
+
+  KERNEL = File.expand_path(
+    "../spec/support/data/inpop19a_2000_2050_excerpt.bsp",
+    __dir__
+  )
+
+  PLANETS = %i[mercury venus mars jupiter saturn uranus neptune].freeze
 
   def initialize(warmup_runs: 2, measure_runs: 3, iterations_per_run: 10)
     @warmup_runs = warmup_runs
     @measure_runs = measure_runs
     @iterations_per_run = iterations_per_run
-    @ephem = Astronoby::Ephem
-      .load("spec/support/data/inpop19a_2000_2050_excerpt.bsp")
-    @planets = [
-      Astronoby::Mercury,
-      Astronoby::Venus,
-      Astronoby::Mars,
-      Astronoby::Jupiter,
-      Astronoby::Saturn,
-      Astronoby::Uranus,
-      Astronoby::Neptune
-    ]
+    @sky = Astronoby::Sky.load(KERNEL)
   end
 
   def run
@@ -86,16 +82,13 @@ class PerformanceBenchmark
     iterations_per_run.times do
       eclipses = nil
 
-      times[:lunar_eclipse_events] += time_block do
-        eclipses = Astronoby::Moon.eclipse_events(
-          ephem: ephem,
-          start_time: Time.utc(2025, 1, 1),
-          end_time: Time.utc(2026, 1, 1)
-        )
+      times[:lunar_eclipses] += time_block do
+        eclipses = sky.moon.eclipses
+          .between(Time.utc(2025, 1, 1), Time.utc(2026, 1, 1))
       end
 
       times[:lunar_eclipse_visibility] += time_block do
-        observers.each do |observer|
+        eclipse_observers.each do |observer|
           eclipses.each do |eclipse|
             visibility = eclipse.visibility_from(observer)
             visibility.circumstance
@@ -104,42 +97,27 @@ class PerformanceBenchmark
         end
       end
 
-      planets.each do |planet|
-        observer = Astronoby::Observer.new(
-          latitude: Astronoby::Angle.from_degrees(rand(-40..40)),
-          longitude: Astronoby::Angle.from_degrees(rand(-40..40))
-        )
-        rts_calculator = Astronoby::RiseTransitSetCalculator.new(
-          body: planet,
-          observer: observer,
-          ephem: ephem
-        )
-        twilight_calculator = Astronoby::TwilightCalculator.new(
-          observer: observer,
-          ephem: ephem
-        )
+      times[:moon_phases] += time_block do
+        sky.moon.phases.between(Time.utc(2025, 1, 1), Time.utc(2026, 1, 1))
+      end
 
-        times[:rts_event_on] += time_block do
+      PLANETS.zip(planet_observers).each do |planet, observer|
+        local_sky = sky.over(observer)
+        target = sky.public_send(planet)
+
+        times[:passes_on] += time_block do
           (Date.new(2025, 5, 1)..Date.new(2025, 6, 1)).each do |date|
-            rts_calculator.event_on(date)
+            local_sky.passes(target).on(date)
           end
         end
-        times[:rts_events_between] += time_block do
-          rts_calculator.events_between(
-            Time.utc(2025, 7, 1),
-            Time.utc(2025, 8, 1)
-          )
+        times[:passes_between] += time_block do
+          local_sky
+            .passes(target)
+            .between(Time.utc(2025, 7, 1), Time.utc(2025, 8, 1))
         end
-        times[:twilight_event_on] += time_block do
+        times[:twilights_on] += time_block do
           (Date.new(2025, 5, 1)..Date.new(2025, 6, 1)).each do |date|
-            twilight_calculator.event_on(date)
-          end
-        end
-        times[:moon_phases] += time_block do
-          (2000..2050).each do |year|
-            (1..12).each do |month|
-              Astronoby::Events::MoonPhases.phases_for(year: year, month: month)
-            end
+            local_sky.twilights.on(date)
           end
         end
       end
@@ -148,8 +126,17 @@ class PerformanceBenchmark
     BENCHMARK_METRICS.map { |k| times[k] }
   end
 
-  def observers
-    @observers ||= (-8..8).map do |step|
+  def planet_observers
+    @planet_observers ||= PLANETS.each_index.map do |index|
+      Astronoby::Observer.new(
+        latitude: Astronoby::Angle.from_degrees(-36 + index * 12),
+        longitude: Astronoby::Angle.from_degrees(36 - index * 12)
+      )
+    end
+  end
+
+  def eclipse_observers
+    @eclipse_observers ||= (-8..8).map do |step|
       Astronoby::Observer.new(
         latitude: Astronoby::Angle.from_degrees(step * 10),
         longitude: Astronoby::Angle.from_degrees(step * 22)
@@ -164,24 +151,21 @@ class PerformanceBenchmark
   end
 
   def print_results(**results)
-    puts "RESULTS (averaged over #{measure_runs} run#{"s" if measure_runs > 1}, each #{iterations_per_run} iterations):"
-    max_label_length = results.keys.map { |label| label.to_s.length }.max
+    puts "RESULTS (fastest and mean of #{measure_runs} run#{"s" if measure_runs > 1}, each #{iterations_per_run} iterations):"
+    max_label_length = results.keys.map { |label| label.to_s.length + 1 }.max
     results.each do |label, data|
       puts formatted_result(label, data, max_label_length)
     end
   end
 
   def formatted_result(label, data, label_width)
-    if data.respond_to?(:sum)
-      format(
-        "  %-#{label_width}s  %8.2f  ± %5.2f sec",
-        "#{label}:",
-        mean(data),
-        stddev(data)
-      )
-    else
-      format("  %-#{label_width}s  %s", "#{label}:", data.inspect)
-    end
+    format(
+      "  %-#{label_width}s  min %6.2f  mean %6.2f ± %5.2f sec",
+      "#{label}:",
+      data.min,
+      mean(data),
+      stddev(data)
+    )
   end
 
   def mean(array)

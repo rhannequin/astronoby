@@ -107,5 +107,5 @@ Astronoby.cache.max_size
 
 - [Reference Frames](reference_frames.md) - for understanding position calculations
 - [Ephemerides](ephem.md) - for data sources
-- [Performance Benchmarks](benchmarks/README.md) - for testing improvements
+- [Performance Benchmarks](../benchmarks/README.md) - for measuring changes in speed
 - [Cache System](cache.md) - for detailed caching information
