@@ -32,6 +32,7 @@ module Accuracy
 
     Response = Data.define(:url, :rows)
     Row = Data.define(:date, :x, :y, :z)
+    IlluminationRow = Data.define(:date, :illuminated_fraction, :phase_angle)
     PhenomenaResponse = Data.define(:url, :body)
 
     def status
@@ -45,7 +46,8 @@ module Accuracy
         places: places,
         frame: frame,
         timescale: timescale,
-        sampling: sampling
+        sampling: sampling,
+        quantities: "cart"
       )
       rows = get(url).fetch("response").fetch("data").map do |row|
         Row.new(
@@ -53,6 +55,28 @@ module Accuracy
           x: row.fetch("cartX"),
           y: row.fetch("cartY"),
           z: row.fetch("cartZ")
+        )
+      end
+      sleep PAUSE
+
+      Response.new(url: url.to_s, rows: rows)
+    end
+
+    def illumination(body:, sampling:)
+      url = positions_url(
+        body: body,
+        observer: 399,
+        places: "apparent",
+        frame: "GCRF",
+        timescale: "TT",
+        sampling: sampling,
+        quantities: "il,phase"
+      )
+      rows = get(url).fetch("response").fetch("data").map do |row|
+        IlluminationRow.new(
+          date: row.fetch("date"),
+          illuminated_fraction: row.fetch("illuminatedFraction"),
+          phase_angle: row.fetch("phase")
         )
       end
       sleep PAUSE
@@ -71,7 +95,15 @@ module Accuracy
 
     private
 
-    def positions_url(body:, observer:, places:, frame:, timescale:, sampling:)
+    def positions_url(
+      body:,
+      observer:,
+      places:,
+      frame:,
+      timescale:,
+      sampling:,
+      quantities:
+    )
       query = URI.encode_www_form(
         reference: "origin",
         observer: observer,
@@ -82,7 +114,7 @@ module Accuracy
         theory: THEORY,
         places: places,
         frame: frame,
-        quantities: "cart",
+        quantities: quantities,
         "distance-unit": "Km",
         extraprecision: EXTRA_PRECISION,
         format: "json"

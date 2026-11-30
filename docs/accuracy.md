@@ -1,6 +1,6 @@
 # Accuracy
 
-Astronoby is compared with [Opale], the ephemeris service of the Laboratoire Temps Espace (LTE, formerly IMCCE) at Paris Observatory. Opale is built on CALCEPH and OpenFA, and lets every step of the reduction be fixed on its own, so each step of Astronoby is compared separately and a difference can be traced to the step it comes from. The events Astronoby finds, from Moon phases to rise and set times, are compared with Opale's phenomena in the same way, see [Events](#events).
+Astronoby is compared with [Opale], the ephemeris service of the Laboratoire Temps Espace (LTE, formerly IMCCE) at Paris Observatory. Opale is built on CALCEPH and OpenFA, and lets every step of the reduction be fixed on its own, so each step of Astronoby is compared separately and a difference can be traced to the step it comes from. The phase angle and the illuminated fraction are compared on their own, see [Illumination](#illumination). The events Astronoby finds, from Moon phases to rise and set times, are compared with Opale's phenomena in the same way, see [Events](#events).
 
 ## Method
 
@@ -89,6 +89,25 @@ Two UTC samples have a planet 0.14° to 0.17° from the centre of the Sun, behin
 ### UT1 before 1973
 
 The Earth orientation values that Astronoby reads start on 1973-01-02. Before that, Greenwich mean sidereal time falls back to a polynomial in UTC, which takes UTC for UT1. UT1 - UTC reached -0.45 s in 1972, enough to move horizontal positions by up to 7″. The UTC samples start in 1973 for that reason.
+
+## Illumination
+
+The `illumination` check compares `#phase_angle` and `#illuminated_fraction` of the Moon and the planets with Opale's `phase` and `il` quantities, for `places=apparent` seen from the centre of the Earth, on the TT dates of the geocentric layers. Its fixture is `accuracy/fixtures/illumination.csv`.
+
+Maximum differences:
+
+| Body | Phase angle | Illuminated fraction |
+|---|---|---|
+| Moon | 0.84″ | 0.00050 |
+| Venus | 8.0″ | 0.00051 |
+| Mars | 10.7″ | 0.00051 |
+| Mercury, Jupiter, Saturn, Uranus, Neptune | 23.3″ | 0.00053 |
+
+Opale gives the illuminated fraction to three decimals, so differences up to 0.0005 come from that rounding alone. The phase angle, given to 10⁻¹¹°, is where the comparison can tell the two apart.
+
+### Phase angle of the planets
+
+Opale measures the apparent phase angle at the planet, between the Sun seen from the planet, at the time the light left it, aberrated by the planet's velocity around the Sun, and the observer, opposite the apparent direction of the planet. Astronoby solves the triangle of Meeus (chapter 48) with the apparent directions of the Sun and the planet seen from the Earth and their distances, which leaves out the planet's aberration and mixes the Sun's light time with the planet's. The two differ by up to 23″, or 0.00006 in illuminated fraction. Opale's convention reproduces its phase angles to 0.01″. For the Moon, whose light time is 1.3 s and whose aberration around the Sun is the Earth's, the triangle stays within 0.84″.
 
 ## Events
 
