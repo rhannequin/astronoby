@@ -389,10 +389,10 @@ module Astronoby
       !eastern?
     end
 
-    # Sun-body-observer angle at the body, as IMCCE computes it for apparent
+    # Sun-body-Earth angle at the body, as IMCCE computes it for apparent
     # places: the Sun is seen from the body when the light left it, aberrated
-    # by the body's velocity around the Sun, and the observer lies opposite
-    # the apparent direction of the body.
+    # by the body's velocity around the Sun, and the centre of the Earth lies
+    # opposite the apparent direction of the body.
     # @return [Astronoby::Angle, nil] Phase angle of the body
     def phase_angle
       return unless sun

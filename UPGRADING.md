@@ -172,8 +172,8 @@ and the Sun. They are now measured between their astrometric directions,
 corrected for light time but not for aberration or light deflection, as IMCCE
 computes elongations. Elongations move by up to 42″, most for bodies far from
 the Sun in the sky, and Venus's January 2025 greatest elongation by 17
-seconds. `#phase_angle`, `#illuminated_fraction` and `#apparent_magnitude` do
-not change.
+seconds. This does not change `#phase_angle`, `#illuminated_fraction` and
+`#apparent_magnitude`, which move for another reason, see below.
 
 ### Greatest eclipse follows the angular distance from the shadow axis
 
@@ -193,9 +193,10 @@ umbra or the penumbra by a few metres.
 `SolarSystemBody#phase_angle` solved the triangle of Meeus with the apparent
 directions of the Sun and the body seen from the Earth. It is now the angle at
 the body between the Sun, seen from the body when the light left it and
-aberrated by the body's velocity around the Sun, and the observer, opposite
-the apparent direction of the body, as IMCCE computes it for apparent places.
-Phase angles of the planets move by up to 23″ and the Moon's by up to 0.8″.
+aberrated by the body's velocity around the Sun, and the centre of the Earth,
+opposite the apparent direction of the body, as IMCCE computes it for apparent
+places. Phase angles of the planets move by up to 23″ and the Moon's by up to
+0.84″.
 `#illuminated_fraction` moves by up to 0.00005 and `#apparent_magnitude` by up
 to 0.001, except for Saturn within some hours of its phase angle crossing 6°,
 where its magnitude formula changes and jumps by 0.05.

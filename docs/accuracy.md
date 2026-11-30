@@ -101,7 +101,8 @@ Maximum differences:
 | Moon | 1.2 mas | 0.00050 |
 | Mercury | 0.46 mas | 0.00050 |
 | Venus | 0.12 mas | 0.00050 |
-| Mars to Neptune | 0.06 mas | 0.00050 |
+| Mars | 0.06 mas | 0.00050 |
+| Jupiter to Neptune | 0.014 mas | 0.00050 |
 
 Opale gives the illuminated fraction to three decimals, so differences up to 0.0005 come from that rounding alone. The phase angle, given to 10⁻¹¹°, is where the comparison can tell the two apart. Its differences are of the size of those of the Moon and Mercury in the geometric and astrometric layers.
 

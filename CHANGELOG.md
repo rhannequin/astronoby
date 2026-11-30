@@ -190,8 +190,7 @@ _If you are upgrading: please see [UPGRADING.md]._
 * Compare the phase angle and the illuminated fraction of the Moon and the
   planets with Opale ([#370])
 * Compute aberration on plain numbers instead of value objects. Apparent
-  positions are about 15% faster, phase angles about 19% and the event
-  searches of `Sky` and `LocalSky` about 5% ([#371])
+  positions are about 15% faster and phase angles about 19% ([#371])
 
 ### Deprecations
 
@@ -266,11 +265,11 @@ will be removed in 0.14.0 ([#350]):
   The magnitudes, gamma and geometry at greatest eclipse follow ([#368])
 * Measure the phase angle at the body, as IMCCE does for apparent places,
   between the Sun seen from the body when the light left it, aberrated by the
-  body's velocity around the Sun, and the observer opposite the apparent
-  direction of the body. The triangle of Meeus used until now, built from the
-  apparent directions of the Sun and the body seen from the Earth, left out the
-  body's aberration. Phase angles of the planets move by up to 23″ and the
-  Moon's by up to 0.8″, and all now match Opale within 1.3 mas. Illuminated
+  body's velocity around the Sun, and the centre of the Earth opposite the
+  apparent direction of the body. The triangle of Meeus used until now, built
+  from the apparent directions of the Sun and the body seen from the Earth,
+  left out the body's aberration. Phase angles of the planets move by up to
+  23″ and the Moon's by up to 0.84″, and all now match Opale within 1.3 mas. Illuminated
   fractions move by up to 0.00005 and apparent magnitudes by up to 0.001.
   Saturn's magnitude jumps by 0.05 where its phase angle crosses 6°, the bound
   between the two formulas of Mallama and Hilton, and that crossing moves by
