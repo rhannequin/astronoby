@@ -407,8 +407,8 @@ RSpec.describe Astronoby::Jupiter do
 
       phase_angle = planet.phase_angle
 
-      expect(phase_angle.str(:dms)).to eq "+2° 45′ 2.2415″"
-      # IMCCE:    +2° 44′ 42.7199″
+      expect(phase_angle.str(:dms)).to eq "+2° 44′ 51.8596″"
+      # IMCCE:    +2° 44′ 51.8596″
       # Horizons: +2° 45′ 11.5199″
       # Skyfield: +2° 45′ 6.0″
     end

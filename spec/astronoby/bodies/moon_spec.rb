@@ -474,8 +474,8 @@ RSpec.describe Astronoby::Moon do
 
       phase_angle = moon.phase_angle
 
-      expect(phase_angle.str(:dms)).to eq "+38° 15′ 23.8189″"
-      # IMCCE:    +38° 15′ 3.9599″
+      expect(phase_angle.str(:dms)).to eq "+38° 15′ 24.4296″"
+      # IMCCE:    +38° 15′ 24.4285″
       # Horizons: +38° 15′ 8.64″
       # Skyfield: +38° 15′ 3.7″
     end

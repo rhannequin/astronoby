@@ -389,23 +389,39 @@ module Astronoby
       !eastern?
     end
 
-    # Source:
-    #  Title: Astronomical Algorithms
-    #  Author: Jean Meeus
-    #  Edition: 2nd edition
-    #  Chapter: 48 - Illuminated Fraction of the Moon's Disk
+    # Sun-body-Earth angle at the body, as IMCCE computes it for apparent
+    # places: the Sun is seen from the body when the light left it, aberrated
+    # by the body's velocity around the Sun, and the centre of the Earth lies
+    # opposite the apparent direction of the body.
     # @return [Astronoby::Angle, nil] Phase angle of the body
     def phase_angle
       return unless sun
 
       @phase_angle ||= begin
-        separation = sun.apparent.separation_from(apparent)
-        term1 = sun.astrometric.distance.km * separation.sin
-        term2 = astrometric.distance.km -
-          sun.astrometric.distance.km * separation.cos
-        angle = Angle.atan(term1 / term2)
-        Astronoby::Util::Trigonometry
-          .adjustement_for_arctangent(term1, term2, angle)
+        sun_now = @snapshot.sun_geometric
+        light_time = light_time_seconds
+        body_position = light_time_corrected_position.map(&:m)
+        body_velocity = light_time_corrected_velocity.map(&:mps)
+        sun_position = sun_now.position.map(&:m)
+        sun_velocity = sun_now.velocity.map(&:mps)
+        to_sun = Array.new(3) do |i|
+          sun_position[i] - sun_velocity[i] * light_time - body_position[i]
+        end
+        heliocentric_velocity = Array.new(3) do |i|
+          body_velocity[i] - sun_velocity[i]
+        end
+        sun_from_body = Aberration.corrected_meters(to_sun, heliocentric_velocity)
+        sun_direction =
+          nutation_matrix * (precession_matrix * Vector[*sun_from_body])
+        observer_direction = apparent.position.map { -_1.m }.to_a
+
+        cross = Util::Maths.cross_product(sun_direction.to_a, observer_direction)
+        Angle.from_radians(
+          Math.atan2(
+            Math.sqrt(Util::Maths.dot_product(cross, cross)),
+            Util::Maths.dot_product(sun_direction.to_a, observer_direction)
+          )
+        )
       end
     end
 
@@ -504,6 +520,11 @@ module Astronoby
     def light_time_corrected_velocity
       compute_light_time_correction unless @light_time_corrected_velocity
       @light_time_corrected_velocity
+    end
+
+    def light_time_seconds
+      (light_time_corrected_position - earth_geometric.position).norm.km /
+        Velocity.light_speed.kmps
     end
 
     def compute_light_time_correction
