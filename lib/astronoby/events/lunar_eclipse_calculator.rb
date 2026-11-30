@@ -7,14 +7,15 @@ module Astronoby
   # see the Moon, so no observer is involved. The geometry is built from the
   # apparent geocentric positions of the Sun and Moon: this matches the standard
   # reduction used by IMCCE, validated against IMCCE (Opale, INPOP19A) where the
-  # eclipse kind, greatest eclipse, magnitudes, and contact times all agree to
-  # within a second or two.
+  # eclipse kind and magnitudes match, greatest eclipse agrees within 0.8 s,
+  # penumbral and partial contacts within about 2 s, and the second and third
+  # contacts within 6.5 s, the most for the shortest totalities.
   #
   # Candidate full moons are seeded analytically from Events::MoonPhases, then
   # refined against the ephemeris: full moons far from a node are skipped, the
-  # greatest eclipse is the least distance of the Moon's centre from the shadow
-  # axis, and each contact is found by bisecting between greatest eclipse (inside
-  # the shadow) and the edge of the search window (outside it).
+  # greatest eclipse is the least angular distance of the Moon's centre from
+  # the shadow axis, and each contact is found by bisecting between greatest
+  # eclipse (inside the shadow) and the edge of the search window (outside it).
   #
   # Source:
   #  Title: Explanatory Supplement to the Astronomical Almanac
@@ -155,6 +156,10 @@ module Astronoby
         )
       end
 
+      def angular_axis_distance
+        Math.asin(axis_distance / moon_distance)
+      end
+
       def umbral_magnitude
         (umbra_radius + MOON_RADIUS_KM - axis_distance) / (2 * MOON_RADIUS_KM)
       end
@@ -252,12 +257,14 @@ module Astronoby
       @geometry_cache.clear
     end
 
-    # Greatest eclipse: the least distance of the Moon's centre from the shadow
-    # axis, found by minimising it on a narrow window around the full moon.
+    # Greatest eclipse: the least angular distance of the Moon's centre from
+    # the shadow axis, as seen from Earth's centre, as IMCCE dates it. The
+    # least distance in kilometres differs by up to 12 s, as the Moon's
+    # distance changes during the eclipse.
     def greatest_eclipse_jd(seed_jd)
       ExtremumFinder
         .new(
-          value_at: ->(jd) { geometry_at(jd).axis_distance },
+          value_at: ->(jd) { geometry_at(jd).angular_axis_distance },
           period: 2 * GREATEST_HALF_WINDOW,
           samples_per_period: SEARCH_SAMPLES
         )

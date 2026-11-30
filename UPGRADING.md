@@ -175,6 +175,19 @@ the Sun in the sky, and Venus's January 2025 greatest elongation by 17
 seconds. `#phase_angle`, `#illuminated_fraction` and `#apparent_magnitude` do
 not change.
 
+### Greatest eclipse follows the angular distance from the shadow axis
+
+`LunarEclipse#instant`, also `#greatest_eclipse_instant`, was the least
+distance in kilometres between the Moon's centre and the axis of Earth's
+shadow. It is now the least angular distance, as seen from Earth's centre, as
+IMCCE dates greatest eclipse. The instant moves by up to 12 seconds for
+penumbral eclipses where the Moon passes far from the axis, and by a few
+seconds for partial ones. The magnitudes, `#gamma`, `#shadow_axis_distance`
+and `#geometry` are taken at the new instant. The contacts do not change. The
+kind of eclipse still follows the magnitudes at greatest eclipse, as IMCCE
+classifies it, so it changes only for an eclipse that grazes the edge of the
+umbra or the penumbra by a few metres.
+
 ## Upgrading from 0.11.1 to 0.12.0
 
 ### Refraction has changed near the horizon

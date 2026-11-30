@@ -245,6 +245,12 @@ will be removed in 0.14.0 ([#350]):
   by 17 s. Venus's and Mercury's 2025 greatest elongations now match IMCCE to
   a quarter of a second and 1e-6°. Without aberration and deflection to
   compute, greatest elongation searches are about 3 times faster ([#366])
+* Greatest eclipse of a lunar eclipse is the least angular distance of the
+  Moon's centre from the axis of Earth's shadow, as IMCCE dates it, instead of
+  the least distance in kilometres. The Moon's distance changes during the
+  eclipse, so greatest eclipse moves by up to 12 s for penumbral eclipses and
+  5 s for partial ones, and now matches Opale within 0.8 s from 1973 to 2099.
+  The magnitudes, gamma and geometry at greatest eclipse follow ([#368])
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334
@@ -267,6 +273,7 @@ will be removed in 0.14.0 ([#350]):
 [#365]: https://github.com/rhannequin/astronoby/pull/365
 [#366]: https://github.com/rhannequin/astronoby/pull/366
 [#367]: https://github.com/rhannequin/astronoby/pull/367
+[#368]: https://github.com/rhannequin/astronoby/pull/368
 
 ## 0.12.0 - 2026-11-24
 

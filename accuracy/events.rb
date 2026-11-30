@@ -287,7 +287,7 @@ module Accuracy
       tolerances: {
         "U1" => 1.75,
         "U2" => 7.5,
-        "greatest" => 14,
+        "greatest" => 1,
         "U3" => 7.5,
         "U4" => 1.75
       },

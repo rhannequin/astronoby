@@ -127,7 +127,7 @@ RSpec.describe Astronoby::LunarEclipseCalculator do
       expect(eclipse.total).to be_nil
       expect(eclipse.partial).not_to be_nil
       expect(eclipse.instant.to_time.round)
-        .to eq(Time.utc(2024, 9, 18, 2, 44, 17))
+        .to eq(Time.utc(2024, 9, 18, 2, 44, 16))
       # IMCCE: 2024-09-18T02:44:16Z
       expect(eclipse.umbral_magnitude.round(5)).to eq(0.08521)
       # IMCCE: 0.08519
@@ -148,7 +148,7 @@ RSpec.describe Astronoby::LunarEclipseCalculator do
       expect(eclipse.partial).to be_nil
       expect(eclipse.total).to be_nil
       expect(eclipse.instant.to_time.round)
-        .to eq(Time.utc(2023, 5, 5, 17, 23, 1))
+        .to eq(Time.utc(2023, 5, 5, 17, 22, 55))
       # IMCCE: 2023-05-05T17:22:55Z
       expect(eclipse.penumbral_magnitude.round(5)).to eq(0.9634)
       # IMCCE: 0.9635
@@ -193,7 +193,7 @@ RSpec.describe Astronoby::LunarEclipseCalculator do
       # IMCCE: 74.1642'
       expect(arcminutes(geometry.angular_axis_distance)).to eq(21.58)
       # IMCCE: 21.5766'
-      expect(degrees(geometry.position_angle)).to eq(208.22)
+      expect(degrees(geometry.position_angle)).to eq(208.2)
       # IMCCE: 208.19577°
     end
 
