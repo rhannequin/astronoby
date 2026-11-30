@@ -123,7 +123,7 @@ Compared with ephem 0.6.0, iers 0.4.0 and horologium 0.1.1:
 | `greatest_elongations` | 958 | 0.32 s | 0.12 s |
 | `oppositions` | 550 | 0.11 s | 0.04 s |
 | `lunar_apsides` | 3366 | 0.08 s | 0.03 s |
-| `lunar_eclipses` | 1450 | 12 s | 1.6 s |
+| `lunar_eclipses` | 1450 | 6.5 s | 0.51 s |
 | `rise_transit_set` | 4974 | 0.57 s | 0.29 s |
 
 No event is missing on either side, including the polar day and night at 78.2° N. Rise, transit, set and twilights are within the rounding of Opale's times, and so are the seasons but for a tenth of a second. The full tables, by event, are printed by `rake accuracy:compare`.
@@ -133,10 +133,6 @@ No event is missing on either side, including the polar day and night at 78.2° 
 #### Rising and setting
 
 Opale rises and sets the centre of the Sun and of the Moon at a true altitude of -36′36″, the horizontal refraction of Radau's tables. `LocalSky#risings` and `#settings` follow the upper limb at -34′, the convention of most almanacs, which puts sunrise about 100 s earlier and sunset about 100 s later. The comparison asks Astronoby for Opale's convention with `crossings(target.center, Altitude.true(degrees: -36.6 / 60))`.
-
-#### Greatest eclipse
-
-Opale dates greatest eclipse at the least angular distance between the Moon's centre and the shadow axis. Astronoby takes the least distance in kilometres, at the Moon's distance. The Moon's distance changes during the eclipse, so the two minima part when the Moon passes far from the axis, by up to 12 s for penumbral eclipses and 5 s for partial ones. With the angular distance, every greatest eclipse is within 0.74 s of Opale.
 
 #### Eclipse contacts
 

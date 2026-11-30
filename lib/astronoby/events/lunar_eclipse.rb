@@ -12,7 +12,8 @@ module Astronoby
     TOTAL = :total
 
     # @return [Astronoby::Instant] greatest eclipse, when the Moon's centre is
-    #   least distant from the axis of Earth's shadow
+    #   at its least angular distance from the axis of Earth's shadow, as seen
+    #   from Earth's centre
     attr_reader :instant
     alias_method :greatest_eclipse_instant, :instant
 
@@ -59,8 +60,8 @@ module Astronoby
       freeze
     end
 
-    # @return [Float] least distance of the Moon's centre from the axis of
-    #   Earth's shadow at greatest eclipse, in Earth radii, positive when the
+    # @return [Float] distance of the Moon's centre from the axis of Earth's
+    #   shadow at greatest eclipse, in Earth radii, positive when the
     #   Moon passes north of the axis
     def gamma
       sign = @geometry.north_of_axis? ? 1 : -1
@@ -80,8 +81,8 @@ module Astronoby
       @geometry.penumbral_magnitude
     end
 
-    # @return [Astronoby::Distance] least distance of the Moon's centre from the
-    #   axis of Earth's shadow at greatest eclipse. This is the unsigned length
+    # @return [Astronoby::Distance] distance of the Moon's centre from the axis
+    #   of Earth's shadow at greatest eclipse. This is the unsigned length
     #   of which gamma is the value in Earth radii.
     def shadow_axis_distance
       @geometry.axis_distance

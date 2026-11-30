@@ -22,7 +22,7 @@ eclipses.map { |eclipse| [eclipse.instant.to_time.round, eclipse.kind] }
 
 ## An eclipse
 
-Each eclipse is an `Astronoby::LunarEclipse`. Its `#instant` (also available as `#greatest_eclipse_instant`) is the moment of greatest eclipse, when the Moon's centre is least distant from the axis of Earth's shadow.
+Each eclipse is an `Astronoby::LunarEclipse`. Its `#instant` (also available as `#greatest_eclipse_instant`) is the moment of greatest eclipse, when the Moon's centre is at its least angular distance from the axis of Earth's shadow, as seen from Earth's centre. This is how IMCCE dates it: the least distance in kilometres would come up to 12 s apart, as the Moon's distance changes during the eclipse.
 
 ```rb
 eclipse = eclipses.first
@@ -40,7 +40,7 @@ eclipse.umbral_magnitude     # => 1.179
 eclipse.penumbral_magnitude  # => 2.26
 ```
 
-`#gamma` is the least distance of the Moon's centre from the axis of Earth's shadow at greatest eclipse, in Earth radii, positive when the Moon passes north of the axis and negative when it passes south. It is the standard, dimensionless eclipse parameter used by IMCCE and NASA. The same quantity is also available as an `Astronoby::Distance` through `#shadow_axis_distance`, and the side of the axis it takes its sign from is on the geometry as `#north_of_axis?`.
+`#gamma` is the distance of the Moon's centre from the axis of Earth's shadow at greatest eclipse, in Earth radii, positive when the Moon passes north of the axis and negative when it passes south. It is the standard, dimensionless eclipse parameter used by IMCCE and NASA. The same quantity is also available as an `Astronoby::Distance` through `#shadow_axis_distance`, and the side of the axis it takes its sign from is on the geometry as `#north_of_axis?`.
 
 ```rb
 eclipse.gamma                       # => 0.348
@@ -192,7 +192,7 @@ The Moon counts as up once its upper limb clears the refracted horizon, which is
 
 Two conventions shape the result. Earth's shadow is enlarged by its atmosphere, so Astronoby adds a 64 km shell to Earth's radius before building the shadow cones. And eclipse contacts are reduced with the IAU eclipse constant k, which puts the Moon's radius at 1738.09 km, slightly above its physical equatorial radius. Both are calibrated against IMCCE.
 
-Validated against IMCCE, the eclipse kind and the magnitudes match. Over the 290 lunar eclipses from 1973 to 2099, the penumbral and partial contacts agree with Opale within 2.1 s, and the second and third contacts within 6.5 s, the largest differences coming with the shortest totalities. Greatest eclipse is the least distance of the Moon's centre from the shadow axis in kilometres, where Opale takes the least angular distance, so the two differ by up to 12 s for eclipses where the Moon passes far from the axis. The [accuracy documentation](accuracy.md#events) gives the figures. The shadow radii and the distance from the shadow axis match to well under an arcsecond, and position angles to 0.03 degrees.
+Validated against IMCCE, the eclipse kind and the magnitudes match. Over the 290 lunar eclipses from 1973 to 2099, the penumbral and partial contacts agree with Opale within 2.1 s, and the second and third contacts within 6.5 s, the largest differences coming with the shortest totalities. Greatest eclipse agrees within 0.8 s. The [accuracy documentation](accuracy.md#events) gives the figures. The shadow radii and the distance from the shadow axis match to well under an arcsecond, and position angles to 0.03 degrees.
 
 The local circumstances are reduced without the ephemeris, from the Moon's place at the contacts and the sidereal rate. The altitudes agree with the topocentric places computed from the ephemeris to under an arcminute, and the horizon crossings put the Moon on the horizon to a few arcseconds, which is well inside the uncertainty of the fixed refraction the convention assumes.
 
