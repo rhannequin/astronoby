@@ -2,6 +2,8 @@
 
 module Accuracy
   class EventComparison
+    class EmptyComparisonError < StandardError; end
+
     WINDOW = 3600
 
     ORDER = [
@@ -79,11 +81,23 @@ module Accuracy
           end
         end
 
-        results.values.sort_by { ORDER.index(_1.event) || ORDER.size }
+        ensure_not_empty!(body, results)
+        results.values.sort_by do |result|
+          [ORDER.index(result.event) || ORDER.size, result.event]
+        end
       end
     end
 
     private
+
+    def ensure_not_empty!(body, results)
+      return if results.any?
+
+      raise EmptyComparisonError,
+        "Neither #{EventFixture.path_for(@event_set)} nor Astronoby has " \
+        "any #{@event_set.name} event for #{body.name}, so there is nothing " \
+        "to compare. Run rake accuracy:fetch[#{@event_set.name}]."
+    end
 
     def match(result, expected, found, observer)
       remaining = found.sort

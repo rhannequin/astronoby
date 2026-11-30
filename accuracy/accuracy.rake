@@ -12,8 +12,9 @@ namespace :accuracy do
     end
   end
 
-  desc "Compare Astronoby with the Opale fixtures, and fail when a layer " \
-    "goes over its tolerance (rake accuracy:compare[apparent])"
+  desc "Compare Astronoby with the Opale fixtures, and fail when a layer or " \
+    "an event set goes over its tolerance " \
+    "(rake accuracy:compare[apparent,moon_phases])"
   task :compare do |_task, args|
     require_relative "accuracy"
 

@@ -8,6 +8,7 @@ require_relative "fixture"
 require_relative "comparison"
 require_relative "report"
 require_relative "events"
+require_relative "response_cache"
 require_relative "event_fixture"
 require_relative "event_comparison"
 require_relative "event_report"
@@ -24,7 +25,9 @@ module Accuracy
     return CHECKS if names.nil? || names.empty?
 
     names.map do |name|
-      CHECKS.find { _1.name == name } or raise "Unknown layer: #{name}"
+      CHECKS.find { _1.name == name } or
+        raise "Unknown layer or event set: #{name}. " \
+          "Known: #{CHECKS.map(&:name).join(", ")}"
     end
   end
 

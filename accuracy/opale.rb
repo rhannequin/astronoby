@@ -23,7 +23,7 @@ module Accuracy
     RETRYABLE_ERRORS = [
       RetryableError,
       JSON::ParserError,
-      Timeout::Error,
+      Net::OpenTimeout,
       SystemCallError,
       SocketError,
       EOFError,
@@ -108,6 +108,10 @@ module Accuracy
         end
 
         JSON.parse(response.body)
+      rescue Net::ReadTimeout
+        raise "Opale took more than #{READ_TIMEOUT} s to answer #{uri}. " \
+          "It may still be computing, so the request is not sent again. " \
+          "Ask for fewer dates per request."
       rescue *RETRYABLE_ERRORS
         raise if attempt == ATTEMPTS
 

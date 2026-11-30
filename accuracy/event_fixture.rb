@@ -1,15 +1,11 @@
 # frozen_string_literal: true
 
 require "csv"
-require "digest"
-require "fileutils"
-require "json"
 require "time"
 
 module Accuracy
   class EventFixture
     HEADERS = %w[body latitude longitude elevation_m event date].freeze
-    CACHE_DIRECTORY = File.expand_path("../tmp/accuracy", __dir__)
 
     Entry = Data.define(:body, :observer, :event, :time)
 
@@ -19,18 +15,20 @@ module Accuracy
 
     def self.fetch(event_set, opale: Opale.new, out: $stdout)
       status = opale.status
+      cache = ResponseCache.new(event_set.name, status: status)
       urls = []
       rows = []
 
       event_set.bodies.each do |body|
         (event_set.observers || [nil]).each do |observer|
           event_set.requests.call(body, observer).each do |path, query|
-            response = cached(event_set, path, query) do
+            response = cache.read(path, query) ||
               opale.phenomena(path, query)
-            end
+            events = event_set.parse.call(response.body)
+            cache.write(path, query, response)
             out.puts response.url
             urls << response.url
-            event_set.parse.call(response.body).each do |event, date|
+            events.each do |event, date|
               rows << [
                 body.name,
                 *(observer&.deconstruct || [nil, nil, nil]),
@@ -42,43 +40,28 @@ module Accuracy
         end
       end
 
-      write(event_set, status: status, urls: urls, rows: rows)
-      FileUtils.rm_rf(cache_directory_for(event_set))
-    end
-
-    def self.cached(event_set, path, query)
-      key = Digest::SHA256.hexdigest([path, query].to_json)
-      file = File.join(cache_directory_for(event_set), "#{key}.json")
-      if File.exist?(file)
-        cached = JSON.parse(File.read(file))
-        return Opale::PhenomenaResponse.new(
-          url: cached.fetch("url"),
-          body: cached.fetch("body")
-        )
-      end
-
-      response = yield
-      FileUtils.mkdir_p(File.dirname(file))
-      File.write(file, JSON.generate(response.to_h))
-      response
-    end
-
-    def self.cache_directory_for(event_set)
-      File.join(CACHE_DIRECTORY, event_set.name)
+      write(
+        event_set,
+        status: status,
+        retrieved_at: cache.started_at,
+        urls: urls,
+        rows: rows
+      )
+      cache.clear
     end
 
     def self.normalize(date)
       date.sub(/:(\d)(\.\d+)?\z/) { ":0#{$1}#{$2}" }
     end
 
-    def self.write(event_set, status:, urls:, rows:)
+    def self.write(event_set, status:, retrieved_at:, urls:, rows:)
       lines = [
         "# Source: #{Opale::SOURCE}",
         "# Opale /v1/phenomena/#{event_set.endpoint}, " \
           "event set #{event_set.name}, timescale=UTC",
         "# Opale API #{status.fetch("apiVersion")}, " \
           "library #{status.fetch("libraryVersion")}, " \
-          "retrieved #{Time.now.utc.iso8601}",
+          "retrieved #{retrieved_at.iso8601}",
         *urls.map { |url| "# #{url}" },
         HEADERS.to_csv,
         *rows.map(&:to_csv)

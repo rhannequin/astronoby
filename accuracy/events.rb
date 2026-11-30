@@ -34,9 +34,9 @@ module Accuracy
     end
   end
 
-  # Geocentric events are compared over whole UTC years, from 1973, when
-  # UTC started to follow TAI by whole leap seconds, to 2099, the last year
-  # Opale computes equinoxes for.
+  # Geocentric events are compared over whole UTC years, from 1973, as the
+  # UTC layers are, after UTC moved to whole leap seconds in 1972, to 2099,
+  # as Opale refuses the equinoxes of 2100, which reach into 2101.
   EVENTS_START = Time.utc(1973)
   EVENTS_END = Time.utc(2100)
   EVENT_YEARS = (EVENTS_START.year...EVENTS_END.year)
