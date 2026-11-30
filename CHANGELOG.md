@@ -171,6 +171,11 @@ _If you are upgrading: please see [UPGRADING.md]._
 * Raise the minimum `ephem` version from 0.5.2 to 0.6.0. All its errors
   inherit from `Ephem::Error`, and `Ephem::OutOfRangeError#out_of_range_times`
   is always an Array of Julian Dates, as Astronoby already raises it ([#362])
+* Compare each step of the reduction with Opale, the ephemeris service of the
+  Paris Observatory, from the ephemeris to horizontal coordinates, with
+  `rake accuracy:compare`. It runs in CI and fails when a step goes over its
+  tolerance. `docs/accuracy.md` gives the results and explains every known
+  difference ([#365])
 
 ### Deprecations
 
@@ -249,6 +254,7 @@ will be removed in 0.14.0 ([#350]):
 [#360]: https://github.com/rhannequin/astronoby/pull/360
 [#362]: https://github.com/rhannequin/astronoby/pull/362
 [#363]: https://github.com/rhannequin/astronoby/pull/363
+[#365]: https://github.com/rhannequin/astronoby/pull/365
 
 ## 0.12.0 - 2026-11-24
 

@@ -14,7 +14,9 @@ Systems Service (IERS)][IERS]. This data is used for:
 
 The `iers` gem ships with bundled IERS data files that work out of the box
 with no network access required. The bundled data covers dates roughly from
-1800 to early 2027.
+1800 to late 2027. Delta T is measured from 1973 to the end of the IERS series
+(the EOP 20 C04 series for past dates, finals2000A for the last weeks), predicted
+by finals2000A for about a year after that, and estimated before 1973.
 
 - **Before 1800**: Delta T is not available; Astronoby returns 0.
 - **After the end of bundled data**: Astronoby uses the last known Delta T

@@ -62,7 +62,7 @@ The altitude at the returned instant is within 10⁻⁵° of the target, and cro
 
 | Tool | Resolution | Largest difference with Astronoby |
 | --- | --- | --- |
-| [IMCCE OPALE](https://opale.imcce.fr) | 1 s | 0.6 s |
+| [OPALE](https://opale.imcce.fr), Paris Observatory | 1 s | 0.6 s |
 | [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) | 1 min table, interpolated | 0.10 s |
 | [Skyfield](https://rhodesmills.github.io/skyfield/) on the same DE440s excerpt | 1 ms | 0.19 s |
 | [USNO](https://aa.usno.navy.mil/data/api) | 1 min, civil twilight only | within its rounding |

@@ -89,7 +89,7 @@ instant.to_time
 instant = Astronoby::Instant.from_terrestrial_time(2460796)
 
 instant.gmst
-# => 2.5596987535483593
+# => 2.559698757564689
 ```
 
 - International Atomic Time
