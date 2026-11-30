@@ -36,10 +36,6 @@ module Astronoby
       )
     end
 
-    # @api private
-    # @param position [Array<Float>] astrometric position in metres
-    # @param velocity [Array<Float>] observer velocity in metres per second
-    # @return [Array<Float>] corrected position in metres
     def self.corrected_meters(position, velocity)
       distance = Math.sqrt(Util::Maths.dot_product(position, position))
       speed = Math.sqrt(Util::Maths.dot_product(velocity, velocity))
