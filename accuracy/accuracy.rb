@@ -12,6 +12,10 @@ require_relative "response_cache"
 require_relative "event_fixture"
 require_relative "event_comparison"
 require_relative "event_report"
+require_relative "illumination"
+require_relative "illumination_fixture"
+require_relative "illumination_comparison"
+require_relative "illumination_report"
 
 module Accuracy
   EPHEMERIS_PATH = File.expand_path(
@@ -19,14 +23,14 @@ module Accuracy
     __dir__
   )
 
-  CHECKS = [*LAYERS, *EVENT_SETS].freeze
+  CHECKS = [*LAYERS, ILLUMINATION, *EVENT_SETS].freeze
 
   def self.checks(names = nil)
     return CHECKS if names.nil? || names.empty?
 
     names.map do |name|
       CHECKS.find { _1.name == name } or
-        raise "Unknown layer or event set: #{name}. " \
+        raise "Unknown check: #{name}. " \
           "Known: #{CHECKS.map(&:name).join(", ")}"
     end
   end
@@ -34,6 +38,7 @@ module Accuracy
   def self.fetch(check)
     case check
     when Layer then Fixture.fetch(check)
+    when IlluminationCheck then IlluminationFixture.fetch(check)
     when EventSet then EventFixture.fetch(check)
     end
   end
@@ -43,6 +48,9 @@ module Accuracy
     when Layer
       results = Comparison.new(check, sky: sky).results
       Report.new(check, results).print
+    when IlluminationCheck
+      results = IlluminationComparison.new(check, sky: sky).results
+      IlluminationReport.new(check, results).print
     when EventSet
       results = EventComparison.new(check, sky: sky).results
       EventReport.new(check, results).print

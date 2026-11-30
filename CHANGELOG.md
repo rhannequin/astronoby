@@ -187,6 +187,10 @@ _If you are upgrading: please see [UPGRADING.md]._
 * The performance benchmark times the event searches of `Sky` and `LocalSky`
   instead of the deprecated calculators, with a fixed observer for each planet,
   and prints the fastest run next to the mean ([#369])
+* Compare the phase angle and the illuminated fraction of the Moon and the
+  planets with Opale. Illuminated fractions agree to Opale's three decimals,
+  the Moon's phase angle to 0.84″ and those of the planets to 23″, as Opale
+  measures them at the planet with its own aberration ([#370])
 
 ### Deprecations
 
@@ -283,6 +287,7 @@ will be removed in 0.14.0 ([#350]):
 [#367]: https://github.com/rhannequin/astronoby/pull/367
 [#368]: https://github.com/rhannequin/astronoby/pull/368
 [#369]: https://github.com/rhannequin/astronoby/pull/369
+[#370]: https://github.com/rhannequin/astronoby/pull/370
 
 ## 0.12.0 - 2026-11-24
 
