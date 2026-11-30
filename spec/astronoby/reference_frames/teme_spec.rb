@@ -78,7 +78,7 @@ RSpec.describe Astronoby::Teme do
       ecef = teme.to_ecef
 
       ecef.position.map(&:km).to_a.zip(
-        [-1033.47521776183, 7901.305561190771, 6380.3445327]
+        [-1033.4752130885772, 7901.305561802023, 6380.3445327]
       ).each do |actual, expected|
         expect(actual).to be_within(10e-13).of(expected)
       end
@@ -101,7 +101,7 @@ RSpec.describe Astronoby::Teme do
       ecef = teme.to_ecef
 
       ecef.velocity.map(&:kmps).to_a.zip(
-        [-3.2256326093535668, -2.8724425771317836, 5.531931288]
+        [-3.225632611052483, -2.872442575223973, 5.531931288]
       ).each do |actual, expected|
         expect(actual).to be_within(10e-16).of(expected)
       end
@@ -149,12 +149,12 @@ RSpec.describe Astronoby::Teme do
       expect(geodetic).to be_a(Astronoby::Coordinates::Geodetic)
 
       expect(geodetic.latitude.degrees)
-        .to eq(38.80091771829925)
+        .to be_within(10e-14).of(38.80091771829926)
       # PROJ:    38.800917986034136
       # Astropy: 38.800917718516516
 
       expect(geodetic.longitude.degrees)
-        .to be_within(10e-14).of(97.45187150776815)
+        .to be_within(10e-14).of(97.45187147388037)
       # PROJ:    97.451871507768132
       # Astropy: 97.451871507768132
 
@@ -256,13 +256,13 @@ RSpec.describe Astronoby::Teme do
       expect(horizontal).to be_a(Astronoby::Coordinates::Horizontal)
 
       expect(horizontal.altitude.degrees)
-        .to be_within(1e-9).of(-58.64791213331388)
-      # ERFA:     -58.6479121332 (polar motion on the observer only)
+        .to be_within(1e-9).of(-58.64791213397262)
+      # ERFA:     -58.6479121339 (polar motion on the observer only)
       # Skyfield: -58.64795799
 
       expect(horizontal.azimuth.degrees)
-        .to be_within(1e-9).of(223.89483026402385)
-      # ERFA:     223.8948302639 (polar motion on the observer only)
+        .to be_within(1e-9).of(223.89483026893365)
+      # ERFA:     223.8948302688 (polar motion on the observer only)
       # Skyfield: 223.89478968
     end
   end

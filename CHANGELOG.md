@@ -199,6 +199,14 @@ will be removed in 0.14.0 ([#350]):
 
 ### Backward-incompatible changes
 
+* Raise the minimum `iers` version from 0.3.1 to 0.4.0, which reads Earth
+  orientation for past dates from the IERS EOP 20 C04 series instead of
+  finals2000A. From 1973, UT1 moves by tens of microseconds since 1994, by up
+  to about half a millisecond between 1990 and 1994 and by up to about 5 ms in
+  the 1970s and 1980s. Sidereal time and horizontal coordinates move by up to
+  70 mas, and horizontal positions of the Sun and the planets now agree with
+  IMCCE to 3 mas. `IERS.configure { |config| config.eop_source = :finals }`
+  keeps the previous values ([#363])
 * Apparent and topocentric positions of planets and deep-sky objects move by
   up to 1.75″ near the Sun and a few milliarcseconds elsewhere ([#334])
 * The ephemeris must include the Sun (target `10`) to compute apparent and
@@ -240,6 +248,7 @@ will be removed in 0.14.0 ([#350]):
 [#359]: https://github.com/rhannequin/astronoby/pull/359
 [#360]: https://github.com/rhannequin/astronoby/pull/360
 [#362]: https://github.com/rhannequin/astronoby/pull/362
+[#363]: https://github.com/rhannequin/astronoby/pull/363
 
 ## 0.12.0 - 2026-11-24
 
