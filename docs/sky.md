@@ -52,7 +52,7 @@ saturn.observed_by(observer).horizontal.altitude.str(:dms)
 # => "+31° 31′ 1.406″"
 
 sky.mars.at(instant).elongation.str(:dms)
-# => "+27° 31′ 17.13″"
+# => "+27° 31′ 14.9616″"
 ```
 
 `sky.planets` returns the targets from Mercury to Neptune, without Earth:

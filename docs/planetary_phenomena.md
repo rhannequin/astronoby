@@ -41,7 +41,7 @@ conjunction.superior?             # => false
 
 ## Greatest elongations
 
-A greatest elongation is the instant when an inferior planet reaches its maximum apparent angular separation from the Sun. It is eastern when the planet is east of the Sun (visible in the evening sky) and western when it is west of the Sun (visible in the morning sky).
+A greatest elongation is the instant when an inferior planet reaches its maximum angular separation from the Sun, measured between the astrometric directions of the planet and the Sun as IMCCE does: corrected for light time, but not for aberration or light deflection. It is eastern when the planet is east of the Sun (visible in the evening sky) and western when it is west of the Sun (visible in the morning sky).
 
 ```rb
 elongation = sky
@@ -58,7 +58,7 @@ elongation.western?               # => false
 
 ## Elongation of a body
 
-The elongation of any Solar System body, the apparent Sun-Earth-body angle, is also available directly on a body instance, along with the side of the Sun it lies on.
+The elongation of any Solar System body, the Sun-Earth-body angle between the same astrometric directions, is also available directly on a body instance, along with the side of the Sun it lies on.
 
 ```rb
 instant = Astronoby::Instant.from_time(Time.utc(2025, 7, 14))

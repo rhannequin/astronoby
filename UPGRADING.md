@@ -164,6 +164,17 @@ With an ephemeris, the velocities of deep-sky objects given only coordinates
 are now the opposite of the Earth's velocity instead of zero. Positions do not
 change.
 
+### Elongations are measured between astrometric directions
+
+`SolarSystemBody#elongation`, `#eastern?`, `#western?` and the angle of
+greatest elongations were measured between the apparent positions of the body
+and the Sun. They are now measured between their astrometric directions,
+corrected for light time but not for aberration or light deflection, as IMCCE
+computes elongations. Elongations move by up to 42″, most for bodies far from
+the Sun in the sky, and Venus's January 2025 greatest elongation by 17
+seconds. `#phase_angle`, `#illuminated_fraction` and `#apparent_magnitude` do
+not change.
+
 ## Upgrading from 0.11.1 to 0.12.0
 
 ### Refraction has changed near the horizon

@@ -33,21 +33,17 @@ RSpec.describe Astronoby::GreatestElongationCalculator do
       expect(events.first).to be_a(Astronoby::GreatestElongation)
       expect(events.first).to be_eastern
       expect(events.first.instant.to_time.round)
-        .to eq(Time.utc(2025, 1, 10, 5, 1, 36))
-      # IMCCE:    2025-01-10T05:01:19Z
-      # Skyfield: 2025-01-10T05:01:36Z
-      expect(events.first.angle.degrees.round(4)).to eq(47.1687)
-      # IMCCE:    47.1668°
-      # Skyfield: 47.2°
+        .to eq(Time.utc(2025, 1, 10, 5, 1, 19))
+      # IMCCE: 2025-01-10T05:01:19.0Z
+      expect(events.first.angle.degrees.round(6)).to eq(47.166842)
+      # IMCCE: 47.166842°
 
       expect(events.last).to be_western
       expect(events.last.instant.to_time.round)
-        .to eq(Time.utc(2025, 6, 1, 3, 28, 32))
-      # IMCCE:    2025-06-01T03:28:39Z
-      # Skyfield: 2025-06-01T03:28:32Z
-      expect(events.last.angle.degrees.round(4)).to eq(45.883)
-      # IMCCE:    45.8846°
-      # Skyfield: 45.9°
+        .to eq(Time.utc(2025, 6, 1, 3, 28, 39))
+      # IMCCE: 2025-06-01T03:28:38.9Z
+      expect(events.last.angle.degrees.round(6)).to eq(45.884625)
+      # IMCCE: 45.884625°
     end
 
     it "finds Mercury's six 2025 greatest elongations, alternating sides" do
@@ -65,17 +61,20 @@ RSpec.describe Astronoby::GreatestElongationCalculator do
         [
           [Time.utc(2025, 3, 8, 6, 9, 18), :eastern],
           [Time.utc(2025, 4, 21, 18, 49, 8), :western],
-          [Time.utc(2025, 7, 4, 4, 38, 46), :eastern],
-          [Time.utc(2025, 8, 19, 9, 48, 5), :western],
+          [Time.utc(2025, 7, 4, 4, 38, 47), :eastern],
+          [Time.utc(2025, 8, 19, 9, 48, 6), :western],
           [Time.utc(2025, 10, 29, 22, 2, 13), :eastern],
-          [Time.utc(2025, 12, 7, 21, 2, 55), :western]
+          [Time.utc(2025, 12, 7, 21, 2, 54), :western]
         ]
       )
+      # IMCCE: 2025-03-08T06:09:18.5Z, 2025-04-21T18:49:07.8Z,
+      #   2025-07-04T04:38:46.7Z, 2025-08-19T09:48:06.0Z,
+      #   2025-10-29T22:02:13.2Z, 2025-12-07T21:02:53.8Z
 
-      expect(events.map { |event| event.angle.degrees.round(2) })
-        .to eq([18.25, 27.39, 25.93, 18.58, 23.88, 20.73])
-      # Angles from IMCCE: 18.2478°, 27.3909°, 25.9330°, 18.5837°,
-      #   23.8823°, 20.7298°
+      expect(events.map { |event| event.angle.degrees.round(6) }).to eq(
+        [18.247792, 27.390859, 25.933044, 18.583737, 23.882251, 20.729832]
+      )
+      # IMCCE: the same angles
     end
   end
 end
