@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
 namespace :accuracy do
-  desc "Download reference positions from Opale, for all layers or the " \
-    "given ones (rake accuracy:fetch[apparent,horizontal])"
+  desc "Download reference positions and events from Opale, for all " \
+    "layers or the given ones (rake accuracy:fetch[apparent,moon_phases])"
   task :fetch do |_task, args|
     require_relative "accuracy"
 
-    Accuracy.layers(args.extras).each do |layer|
-      puts "Fetching #{layer.name}..."
-      Accuracy::Fixture.fetch(layer)
+    Accuracy.checks(args.extras).each do |check|
+      puts "Fetching #{check.name}..."
+      Accuracy.fetch(check)
     end
   end
 
@@ -18,10 +18,8 @@ namespace :accuracy do
     require_relative "accuracy"
 
     sky = Astronoby::Sky.load(Accuracy::EPHEMERIS_PATH)
-    failed = Accuracy.layers(args.extras).reject do |layer|
-      results = Accuracy::Comparison.new(layer, sky: sky).results
-      Accuracy::Report.new(layer, results).print
-      results.all?(&:within_tolerance?)
+    failed = Accuracy.checks(args.extras).reject do |check|
+      Accuracy.compare(check, sky: sky)
     end
 
     abort "Over tolerance: #{failed.map(&:name).join(", ")}" if failed.any?

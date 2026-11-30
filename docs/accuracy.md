@@ -1,6 +1,6 @@
 # Accuracy
 
-Astronoby is compared with [Opale], the ephemeris service of the Laboratoire Temps Espace (LTE, formerly IMCCE) at Paris Observatory. Opale is built on CALCEPH and OpenFA, and lets every step of the reduction be fixed on its own, so each step of Astronoby is compared separately and a difference can be traced to the step it comes from.
+Astronoby is compared with [Opale], the ephemeris service of the Laboratoire Temps Espace (LTE, formerly IMCCE) at Paris Observatory. Opale is built on CALCEPH and OpenFA, and lets every step of the reduction be fixed on its own, so each step of Astronoby is compared separately and a difference can be traced to the step it comes from. The events Astronoby finds, from Moon phases to rise and set times, are compared with Opale's phenomena in the same way, see [Events](#events).
 
 ## Method
 
@@ -36,12 +36,14 @@ bundle exec rake accuracy:compare[apparent,horizontal]
 
 The task runs in CI on pushes to `main` and on pull requests.
 
-Download the fixtures again from Opale (a few minutes, one request a second):
+Download the fixtures again from Opale (about 20 minutes for all of them, one request at a time with a pause of a second after each):
 
 ```
 bundle exec rake accuracy:fetch
-bundle exec rake accuracy:fetch[topocentric]
+bundle exec rake accuracy:fetch[topocentric,moon_phases]
 ```
+
+Event responses are kept in `tmp/accuracy` until their fixture is written, so a download that stops halfway does not request them again.
 
 UT1 values for past dates get revised, so the UTC layers can move slightly from one download to the next.
 
@@ -87,6 +89,62 @@ Two UTC samples have a planet 0.14° to 0.17° from the centre of the Sun, behin
 ### UT1 before 1973
 
 The Earth orientation values that Astronoby reads start on 1973-01-02. Before that, Greenwich mean sidereal time falls back to a polynomial in UTC, which takes UTC for UT1. UT1 - UTC reached -0.45 s in 1972, enough to move horizontal positions by up to 7″. The UTC samples start in 1973 for that reason.
+
+## Events
+
+### Method
+
+Each set of events is compared with one endpoint of Opale's `/v1/phenomena` API. These endpoints take no `theory` parameter. The rise, transit and set and the eclipse responses name INPOP19A.
+
+| Set | Events | Astronoby | Opale |
+|---|---|---|---|
+| `seasons` | Equinoxes and solstices | `sky.seasons` | `equinoxessolstices/399` |
+| `moon_phases` | New moons, first quarters, full moons and last quarters | `sky.moon.phases` | `moonphases` |
+| `greatest_elongations` | Greatest elongations of Mercury and Venus | `#greatest_elongations` | `elongations`, `extrema=max` |
+| `oppositions` | Oppositions of Mars, Jupiter, Saturn, Uranus and Neptune | `#oppositions` | `oppositions` |
+| `lunar_apsides` | Perigees and apogees of the Moon | `sky.moon.perigees`, `sky.moon.apogees` | `distances`, `bodies=399,301` |
+| `lunar_eclipses` | Contacts P1, U1, U2, U3, U4, P2 and greatest eclipse | `sky.moon.eclipses` | `eclipses/301` |
+| `rise_transit_set` | Rise, upper transit and set of the Sun and the Moon, civil, nautical and astronomical twilights | `LocalSky#crossings`, `#transits`, `#twilights` | `rts`, `twilight=true` |
+
+All events are dated in UTC. Geocentric events are compared from 1973, when UTC started to follow TAI by whole leap seconds, to 2099, the last year Opale gives equinoxes for. Rise, transit and set are compared at the four observers of the topocentric layers, on 120 dates between 1973 and 2026, where UT1 is measured.
+
+For each event Opale gives, the comparison takes the nearest Astronoby event of the same kind, within an hour, and reports the difference in seconds as maximum, root mean square, 99th percentile and mean. An event found on one side only is reported as missing or extra and fails the set, as does a maximum over the tolerance. Opale gives seasons, Moon phases, rise, transit and set and eclipse contacts to the second, and elongations, oppositions and distances to a tenth of a second, so differences up to 0.5 s and 0.05 s come from that rounding alone.
+
+The reference data lives in `accuracy/fixtures`, one CSV file per set, with the same credit and comment lines as the positions, retrieved on 2026-11-30.
+
+### Results
+
+Compared with ephem 0.6.0, iers 0.4.0 and horologium 0.1.1:
+
+| Set | Events | Maximum | Root mean square |
+|---|---|---|---|
+| `seasons` | 508 | 0.63 s | 0.30 s |
+| `moon_phases` | 6283 | 2.1 s | 0.50 s |
+| `greatest_elongations` | 958 | 0.32 s | 0.12 s |
+| `oppositions` | 550 | 0.11 s | 0.04 s |
+| `lunar_apsides` | 3366 | 0.08 s | 0.03 s |
+| `lunar_eclipses` | 1450 | 12 s | 1.6 s |
+| `rise_transit_set` | 4974 | 0.57 s | 0.29 s |
+
+No event is missing on either side, including the polar day and night at 78.2° N. Rise, transit, set and twilights are within the rounding of Opale's times, and so are the seasons but for a tenth of a second. The full tables, by event, are printed by `rake accuracy:compare`.
+
+### Known differences
+
+#### Rising and setting
+
+Opale rises and sets the centre of the Sun and of the Moon at a true altitude of -36′36″, the horizontal refraction of Radau's tables. `LocalSky#risings` and `#settings` follow the upper limb at -34′, the convention of most almanacs, which puts sunrise about 100 s earlier and sunset about 100 s later. The comparison asks Astronoby for Opale's convention with `crossings(target.center, Altitude.true(degrees: -36.6 / 60))`.
+
+#### Greatest eclipse
+
+Opale dates greatest eclipse at the least angular distance between the Moon's centre and the shadow axis. Astronoby takes the least distance in kilometres, at the Moon's distance. The Moon's distance changes during the eclipse, so the two minima part when the Moon passes far from the axis, by up to 12 s for penumbral eclipses and 5 s for partial ones. With the angular distance, every greatest eclipse is within 0.74 s of Opale.
+
+#### Eclipse contacts
+
+The second and third contacts come 0.7 s late and early on average, so the total phase is shorter than Opale's, while the first and fourth come a little early and late, so the partial phase is longer. The shorter the totality, the more slowly the Moon's limb crosses the edge of the umbra and the larger the difference: 6.4 s for the 5 minute totality of 2015-04-04. The other contacts are within 2.1 s. The Moon's radius and the atmosphere added to Earth's shadow, see [Lunar eclipses](lunar_eclipses.md#precision), move these contacts in opposite directions, and are not fitted yet to the whole span.
+
+#### Moon phases
+
+Moon phases are within the rounding of Opale's times until about 2020, then the difference grows to about 1 s by 2035 and 2.1 s by 2099, changing sign within the year. Reading DE440 instead of INPOP19a does not change it, and the seasons, oppositions, elongations and lunar apsides do not show it, so it is not the ephemeris file nor the timescale. Where it comes from is not explained yet.
 
 [Opale]: https://opale.imcce.fr/
 [Licence Ouverte 2.0]: https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf
