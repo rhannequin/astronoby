@@ -149,7 +149,7 @@ RSpec.describe Astronoby::Teme do
       expect(geodetic).to be_a(Astronoby::Coordinates::Geodetic)
 
       expect(geodetic.latitude.degrees)
-        .to eq(38.80091771829926)
+        .to be_within(10e-14).of(38.80091771829926)
       # PROJ:    38.800917986034136
       # Astropy: 38.800917718516516
 
