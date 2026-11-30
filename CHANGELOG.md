@@ -168,6 +168,9 @@ _If you are upgrading: please see [UPGRADING.md]._
   are about 20% faster and transits 12% ([#351])
 * Keep the list of supported kernel types in Astronoby instead of reading
   `Ephem::SPK::TYPES` ([#360])
+* Raise the minimum `ephem` version from 0.5.2 to 0.6.0. All its errors
+  inherit from `Ephem::Error`, and `Ephem::OutOfRangeError#out_of_range_times`
+  is always an Array of Julian Dates, as Astronoby already raises it ([#362])
 
 ### Deprecations
 
@@ -236,6 +239,7 @@ will be removed in 0.14.0 ([#350]):
 [#358]: https://github.com/rhannequin/astronoby/pull/358
 [#359]: https://github.com/rhannequin/astronoby/pull/359
 [#360]: https://github.com/rhannequin/astronoby/pull/360
+[#362]: https://github.com/rhannequin/astronoby/pull/362
 
 ## 0.12.0 - 2026-11-24
 
