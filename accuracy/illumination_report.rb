@@ -11,7 +11,7 @@ module Accuracy
     def print
       @out.puts "#{@check.name}: #{@check.description} " \
         "(places=apparent, frame=GCRF, timescale=TT)"
-      @out.puts "  body          n |   max \"     rms \"     p99 \" |" \
+      @out.puts "  body          n |    max \"    rms \"    p99 \" |" \
         "  max fraction  rms fraction"
       @results.each { |result| @out.puts row(result) }
       @out.puts

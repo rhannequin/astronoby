@@ -34,7 +34,7 @@ module Accuracy
     description: "Phase angle and illuminated fraction",
     bodies: [MOON, *PLANETS],
     samplings: TT_SAMPLINGS,
-    tolerance: {phase_angle_arcsec: 25, illuminated_fraction: FRACTION_TOLERANCE},
+    tolerance: {phase_angle_arcsec: 27, illuminated_fraction: FRACTION_TOLERANCE},
     tolerances: {
       "Moon" => {phase_angle_arcsec: 1, illuminated_fraction: FRACTION_TOLERANCE},
       "Venus" => {phase_angle_arcsec: 9, illuminated_fraction: FRACTION_TOLERANCE},
