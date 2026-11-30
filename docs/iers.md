@@ -28,8 +28,10 @@ The bundled data can be refreshed to extend coverage into the future:
 IERS::Data.update!
 ```
 
-This downloads the latest IERS finals data and stores it in the gem's cache
-directory. Updated data is used automatically on subsequent calculations.
+This downloads the latest IERS data and stores it in the gem's cache directory.
+Updated data is used automatically on subsequent calculations. Past dates are
+read from the IERS EOP 20 C04 series, and the finals2000A series covers recent
+dates and predictions.
 
 ## See also
 

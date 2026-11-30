@@ -389,7 +389,7 @@ RSpec.describe Astronoby::Venus do
         # Skyfield:   +88° 15′ 50.0″
 
         expect(topocentric.horizontal.altitude.str(:dms))
-          .to eq("-31° 34′ 29.5364″")
+          .to eq("-31° 34′ 29.5363″")
         # IMCCE:      -31° 34′ 29.536″
         # Horizons:   -31° 34′ 29.5386″
         # Stellarium: -31° 34′ 30.5″
