@@ -407,8 +407,8 @@ RSpec.describe Astronoby::Mercury do
 
       phase_angle = planet.phase_angle
 
-      expect(phase_angle.str(:dms)).to eq "+121° 7′ 10.7528″"
-      # IMCCE:    +121° 7′ 32.16″
+      expect(phase_angle.str(:dms)).to eq "+121° 7′ 5.7696″"
+      # IMCCE:    +121° 7′ 5.7697″
       # Horizons: +121° 6′ 47.16″
       # Skyfield: +121° 7′ 46.2″
     end

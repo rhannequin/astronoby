@@ -12,7 +12,7 @@ module Accuracy
       :tolerance
     ) do
       def within_tolerance?
-        phase_angle.max <= tolerance.fetch(:phase_angle_arcsec) &&
+        phase_angle.max <= tolerance.fetch(:phase_angle_mas) &&
           illuminated_fraction.max <= tolerance.fetch(:illuminated_fraction)
       end
     end
@@ -35,7 +35,7 @@ module Accuracy
           instant = Astronoby::Instant
             .from_terrestrial_time(DateTime.iso8601(entry.date).ajd)
           ours = @sky.public_send(body.sky_name).at(instant)
-          angles << (ours.phase_angle.degrees - entry.phase_angle) * 3600
+          angles << (ours.phase_angle.degrees - entry.phase_angle) * 3_600_000
           fractions << ours.illuminated_fraction - entry.illuminated_fraction
         end
 

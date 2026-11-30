@@ -407,8 +407,8 @@ RSpec.describe Astronoby::Saturn do
 
       phase_angle = planet.phase_angle
 
-      expect(phase_angle.str(:dms)).to eq "+5° 43′ 54.2277″"
-      # IMCCE:    +5° 43′ 59.8799″
+      expect(phase_angle.str(:dms)).to eq "+5° 44′ 6.4816″"
+      # IMCCE:    +5° 44′ 6.4816″
       # Horizons: +5° 43′ 59.52″
       # Skyfield: +5° 43′ 53.3″
     end

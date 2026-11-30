@@ -423,8 +423,8 @@ RSpec.describe Astronoby::Mars do
 
       phase_angle = planet.phase_angle
 
-      expect(phase_angle.str(:dms)).to eq "+30° 8′ 42.3906″"
-      # IMCCE:    +30° 8′ 53.88″
+      expect(phase_angle.str(:dms)).to eq "+30° 8′ 38.3749″"
+      # IMCCE:    +30° 8′ 38.3749″
       # Horizons: +30° 8′ 26.52″
       # Skyfield: +30° 8′ 41.0″
     end

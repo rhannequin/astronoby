@@ -188,9 +188,10 @@ _If you are upgrading: please see [UPGRADING.md]._
   instead of the deprecated calculators, with a fixed observer for each planet,
   and prints the fastest run next to the mean ([#369])
 * Compare the phase angle and the illuminated fraction of the Moon and the
-  planets with Opale. Illuminated fractions agree to Opale's three decimals,
-  the Moon's phase angle to 0.84″ and those of the planets to 23″, as Opale
-  measures them at the planet with its own aberration ([#370])
+  planets with Opale ([#370])
+* Compute aberration on plain numbers instead of value objects. Apparent
+  positions are about 15% faster, phase angles about 19% and the event
+  searches of `Sky` and `LocalSky` about 5% ([#371])
 
 ### Deprecations
 
@@ -263,6 +264,17 @@ will be removed in 0.14.0 ([#350]):
   eclipse, so greatest eclipse moves by up to 12 s for penumbral eclipses and
   5 s for partial ones, and now matches Opale within 0.8 s from 1973 to 2099.
   The magnitudes, gamma and geometry at greatest eclipse follow ([#368])
+* Measure the phase angle at the body, as IMCCE does for apparent places,
+  between the Sun seen from the body when the light left it, aberrated by the
+  body's velocity around the Sun, and the observer opposite the apparent
+  direction of the body. The triangle of Meeus used until now, built from the
+  apparent directions of the Sun and the body seen from the Earth, left out the
+  body's aberration. Phase angles of the planets move by up to 23″ and the
+  Moon's by up to 0.8″, and all now match Opale within 1.3 mas. Illuminated
+  fractions move by up to 0.00005 and apparent magnitudes by up to 0.001.
+  Saturn's magnitude jumps by 0.05 where its phase angle crosses 6°, the bound
+  between the two formulas of Mallama and Hilton, and that crossing moves by
+  some hours ([#371])
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334
@@ -288,6 +300,7 @@ will be removed in 0.14.0 ([#350]):
 [#368]: https://github.com/rhannequin/astronoby/pull/368
 [#369]: https://github.com/rhannequin/astronoby/pull/369
 [#370]: https://github.com/rhannequin/astronoby/pull/370
+[#371]: https://github.com/rhannequin/astronoby/pull/371
 
 ## 0.12.0 - 2026-11-24
 

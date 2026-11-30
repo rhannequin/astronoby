@@ -188,6 +188,18 @@ kind of eclipse still follows the magnitudes at greatest eclipse, as IMCCE
 classifies it, so it changes only for an eclipse that grazes the edge of the
 umbra or the penumbra by a few metres.
 
+### The phase angle is measured at the body
+
+`SolarSystemBody#phase_angle` solved the triangle of Meeus with the apparent
+directions of the Sun and the body seen from the Earth. It is now the angle at
+the body between the Sun, seen from the body when the light left it and
+aberrated by the body's velocity around the Sun, and the observer, opposite
+the apparent direction of the body, as IMCCE computes it for apparent places.
+Phase angles of the planets move by up to 23″ and the Moon's by up to 0.8″.
+`#illuminated_fraction` moves by up to 0.00005 and `#apparent_magnitude` by up
+to 0.001, except for Saturn within some hours of its phase angle crossing 6°,
+where its magnitude formula changes and jumps by 0.05.
+
 ## Upgrading from 0.11.1 to 0.12.0
 
 ### Refraction has changed near the horizon

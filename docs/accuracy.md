@@ -98,16 +98,12 @@ Maximum differences:
 
 | Body | Phase angle | Illuminated fraction |
 |---|---|---|
-| Moon | 0.84″ | 0.00050 |
-| Venus | 8.0″ | 0.00051 |
-| Mars | 10.7″ | 0.00051 |
-| Mercury, Jupiter, Saturn, Uranus, Neptune | 23.3″ | 0.00053 |
+| Moon | 1.2 mas | 0.00050 |
+| Mercury | 0.46 mas | 0.00050 |
+| Venus | 0.12 mas | 0.00050 |
+| Mars to Neptune | 0.06 mas | 0.00050 |
 
-Opale gives the illuminated fraction to three decimals, so differences up to 0.0005 come from that rounding alone. The phase angle, given to 10⁻¹¹°, is where the comparison can tell the two apart.
-
-### Phase angle of the planets
-
-Opale measures the apparent phase angle at the planet, between the Sun seen from the planet, at the time the light left it, aberrated by the planet's velocity around the Sun, and the observer, opposite the apparent direction of the planet. Astronoby solves the triangle of Meeus (chapter 48) with the apparent directions of the Sun and the planet seen from the Earth and their distances, which leaves out the planet's aberration. The two differ by up to 23″, or 0.00006 in illuminated fraction. Computed with Opale's convention, the phase angles of every body in the fixture agree with Opale's within 0.002″. For the Moon, whose light time is 1.3 s and whose aberration around the Sun is the Earth's, the triangle stays within 0.84″.
+Opale gives the illuminated fraction to three decimals, so differences up to 0.0005 come from that rounding alone. The phase angle, given to 10⁻¹¹°, is where the comparison can tell the two apart. Its differences are of the size of those of the Moon and Mercury in the geometric and astrometric layers.
 
 ## Events
 

@@ -422,8 +422,8 @@ RSpec.describe Astronoby::Venus do
 
       phase_angle = planet.phase_angle
 
-      expect(phase_angle.str(:dms)).to eq "+67° 54′ 44.5984″"
-      # IMCCE:    +67° 54′ 27.36″
+      expect(phase_angle.str(:dms)).to eq "+67° 54′ 51.1678″"
+      # IMCCE:    +67° 54′ 51.1679″
       # Horizons: +67° 55′ 6.24″
       # Skyfield: +67° 54′ 35.3″
     end

@@ -407,8 +407,8 @@ RSpec.describe Astronoby::Neptune do
 
       phase_angle = planet.phase_angle
 
-      expect(phase_angle.str(:dms)).to eq "+1° 50′ 6.2932″"
-      # IMCCE:    +1° 50′ 12.8399″
+      expect(phase_angle.str(:dms)).to eq "+1° 50′ 16.5436″"
+      # IMCCE:    +1° 50′ 16.5438″
       # Horizons: +1° 50′ 9.6″
       # Skyfield: +1° 50′ 6.0″
     end

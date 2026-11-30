@@ -407,8 +407,8 @@ RSpec.describe Astronoby::Uranus do
 
       phase_angle = planet.phase_angle
 
-      expect(phase_angle.str(:dms)).to eq "+2° 20′ 13.004″"
-      # IMCCE:    +2° 20′ 0.5999″
+      expect(phase_angle.str(:dms)).to eq "+2° 20′ 5.3403″"
+      # IMCCE:    +2° 20′ 5.3420″
       # Horizons: +2° 20′ 17.8799″
       # Skyfield: +2° 20′ 13.6″
     end

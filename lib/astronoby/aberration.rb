@@ -21,8 +21,6 @@ module Astronoby
     def initialize(astrometric_position:, observer_velocity:)
       @position = astrometric_position
       @velocity = observer_velocity
-      @distance_meters = @position.norm.m
-      @observer_speed = @velocity.norm.mps
     end
 
     # Computes the aberration-corrected position.
@@ -30,43 +28,35 @@ module Astronoby
     # @return [Astronoby::Vector<Astronoby::Distance>] The corrected position
     #   vector.
     def corrected_position
-      beta = @observer_speed / LIGHT_SPEED
-      projected_velocity = beta * aberration_angle_cos
-      lorentz_factor_inv = lorentz_factor_inverse(beta)
-
-      velocity_correction =
-        velocity_correction_factor(projected_velocity) * velocity_mps
-      normalization_factor = 1.0 + projected_velocity
-      position_scaled = position_meters * lorentz_factor_inv
-
       Distance.vector_from_meters(
-        (position_scaled + velocity_correction) / normalization_factor
+        self.class.corrected_meters(
+          @position.map(&:meters).to_a,
+          @velocity.map(&:mps).to_a
+        )
       )
     end
 
-    private
+    # @api private
+    # @param position [Array<Float>] astrometric position in metres
+    # @param velocity [Array<Float>] observer velocity in metres per second
+    # @return [Array<Float>] corrected position in metres
+    def self.corrected_meters(position, velocity)
+      distance = Math.sqrt(Util::Maths.dot_product(position, position))
+      speed = Math.sqrt(Util::Maths.dot_product(velocity, velocity))
+      beta = speed / LIGHT_SPEED
+      projected_velocity = beta * Util::Maths.dot_product(position, velocity) /
+        [distance * speed, 1e-20].max
+      lorentz_factor_inverse = Math.sqrt(1.0 - beta**2)
+      velocity_factor =
+        (1.0 + projected_velocity /
+          (1.0 + Math.sqrt(1.0 - projected_velocity**2))) *
+        (distance / LIGHT_SPEED)
+      normalization_factor = 1.0 + projected_velocity
 
-    def aberration_angle_cos
-      denominator = [@distance_meters * @observer_speed, 1e-20].max
-      Util::Maths.dot_product(position_meters, velocity_mps) / denominator
-    end
-
-    def position_meters
-      @position.map(&:meters)
-    end
-
-    def velocity_mps
-      @velocity.map(&:mps)
-    end
-
-    def lorentz_factor_inverse(beta)
-      Math.sqrt(1.0 - beta**2)
-    end
-
-    def velocity_correction_factor(projected_velocity)
-      lorentz_inv = lorentz_factor_inverse(projected_velocity)
-      (1.0 + projected_velocity / (1.0 + lorentz_inv)) *
-        (@distance_meters / LIGHT_SPEED)
+      Array.new(3) do |i|
+        (position[i] * lorentz_factor_inverse + velocity_factor * velocity[i]) /
+          normalization_factor
+      end
     end
   end
 end

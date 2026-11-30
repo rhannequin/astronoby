@@ -86,7 +86,10 @@ venus.western? # => false
 
 ### `#phase_angle`
 
-"Sun-object-Earth" angle. Returns a `Astronoby::Angle` object.
+"Sun-object-Earth" angle, measured at the object as IMCCE does for apparent
+places: the Sun is seen from the object when the light left it, aberrated by
+the object's velocity around the Sun, and the Earth lies opposite the apparent
+direction of the object. Returns a `Astronoby::Angle` object.
 
 ```rb
 venus.phase_angle.degrees.round
