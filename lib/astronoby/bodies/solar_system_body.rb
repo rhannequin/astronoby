@@ -367,17 +367,20 @@ module Astronoby
       )
     end
 
-    # Apparent geocentric Sun-Earth-body angle
+    # Geocentric Sun-Earth-body angle between the astrometric directions of
+    # the body and the Sun, corrected for light time but not for aberration
+    # or light deflection, as IMCCE computes elongations.
     # @return [Astronoby::Angle, nil] Elongation of the body
     def elongation
       return unless sun
 
-      @elongation ||= sun.apparent.separation_from(apparent)
+      @elongation ||= sun.astrometric.separation_from(astrometric)
     end
 
-    # @return [Boolean] true when the body is east of the Sun
+    # @return [Boolean] true when the body is east of the Sun, comparing the
+    #   same astrometric directions as {#elongation}
     def eastern?
-      (apparent.ecliptic.longitude - sun.apparent.ecliptic.longitude)
+      (astrometric.ecliptic.longitude - sun.astrometric.ecliptic.longitude)
         .sin.positive?
     end
 
@@ -396,9 +399,10 @@ module Astronoby
       return unless sun
 
       @phase_angle ||= begin
-        term1 = sun.astrometric.distance.km * elongation.sin
+        separation = sun.apparent.separation_from(apparent)
+        term1 = sun.astrometric.distance.km * separation.sin
         term2 = astrometric.distance.km -
-          sun.astrometric.distance.km * elongation.cos
+          sun.astrometric.distance.km * separation.cos
         angle = Angle.atan(term1 / term2)
         Astronoby::Util::Trigonometry
           .adjustement_for_arctangent(term1, term2, angle)

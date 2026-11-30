@@ -406,8 +406,8 @@ RSpec.describe Astronoby::Venus do
       planet = described_class.new(instant: instant, ephem: ephem)
 
       expect(planet.elongation.str(:dms))
-        .to eq "+41° 28′ 5.5909″"
-      # Skyfield: +41° 28′ 5.6″
+        .to eq "+41° 28′ 10.6595″"
+      # IMCCE astrometric positions (Opale, GCRF): +41° 28′ 10.6595″
       expect(planet).to be_western
       expect(planet).not_to be_eastern
     end

@@ -235,6 +235,13 @@ will be removed in 0.14.0 ([#350]):
   the seconds instead of truncating them, so the last digit can go up by
   one. A value rounding up to a full turn prints as `+360° 0′ 0.0″` or
   `24h 0m 0.0s` ([#359])
+* `SolarSystemBody#elongation` and greatest elongations are measured between
+  the astrometric directions of the body and the Sun, as IMCCE does, instead of
+  their apparent positions, and so are `#eastern?` and `#western?`.
+  Elongations move by up to 42″, and Venus's January 2025 greatest elongation
+  by 17 s. Venus's and Mercury's 2025 greatest elongations now match IMCCE to
+  a quarter of a second and 1e-6°. Without aberration and deflection to
+  compute, greatest elongation searches are about 3 times faster ([#366])
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334
@@ -255,6 +262,7 @@ will be removed in 0.14.0 ([#350]):
 [#362]: https://github.com/rhannequin/astronoby/pull/362
 [#363]: https://github.com/rhannequin/astronoby/pull/363
 [#365]: https://github.com/rhannequin/astronoby/pull/365
+[#366]: https://github.com/rhannequin/astronoby/pull/366
 
 ## 0.12.0 - 2026-11-24
 
