@@ -278,7 +278,8 @@ horizontal coordinates at once with `HorizontalTransformation`, on the
 - [IERS Data](iers.md) - for Delta T and GMST data management
 - [Refraction](refraction.md) - for apparent altitudes and atmospheric conditions
 - [Configuration](configuration.md) - for performance tuning
-- [Performance Benchmarks](../benchmarks/README.md) - for testing improvements
+- [Performance Benchmarks](../benchmarks/README.md) - for measuring changes in speed
+- [Accuracy](accuracy.md) - for the comparison with IMCCE
 
 [Ephem page]: ephem.md
 [Sky page]: sky.md

@@ -179,6 +179,10 @@ _If you are upgrading: please see [UPGRADING.md]._
 * Compare events with Opale's phenomena too: seasons, Moon phases, greatest
   elongations, oppositions, lunar perigees and apogees, lunar eclipse contacts,
   and rise, transit, set and twilight times, from 1973 to 2099 ([#367])
+* Remove the accuracy benchmark in `benchmarks/`, which compared rise, transit
+  and set times of 2024 with IMCCE and SunCalc within 5 minutes. The Opale
+  comparison checks them to the second. The `rubyzip` development dependency
+  goes with it ([#369])
 
 ### Deprecations
 
@@ -274,6 +278,7 @@ will be removed in 0.14.0 ([#350]):
 [#366]: https://github.com/rhannequin/astronoby/pull/366
 [#367]: https://github.com/rhannequin/astronoby/pull/367
 [#368]: https://github.com/rhannequin/astronoby/pull/368
+[#369]: https://github.com/rhannequin/astronoby/pull/369
 
 ## 0.12.0 - 2026-11-24
 
