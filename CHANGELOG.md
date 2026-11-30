@@ -176,6 +176,9 @@ _If you are upgrading: please see [UPGRADING.md]._
   `rake accuracy:compare`. It runs in CI and fails when a step goes over its
   tolerance. `docs/accuracy.md` gives the results and explains every known
   difference ([#365])
+* Compare events with Opale's phenomena too: seasons, Moon phases, greatest
+  elongations, oppositions, lunar perigees and apogees, lunar eclipse contacts,
+  and rise, transit, set and twilight times, from 1973 to 2099 ([#367])
 
 ### Deprecations
 
@@ -263,6 +266,7 @@ will be removed in 0.14.0 ([#350]):
 [#363]: https://github.com/rhannequin/astronoby/pull/363
 [#365]: https://github.com/rhannequin/astronoby/pull/365
 [#366]: https://github.com/rhannequin/astronoby/pull/366
+[#367]: https://github.com/rhannequin/astronoby/pull/367
 
 ## 0.12.0 - 2026-11-24
 

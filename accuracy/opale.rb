@@ -16,12 +16,14 @@ module Accuracy
 
     ATTEMPTS = 4
 
+    READ_TIMEOUT = 120
+
     class RetryableError < StandardError; end
 
     RETRYABLE_ERRORS = [
       RetryableError,
       JSON::ParserError,
-      Timeout::Error,
+      Net::OpenTimeout,
       SystemCallError,
       SocketError,
       EOFError,
@@ -30,6 +32,7 @@ module Accuracy
 
     Response = Data.define(:url, :rows)
     Row = Data.define(:date, :x, :y, :z)
+    PhenomenaResponse = Data.define(:url, :body)
 
     def status
       get(URI("#{BASE_URL}/status"))
@@ -57,6 +60,15 @@ module Accuracy
       Response.new(url: url.to_s, rows: rows)
     end
 
+    def phenomena(path, query = {})
+      url = URI("#{BASE_URL}/v1/phenomena/#{path}")
+      url.query = URI.encode_www_form(query) if query.any?
+      body = get(url)
+      sleep PAUSE
+
+      PhenomenaResponse.new(url: url.to_s, body: body)
+    end
+
     private
 
     def positions_url(body:, observer:, places:, frame:, timescale:, sampling:)
@@ -81,7 +93,12 @@ module Accuracy
     def get(uri)
       attempt = 1
       begin
-        response = Net::HTTP.get_response(uri)
+        response = Net::HTTP.start(
+          uri.host,
+          uri.port,
+          use_ssl: uri.scheme == "https",
+          read_timeout: READ_TIMEOUT
+        ) { |http| http.request(Net::HTTP::Get.new(uri)) }
         if response.is_a?(Net::HTTPServerError) ||
             response.is_a?(Net::HTTPTooManyRequests)
           raise RetryableError, "Opale answered #{response.code} for #{uri}"
@@ -91,6 +108,10 @@ module Accuracy
         end
 
         JSON.parse(response.body)
+      rescue Net::ReadTimeout
+        raise "Opale took more than #{READ_TIMEOUT} s to answer #{uri}. " \
+          "It may still be computing, so the request is not sent again. " \
+          "Ask for fewer dates per request."
       rescue *RETRYABLE_ERRORS
         raise if attempt == ATTEMPTS
 

@@ -61,7 +61,7 @@ sky.saturn.at(instant).observed_by(observer).horizontal.altitude.str(:dms)
 - [Reference Frames](docs/reference_frames.md) - for coordinate systems
 - [Observer Setup](docs/observer.md) - for location configuration
 - [Accuracy](docs/accuracy.md) - for how Astronoby compares with Opale, from the
-  Paris Observatory, step by step
+  Paris Observatory, step by step and event by event
 - [IERS Data](docs/iers.md) - for Delta T and Greenwich Mean Sidereal Time
   (GMST) data management
 - [Glossary](docs/glossary.md) - for astronomical and technical terms
@@ -82,9 +82,11 @@ with [Opale], the ephemeris service of the Paris Observatory (LTE, formerly
 IMCCE), to a few milliarcseconds at every step of the reduction: within 1.5 mas
 for geometric and astrometric positions, 7 mas for apparent positions between
 1900 and 2100, and 3 mas for horizontal coordinates of the Sun and the planets
-between 1973 and 2026 (12 mas for the Moon). The
+between 1973 and 2026 (12 mas for the Moon). Seasons, greatest elongations,
+oppositions, lunar perigees and apogees, and rise, transit, set and twilight
+times agree with Opale's phenomena to well under a second. The
 [accuracy documentation](docs/accuracy.md) gives the figures and explains each
-remaining difference.
+remaining difference, including on Moon phases and lunar eclipses.
 
 The specs also compare results with [IMCCE], [JPL Horizons], [Stellarium] and
 the [Skyfield] library.
