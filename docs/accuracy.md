@@ -139,20 +139,16 @@ Compared with ephem 0.6.0, iers 0.4.0 and horologium 0.1.1:
 | `greatest_elongations` | 958 | 0.32 s | 0.12 s |
 | `oppositions` | 550 | 0.11 s | 0.04 s |
 | `lunar_apsides` | 3366 | 0.08 s | 0.03 s |
-| `lunar_eclipses` | 1450 | 6.5 s | 0.51 s |
+| `lunar_eclipses` | 1450 | 1.3 s | 0.33 s |
 | `rise_transit_set` | 4974 | 0.57 s | 0.29 s |
 
-No event is missing on either side, including the polar day and night at 78.2° N. Rise, transit, set and twilights are within the rounding of Opale's times, and so are the seasons but for a tenth of a second. The full tables, by event, are printed by `rake accuracy:compare`.
+No event is missing on either side, including the polar day and night at 78.2° N. Rise, transit, set and twilights are within the rounding of Opale's times, and so are the seasons but for a tenth of a second. Eclipse contacts are within 1.3 s, with a root mean square of 0.33 s against the 0.29 s the rounding alone gives. The full tables, by event, are printed by `rake accuracy:compare`.
 
 ### Known differences
 
 #### Rising and setting
 
 Opale rises and sets the centre of the Sun and of the Moon at a true altitude of -36′36″, the horizontal refraction of Radau's tables. `LocalSky#risings` and `#settings` follow the upper limb at -34′, the convention of most almanacs, which puts sunrise about 100 s earlier and sunset about 100 s later. The comparison asks Astronoby for Opale's convention with `crossings(target.center, Altitude.true(degrees: -36.6 / 60))`.
-
-#### Eclipse contacts
-
-The second and third contacts come 0.7 s late and early on average, so the total phase is shorter than Opale's, while the first and fourth come a little early and late, so the partial phase is longer. The shorter the totality, the more slowly the Moon's limb crosses the edge of the umbra and the larger the difference: 6.5 s for the 5 minute totality of 2015-04-04. The other contacts are within 2.1 s. A shorter totality with a longer partial phase is what a slightly larger Moon gives, while a larger shadow would lengthen both. With the Moon's radius at its physical 1737.4 km instead of 1738.09 km, the signs reverse, so a radius in between would centre them, fitted together with the atmosphere added to Earth's shadow, see [Lunar eclipses](lunar_eclipses.md#precision).
 
 #### Moon phases
 

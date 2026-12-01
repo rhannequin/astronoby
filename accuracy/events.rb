@@ -283,13 +283,12 @@ module Accuracy
       endpoint: "eclipses",
       bodies: [MOON],
       observers: nil,
-      tolerance: 2.5,
+      tolerance: 1,
       tolerances: {
-        "U1" => 1.75,
-        "U2" => 7.5,
-        "greatest" => 1,
-        "U3" => 7.5,
-        "U4" => 1.75
+        "U1" => 1.25,
+        "U2" => 1.25,
+        "U3" => 1.5,
+        "U4" => 1.5
       },
       requests: lambda do |_body, _observer|
         EVENT_YEARS.each_slice(10).map do |years|

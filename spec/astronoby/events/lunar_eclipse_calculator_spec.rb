@@ -70,7 +70,7 @@ RSpec.describe Astronoby::LunarEclipseCalculator do
       expect(eclipse.instant.to_time.round)
         .to eq(Time.utc(2025, 3, 14, 6, 58, 47))
       # IMCCE: 2025-03-14T06:58:47Z
-      expect(eclipse.umbral_magnitude.round(5)).to eq(1.17865)
+      expect(eclipse.umbral_magnitude.round(5)).to eq(1.17876)
       # IMCCE: 1.17874
 
       expect(eclipse.penumbral.starting_instant.to_time.round)
@@ -80,7 +80,7 @@ RSpec.describe Astronoby::LunarEclipseCalculator do
         .to eq(Time.utc(2025, 3, 14, 5, 9, 36))
       # IMCCE: 2025-03-14T05:09:36Z (U1)
       expect(eclipse.total.starting_instant.to_time.round)
-        .to eq(Time.utc(2025, 3, 14, 6, 26, 3))
+        .to eq(Time.utc(2025, 3, 14, 6, 26, 2))
       # IMCCE: 2025-03-14T06:26:02Z (U2)
       expect(eclipse.total.ending_instant.to_time.round)
         .to eq(Time.utc(2025, 3, 14, 7, 31, 30))
@@ -108,7 +108,7 @@ RSpec.describe Astronoby::LunarEclipseCalculator do
       expect(eclipse.instant.to_time.round)
         .to eq(Time.utc(2025, 9, 7, 18, 11, 49))
       # IMCCE: 2025-09-07T18:11:49Z
-      expect(eclipse.umbral_magnitude.round(5)).to eq(1.36202)
+      expect(eclipse.umbral_magnitude.round(5)).to eq(1.36216)
       # IMCCE: 1.36214
     end
 
@@ -129,7 +129,7 @@ RSpec.describe Astronoby::LunarEclipseCalculator do
       expect(eclipse.instant.to_time.round)
         .to eq(Time.utc(2024, 9, 18, 2, 44, 16))
       # IMCCE: 2024-09-18T02:44:16Z
-      expect(eclipse.umbral_magnitude.round(5)).to eq(0.08521)
+      expect(eclipse.umbral_magnitude.round(5)).to eq(0.0852)
       # IMCCE: 0.08519
     end
 
@@ -150,7 +150,7 @@ RSpec.describe Astronoby::LunarEclipseCalculator do
       expect(eclipse.instant.to_time.round)
         .to eq(Time.utc(2023, 5, 5, 17, 22, 55))
       # IMCCE: 2023-05-05T17:22:55Z
-      expect(eclipse.penumbral_magnitude.round(5)).to eq(0.9634)
+      expect(eclipse.penumbral_magnitude.round(5)).to eq(0.96349)
       # IMCCE: 0.9635
     end
 
@@ -244,10 +244,10 @@ RSpec.describe Astronoby::LunarEclipseCalculator do
         .to eq(96.19)
       # IMCCE: 96.18881 degrees (U1)
       expect(degrees(eclipse.total.starting_geometry.position_angle))
-        .to eq(243.07)
+        .to eq(243.08)
       # IMCCE: 243.07967 degrees (U2)
       expect(degrees(eclipse.total.ending_geometry.position_angle))
-        .to eq(173.39)
+        .to eq(173.38)
       # IMCCE: 173.37756 degrees (U3)
       expect(degrees(eclipse.partial.ending_geometry.position_angle))
         .to eq(320.26)
