@@ -16,6 +16,10 @@ The length of the path light travels through Earth's atmosphere, relative to the
 
 The angular distance of a celestial object above the observer's local horizon, measured in degrees from 0° (horizon) to 90° (zenith).
 
+### **Apogee and Perigee**
+
+The points of the Moon's orbit farthest from and closest to the Earth. Astronoby finds them where the Moon's distance stops growing or shrinking, with `sky.moon.apogees` and `sky.moon.perigees`.
+
 ### **Apparent Position**
 
 The position of a celestial object as it appears in the sky, corrected for light-time, aberration, and other effects. This is what you actually see when looking through a telescope.
@@ -27,10 +31,6 @@ A unit of angular measurement equal to 1/3600th of a degree. Often used to descr
 ### **Azimuth**
 
 The angular distance around the horizon from north, measured clockwise in degrees. North is 0°, east is 90°, south is 180°, and west is 270°.
-
-### **Apogee and Perigee**
-
-The points of the Moon's orbit farthest from and closest to the Earth. Astronoby finds them where the Moon's distance stops growing or shrinking, with `sky.moon.apogees` and `sky.moon.perigees`.
 
 ### **Barycentre**
 
@@ -92,13 +92,13 @@ The apparent boundary between Earth and sky as seen by an observer. The local ho
 
 The portion of a celestial body's disk that appears illuminated as seen from Earth. For the Moon, this varies from 0 (new moon) to 1 (full moon).
 
-### **Leap Second**
-
-A second added to UTC, at the end of June or December, to keep it within 0.9 seconds of UT1. Terrestrial Time does not have them, so TT - UTC grows by one second at each.
-
 ### **Julian Date**
 
 A continuous count of days since January 1, 4713 BCE. Used in astronomy for precise time measurements and calculations.
+
+### **Leap Second**
+
+A second added to UTC, at the end of June or December, to keep it within 0.9 seconds of UT1. Terrestrial Time does not have them, so TT - UTC grows by one second at each.
 
 ### **Light Deflection**
 
@@ -142,7 +142,7 @@ The angle between the Sun, a celestial object, and Earth. For planets, this dete
 
 ### **Polar Motion**
 
-The wander of the Earth's rotation axis relative to its crust, within about ten metres at the poles, measured by the IERS. It places the observer with the Earth's real axis rather than its mean one.
+The wander of the Earth's rotation axis relative to its crust, within about ten metres at the poles, measured by the IERS. It relates the terrestrial frame fixed to the crust (ITRS) to the axis the Earth turns around, and Astronoby applies it when placing the observer in the celestial frame.
 
 ### **Precession**
 
@@ -164,10 +164,6 @@ The two times each year when the Sun reaches its northernmost (June) or southern
 
 As seen from a specific location on Earth's surface. Topocentric positions account for the observer's latitude, longitude, and elevation.
 
-### **TT (Terrestrial Time)**
-
-The uniform time scale in which Astronoby keeps every instant. It runs 32.184 seconds ahead of International Atomic Time, so TT - UTC = 32.184 s plus the leap seconds.
-
 ### **TEME (True Equator, Mean Equinox)**
 
 The reference frame used by the SGP4/SDP4 satellite orbit propagators. It shares the true equator with the apparent frame but uses the mean equinox (tracked by GMST) instead of the true equinox (tracked by GAST).
@@ -176,13 +172,17 @@ The reference frame used by the SGP4/SDP4 satellite orbit propagators. It shares
 
 The moment when a celestial object crosses the observer's meridian, reaching its highest point in the sky for that day.
 
-### **UT1**
+### **TT (Terrestrial Time)**
 
-The time given by the Earth's rotation, which sidereal time and the observer's place in the sky follow. It stays within 0.9 seconds of UTC.
+The uniform time scale in which Astronoby keeps every instant. It runs 32.184 seconds ahead of International Atomic Time, so TT - UTC = 32.184 s + TAI - UTC, which is 69.184 s since 2017.
 
 ### **Twilight**
 
 The period before sunrise and after sunset when the sky is partially illuminated by scattered sunlight. Civil, nautical, and astronomical twilight have different definitions based on the Sun's position below the horizon.
+
+### **UT1**
+
+The time given by the Earth's rotation, which sidereal time and the observer's place in the sky follow. It stays within 0.9 seconds of UTC.
 
 ### **Zenith**
 
@@ -201,10 +201,6 @@ A catalog definition that can position itself at an instant, returning a Positio
 ### **Cache**
 
 A temporary storage system that stores frequently used calculation results to improve performance.
-
-### **Instant**
-
-A moment in time, `Astronoby::Instant`, kept as a Julian Date in Terrestrial Time and converted from and to UTC.
 
 ### **Centre**
 
@@ -249,6 +245,10 @@ The hour angle of the mean vernal equinox at the Greenwich meridian. It measures
 ### **ICRS (International Celestial Reference System)**
 
 The standard celestial reference system adopted by the IAU. Its axes are defined by the positions of extragalactic radio sources and are practically fixed in space. JPL ephemeris data is given in ICRS-aligned coordinates.
+
+### **Instant**
+
+A moment in time, `Astronoby::Instant`, kept as a Julian Date in Terrestrial Time and converted from and to UTC.
 
 ### **ITRS (International Terrestrial Reference System)**
 
