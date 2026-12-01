@@ -452,7 +452,7 @@ RSpec.describe Astronoby::Saturn do
 
       apparent_magnitude = planet.apparent_magnitude
 
-      expect(apparent_magnitude.round(2)).to eq(0.94)
+      expect(apparent_magnitude.round(2)).to eq(0.89)
       # IMCCE:      0.89
       # Horizons:   1.011
       # Stellarium: 1.01

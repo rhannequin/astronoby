@@ -36,7 +36,7 @@ module Astronoby
           3.7 * 10**-4 * phase_angle_degrees +
           6.16 * 10**-4 * phase_angle_degrees * phase_angle_degrees
       else
-        0.026 +
+        -0.026 +
           2.446 * 10**-4 * phase_angle_degrees +
           2.672 * 10**-4 * phase_angle_degrees * phase_angle_degrees -
           1.505 * 10**-6 * phase_angle_degrees**3 +
