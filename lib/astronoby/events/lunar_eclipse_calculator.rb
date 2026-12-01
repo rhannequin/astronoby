@@ -8,8 +8,7 @@ module Astronoby
   # apparent geocentric positions of the Sun and Moon: this matches the standard
   # reduction used by IMCCE, validated against IMCCE (Opale, INPOP19A) where the
   # eclipse kind and magnitudes match, greatest eclipse agrees within 0.8 s,
-  # penumbral and partial contacts within about 2 s, and the second and third
-  # contacts within 6.5 s, the most for the shortest totalities.
+  # and every contact within 1.3 s.
   #
   # Candidate full moons are seeded analytically from Events::MoonPhases, then
   # refined against the ephemeris: full moons far from a node are skipped, the
@@ -25,15 +24,17 @@ module Astronoby
     # Atmospheric enlargement of Earth's shadow (Danjon-style): the shell of
     # atmosphere added to Earth's radius before the shadow cones are built, which
     # propagates into both the umbra and the penumbra. Calibrated against IMCCE,
-    # which uses the same INPOP19A ephemeris, over the eclipses from 2026 to
-    # 2048. It is well below the textbook values, which put the shell at 75 km
-    # (Danjon) or 128 km (Chauvenet).
-    SHADOW_ATMOSPHERE_KM = 64.0
+    # which uses the same INPOP19A ephemeris, together with the Moon's radius
+    # in LunarEclipseGeometry::MOON_RADIUS_KM over the eclipses from 1973 to
+    # 2099. It is well below the textbook values,
+    # which put the shell at 75 km (Danjon) or 128 km (Chauvenet).
+    SHADOW_ATMOSPHERE_KM = 64.15
+
+    MOON_RADIUS_KM = LunarEclipseGeometry::MOON_RADIUS_KM
 
     SUN_RADIUS_KM = Sun::EQUATORIAL_RADIUS.km
     EARTH_RADIUS_KM =
       Constants::WGS84_EARTH_EQUATORIAL_RADIUS_IN_METERS / 1000.0
-    MOON_RADIUS_KM = Constants::IAU_MOON_RADIUS_IN_METERS / 1000.0
 
     # Largest distance of the Moon's centre from the shadow axis, in Earth radii,
     # at which any (penumbral) eclipse is still possible is about 1.57. Full moons

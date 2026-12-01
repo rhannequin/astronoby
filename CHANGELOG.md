@@ -274,6 +274,15 @@ will be removed in 0.14.0 ([#350]):
   Saturn's magnitude jumps by 0.05 where its phase angle crosses 6°, the bound
   between the two formulas of Mallama and Hilton, and that crossing moves by
   some hours ([#371])
+* Lunar eclipse contacts and magnitudes use a lunar radius of 1737.9 km and
+  a 64.15 km atmosphere around Earth's shadow, fitted together against IMCCE
+  over the 290 eclipses from 1973 to 2099, instead of the IAU eclipse constant
+  k (1738.09 km) and 64 km fitted from 2026 to 2048. The second and third
+  contacts move by up to 7.3 s, the other contacts by up to 1.6 s, and every
+  contact now matches Opale within 1.3 s instead of 6.5 s. Umbral magnitudes
+  move by up to 0.0002 and penumbral ones by up to 0.0003. The kind of eclipse
+  changes only for one grazing the edge of the umbra or the penumbra by less
+  than 350 m ([#372])
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334
@@ -300,6 +309,7 @@ will be removed in 0.14.0 ([#350]):
 [#369]: https://github.com/rhannequin/astronoby/pull/369
 [#370]: https://github.com/rhannequin/astronoby/pull/370
 [#371]: https://github.com/rhannequin/astronoby/pull/371
+[#372]: https://github.com/rhannequin/astronoby/pull/372
 
 ## 0.12.0 - 2026-11-24
 
