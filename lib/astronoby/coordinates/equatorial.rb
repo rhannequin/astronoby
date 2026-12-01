@@ -77,7 +77,7 @@ module Astronoby
       # @param longitude [Astronoby::Angle] the observer's longitude
       # @return [Astronoby::Angle] the hour angle
       def compute_hour_angle(time:, longitude:)
-        last = LocalApparentSiderealTime.from_utc(time.utc, longitude: longitude)
+        last = LocalApparentSiderealTime.from_utc(time.getutc, longitude: longitude)
         ha = (last.time - @right_ascension.hours)
         ha += Constants::HOURS_PER_DAY if ha.negative?
 

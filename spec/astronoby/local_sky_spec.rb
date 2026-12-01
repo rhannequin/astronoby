@@ -435,10 +435,15 @@ RSpec.describe Astronoby::LocalSky do
     sky = Astronoby::Sky.new(test_ephem)
     local_sky = sky.over(paris)
 
-    expect { local_sky.passes(sky.earth) }.to raise_error(
-      ArgumentError,
-      "The observer stands on the Earth, which has no altitude in their sky"
-    )
+    message = "The observer stands on the Earth, which has no altitude in " \
+      "their sky"
+
+    expect { local_sky.passes(sky.earth) }
+      .to raise_error(ArgumentError, message)
+    expect { local_sky.crossings(sky.earth, Astronoby::Altitude.true(degrees: 0)) }
+      .to raise_error(ArgumentError, message)
+    expect { local_sky.culminations(sky.earth) }
+      .to raise_error(ArgumentError, message)
   end
 
   it "raises for something it cannot observe" do

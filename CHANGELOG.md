@@ -106,8 +106,9 @@ _If you are upgrading: please see [UPGRADING.md]._
 * The `Ephem::OutOfRangeError` that event searches raise gives
   `out_of_range_times` as an Array, like the errors ephem raises from 0.6
   ([#360])
-* `Instant.from_time` leaves the Time it is given in its own UTC offset
-  instead of converting it to UTC in place, and accepts a frozen Time instead
+* `Instant.from_time` and `Coordinates::Equatorial#compute_hour_angle`, and
+  so `#to_horizontal`, leave the Time they are given in its own UTC offset
+  instead of converting it to UTC in place, and accept a frozen Time instead
   of raising `FrozenError` ([#374])
 
 ### Features

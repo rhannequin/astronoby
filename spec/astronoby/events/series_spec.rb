@@ -23,6 +23,17 @@ RSpec.describe Astronoby::Events::Series do
   end
 
   describe "#on" do
+    it "leaves out an event found just before midnight" do
+      midnight = instant_at(Time.utc(2025, 10, 1))
+      just_before = Astronoby::Instant.from_terrestrial_time(midnight.tt - 0.005 / 86400)
+      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) do
+        [just_before]
+      end
+
+      expect(series.on(Date.new(2025, 10, 1))).to be_empty
+      expect(series.on(Date.new(2025, 9, 30))).to eq([just_before])
+    end
+
     it "returns the events of the civil day in the given offset" do
       events = [
         instant_at(Time.utc(2025, 9, 30, 21, 59)),
@@ -39,11 +50,11 @@ RSpec.describe Astronoby::Events::Series do
       expect(found).to eq(events[1..2])
     end
 
-    it "raises an ArgumentError for a day that is not a Date" do
+    it "raises for a day that is not a Date" do
       series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) { [] }
 
       expect { series.on(Time.utc(2025, 10, 1)) }
-        .to raise_error(ArgumentError, "Expected a Date, got 2025-10-01 00:00:00 UTC")
+        .to raise_error(Astronoby::UnsupportedFormatError, "Expected a Date, got 2025-10-01 00:00:00 UTC")
     end
   end
 
@@ -156,7 +167,7 @@ RSpec.describe Astronoby::Events::Series do
 
       series.from(start).to_a
 
-      expect(searched_from).to eq([start.tt - Astronoby::Events::Series::SEARCH_PADDING_IN_DAYS])
+      expect(searched_from).to eq([start.tt - 1.0 / 86400])
     end
 
     it "raises with the date when the start is after the last time the ephemeris covers" do

@@ -36,6 +36,8 @@ module Astronoby
     #   a limb is given
     # @param altitude [Astronoby::Altitude] the altitude to cross
     # @return [Astronoby::Events::Series] of Astronoby::AltitudeCrossing
+    # @raise [ArgumentError] if altitude is not an Astronoby::Altitude, or the
+    #   target is the Earth or cannot be observed
     def crossings(target, altitude)
       unless altitude.is_a?(Altitude)
         raise ArgumentError,
@@ -71,6 +73,7 @@ module Astronoby
     #   refraction, which is held at its value at -1° below that altitude, so
     #   a refracted altitude far below the horizon has no physical meaning
     # @return [Astronoby::Events::Series] of Astronoby::AltitudeExtreme
+    # @raise [ArgumentError] if the target is the Earth or cannot be observed
     def culminations(target, refraction: false)
       body, reference = body_and_reference(target)
       calculator = AltitudeCrossingCalculator.new(
@@ -92,6 +95,8 @@ module Astronoby
     #
     # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
     # @return [Astronoby::Events::Series] of Astronoby::Pass
+    # @raise [ArgumentError] if the target is a limb, the Earth or cannot be
+    #   observed
     def passes(target)
       calculator, altitude = horizon_search(horizon_body(target))
 
@@ -112,18 +117,24 @@ module Astronoby
 
     # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
     # @return [Astronoby::Events::Series] of Astronoby::Instant
+    # @raise [ArgumentError] if the target is a limb, the Earth or cannot be
+    #   observed
     def risings(target)
       horizon_events(target, :rising)
     end
 
     # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
     # @return [Astronoby::Events::Series] of Astronoby::Instant
+    # @raise [ArgumentError] if the target is a limb, the Earth or cannot be
+    #   observed
     def transits(target)
       horizon_events(target, :transit)
     end
 
     # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
     # @return [Astronoby::Events::Series] of Astronoby::Instant
+    # @raise [ArgumentError] if the target is a limb, the Earth or cannot be
+    #   observed
     def settings(target)
       horizon_events(target, :setting)
     end

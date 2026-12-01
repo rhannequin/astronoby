@@ -7,6 +7,7 @@ module Astronoby
     class Series
       SEARCH_PADDING_IN_DAYS = 1.0 / Constants::SECONDS_PER_DAY
       SAME_EVENT_IN_DAYS = 0.01 / Constants::SECONDS_PER_DAY
+      private_constant :SEARCH_PADDING_IN_DAYS, :SAME_EVENT_IN_DAYS
 
       # @api private
       def initialize(window:, horizon:, time_of:, coverage: nil, &search)
@@ -20,6 +21,8 @@ module Astronoby
       # @param start_time [Astronoby::Instant, Time] start of the range
       # @param end_time [Astronoby::Instant, Time] end of the range, included
       # @return [Array] the events in the range, sorted by time
+      # @raise [Astronoby::UnsupportedFormatError] if a time is neither an
+      #   Instant nor a Time
       def between(start_time, end_time)
         events_in(
           Instant.from(start_time),
@@ -33,10 +36,10 @@ module Astronoby
       #   String such as "+02:00" or an Integer in seconds such as 7200
       # @return [Array] the events from midnight to the next midnight, sorted
       #   by time
-      # @raise [ArgumentError] if date is not a Date
+      # @raise [Astronoby::UnsupportedFormatError] if date is not a Date
       def on(date, utc_offset: 0)
         unless date.is_a?(Date)
-          raise ArgumentError, "Expected a Date, got #{date.inspect}"
+          raise UnsupportedFormatError, "Expected a Date, got #{date.inspect}"
         end
 
         following = date.next_day
@@ -52,7 +55,10 @@ module Astronoby
       # a hundred years for the events seen from the centre of the Earth.
       #
       # @param start_time [Astronoby::Instant, Time] start of the search
-      # @return [Enumerator::Lazy] the events from that time on
+      # @return [Enumerator::Lazy] the events from that time on, an event
+      #   found within 10 ms before it included
+      # @raise [Astronoby::UnsupportedFormatError] if start_time is neither an
+      #   Instant nor a Time
       # @raise [::Ephem::OutOfRangeError] if the ephemeris does not cover the
       #   start of the search
       def from(start_time)
@@ -77,7 +83,8 @@ module Astronoby
               events = events_in(
                 Instant.from_terrestrial_time(window_start),
                 Instant.from_terrestrial_time(window_end),
-                include_end: false
+                include_end: false,
+                tolerance: SAME_EVENT_IN_DAYS
               )
             rescue ::Ephem::OutOfRangeError
               raise if window_start == start_tt
@@ -103,8 +110,8 @@ module Astronoby
 
       private
 
-      def events_in(start_instant, end_instant, include_end:)
-        first_tt = start_instant.tt - SAME_EVENT_IN_DAYS
+      def events_in(start_instant, end_instant, include_end:, tolerance: 0)
+        first_tt = start_instant.tt - tolerance
         last_tt = end_instant.tt
         @search
           .call(padded(start_instant), end_instant)
