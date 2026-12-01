@@ -208,8 +208,11 @@ puts the Moon's radius at 1738.09 km, with a 64 km atmosphere added to Earth's
 radius for the shadow. Both are now fitted together against IMCCE over the
 eclipses from 1973 to 2099: a lunar radius of 1737.9 km and a 64.15 km
 atmosphere. The second and third contacts move by up to 7.3 seconds for the
-shortest totalities, the other contacts by up to 1.6 seconds, umbral magnitudes
-by up to 0.0002 and penumbral ones by up to 0.0003. Greatest eclipse does not change.
+shortest totalities, the other contacts by up to 1.6 seconds, umbral
+magnitudes by up to 0.0002 and penumbral ones by up to 0.0003. Greatest
+eclipse does not change. The kind of eclipse follows the magnitudes, so it
+changes only for an eclipse that grazes the edge of the umbra or the penumbra
+by less than 350 metres, and such an eclipse can also appear or disappear.
 
 ## Upgrading from 0.11.1 to 0.12.0
 

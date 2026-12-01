@@ -24,17 +24,13 @@ module Astronoby
     # Atmospheric enlargement of Earth's shadow (Danjon-style): the shell of
     # atmosphere added to Earth's radius before the shadow cones are built, which
     # propagates into both the umbra and the penumbra. Calibrated against IMCCE,
-    # which uses the same INPOP19A ephemeris, together with MOON_RADIUS_KM over
-    # the eclipses from 1973 to 2099. It is well below the textbook values,
+    # which uses the same INPOP19A ephemeris, together with the Moon's radius
+    # in LunarEclipseGeometry::MOON_RADIUS_KM over the eclipses from 1973 to
+    # 2099. It is well below the textbook values,
     # which put the shell at 75 km (Danjon) or 128 km (Chauvenet).
     SHADOW_ATMOSPHERE_KM = 64.15
 
-    # Radius of the Moon's limb at the contacts, calibrated with
-    # SHADOW_ATMOSPHERE_KM against IMCCE. It lies between the physical
-    # equatorial radius, 1737.4 km, and the 1738.09 km of the IAU eclipse
-    # constant k = 0.2725076. The two have to move together: either one alone
-    # makes the contacts worse.
-    MOON_RADIUS_KM = 1737.9
+    MOON_RADIUS_KM = LunarEclipseGeometry::MOON_RADIUS_KM
 
     SUN_RADIUS_KM = Sun::EQUATORIAL_RADIUS.km
     EARTH_RADIUS_KM =

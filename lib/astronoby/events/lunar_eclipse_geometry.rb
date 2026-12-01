@@ -9,6 +9,13 @@ module Astronoby
   # radius is enlarged by its atmosphere before the cones are built, so these
   # are the enlarged, observable radii.
   class LunarEclipseGeometry
+    # Radius of the Moon's limb at the contacts and in the magnitudes,
+    # calibrated with LunarEclipseCalculator::SHADOW_ATMOSPHERE_KM against
+    # IMCCE. It lies between the Moon's mean radius, 1737.4 km, and the
+    # 1738.09 km of the IAU eclipse constant k = 0.2725076. The two have to move
+    # together: either one alone makes the contacts worse.
+    MOON_RADIUS_KM = 1737.9
+
     # @return [Astronoby::Distance] distance of the Moon's centre from the axis
     #   of Earth's shadow
     attr_reader :axis_distance
@@ -106,7 +113,7 @@ module Astronoby
     end
 
     def magnitude_for(shadow_radius)
-      moon_radius = LunarEclipseCalculator::MOON_RADIUS_KM
+      moon_radius = MOON_RADIUS_KM
       (
         shadow_radius.km + moon_radius - @axis_distance.km
       ) / (2 * moon_radius)

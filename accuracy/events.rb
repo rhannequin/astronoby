@@ -285,10 +285,12 @@ module Accuracy
       observers: nil,
       tolerance: 1,
       tolerances: {
+        "P1" => 2,
         "U1" => 1.25,
         "U2" => 1.25,
         "U3" => 1.5,
-        "U4" => 1.5
+        "U4" => 1.5,
+        "P2" => 2
       },
       requests: lambda do |_body, _observer|
         EVENT_YEARS.each_slice(10).map do |years|

@@ -190,7 +190,7 @@ The Moon counts as up once its upper limb clears the refracted horizon, which is
 
 ## Precision
 
-Two conventions shape the result. Earth's shadow is enlarged by its atmosphere, so Astronoby adds a 64.15 km shell to Earth's radius before building the shadow cones. And eclipse contacts are reduced with a lunar radius of 1737.9 km, between the Moon's physical equatorial radius of 1737.4 km and the 1738.09 km of the IAU eclipse constant k. Both are fitted together against IMCCE over the eclipses from 1973 to 2099: either one alone makes the contacts worse.
+Two conventions shape the result. Earth's shadow is enlarged by its atmosphere, so Astronoby adds a 64.15 km shell to Earth's radius before building the shadow cones. And eclipse contacts are reduced with a lunar radius of 1737.9 km, between the Moon's mean radius of 1737.4 km and the 1738.09 km of the IAU eclipse constant k. Both are fitted together against IMCCE over the eclipses from 1973 to 2099: either one alone makes the contacts worse. The fit is held back by grazing eclipses, where the Moon's limb skims the edge of a shadow and a few tens of metres move the contacts by seconds: the first and last contacts of the 10 minute penumbral eclipse of 2027-07-18 change by up to 2.5 s when the atmosphere changes by 0.05 km.
 
 Validated against IMCCE, the eclipse kind and the magnitudes match. Over the 290 lunar eclipses from 1973 to 2099, every contact agrees with Opale within 1.3 s and greatest eclipse within 0.8 s, close to what the rounding of Opale's times to the second gives. The [accuracy documentation](accuracy.md#events) gives the figures. The shadow radii and the distance from the shadow axis match to well under an arcsecond, and position angles to 0.03 degrees.
 
