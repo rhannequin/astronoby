@@ -437,8 +437,8 @@ RSpec.describe Astronoby::Saturn do
 
       apparent_magnitude = planet.apparent_magnitude
 
-      expect(apparent_magnitude.round(2)).to eq(0.79)
-      # IMCCE:      0.79
+      expect(apparent_magnitude.round(2)).to eq(0.89)
+      # Opale:      0.89
       # Horizons:   0.893
       # Stellarium: 0.89
       # Skyfield:   0.89
@@ -452,11 +452,23 @@ RSpec.describe Astronoby::Saturn do
 
       apparent_magnitude = planet.apparent_magnitude
 
-      expect(apparent_magnitude.round(2)).to eq(0.89)
-      # IMCCE:      0.89
+      expect(apparent_magnitude.round(2)).to eq(1.01)
+      # Opale:      1.01
       # Horizons:   1.011
       # Stellarium: 1.01
       # Skyfield:   1.01
+    end
+
+    it "includes the rings, open by 26° on 2032-12-30" do
+      time = Time.utc(2032, 12, 30)
+      instant = Astronoby::Instant.from_time(time)
+      ephem = test_ephem_inpop_2000_2050
+      planet = described_class.new(instant: instant, ephem: ephem)
+
+      apparent_magnitude = planet.apparent_magnitude
+
+      expect(apparent_magnitude.round(2)).to eq(-0.45)
+      # Opale: -0.45
     end
   end
 

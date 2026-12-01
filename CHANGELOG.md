@@ -106,9 +106,13 @@ _If you are upgrading: please see [UPGRADING.md]._
 * The `Ephem::OutOfRangeError` that event searches raise gives
   `out_of_range_times` as an Array, like the errors ephem raises from 0.6
   ([#360])
-* Give Saturn's magnitude beyond a phase angle of 6° the constant of Mallama
-  and Hilton, -8.94, instead of -8.888. It was 0.052 too faint there and
-  jumped where the phase angle crosses 6°, and now matches IMCCE ([#373])
+* Include Saturn's rings in its magnitude, with the formula of Mallama and
+  Hilton for phase angles below 6.5° and the tilt of the rings seen from the
+  Earth and from the Sun. Saturn was given for its globe alone, up to 0.8 too
+  faint with the rings open, as in 2032, and up to 0.14 too bright with them
+  nearly edge-on, as in 2025. It now matches Opale within its rounding to
+  0.01. Beyond 6.5°, out of reach from the Earth, the globe's constant is
+  -8.94 instead of -8.888 ([#373])
 * Fix the third-order phase coefficient of Mercury's magnitude, 3.3644e-5
   instead of 3.3634e-5, which made Mercury too bright by 0.01 at a phase
   angle of 100° and 0.03 at 145°. It now matches IMCCE ([#373])
