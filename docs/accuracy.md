@@ -142,7 +142,7 @@ Compared with ephem 0.6.0, iers 0.4.0 and horologium 0.1.1:
 | `lunar_eclipses` | 1450 | 1.3 s | 0.33 s |
 | `rise_transit_set` | 4974 | 0.57 s | 0.29 s |
 
-No event is missing on either side, including the polar day and night at 78.2° N. Rise, transit, set and twilights are within the rounding of Opale's times, and so are the seasons but for a tenth of a second. Eclipse contacts are within 1.3 s, with a root mean square of 0.33 s against the 0.29 s the rounding alone gives. The first and last contacts are allowed 2 s, for the grazing penumbral eclipse of 2027-07-18, whose contacts move by seconds for a few tens of metres, see [Lunar eclipses](lunar_eclipses.md#precision). The full tables, by event, are printed by `rake accuracy:compare`.
+No event is missing on either side, including the polar day and night at 78.2° N. Rise, transit, set and twilights are within the rounding of Opale's times, and so are the seasons but for a tenth of a second. Eclipse contacts are within 1.3 s, with a root mean square of 0.33 s against the 0.29 s the rounding alone gives. Grazing eclipses are the hardest to match, as a few tens of metres move their contacts by seconds, see [Lunar eclipses](lunar_eclipses.md#precision). The full tables, by event, are printed by `rake accuracy:compare`.
 
 ### Known differences
 

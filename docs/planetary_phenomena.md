@@ -1,6 +1,6 @@
 # Planetary Phenomena
 
-Astronoby computes the classic planetary phenomena relative to the Sun: conjunctions, oppositions, and greatest elongations. They are all defined in the apparent geocentric ecliptic frame of date.
+Astronoby computes the classic planetary phenomena relative to the Sun: conjunctions, oppositions, and greatest elongations. Conjunctions and oppositions are defined in the apparent geocentric ecliptic frame of date, and greatest elongations between astrometric directions, as IMCCE defines them.
 
 The available phenomena depend on the planet. Inferior planets (Mercury and Venus) have conjunctions and greatest elongations. Superior planets (Mars to Neptune) have conjunctions and oppositions. Requesting a phenomenon that cannot occur for a given body raises an `Astronoby::UnsupportedEventError`.
 
