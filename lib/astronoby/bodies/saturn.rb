@@ -7,7 +7,6 @@ module Astronoby
     ABSOLUTE_MAGNITUDE = -8.914
     ORBITAL_PERIOD = 10759.22
     RINGS_PHASE_ANGLE_LIMIT = 6.5
-    private_constant :RINGS_PHASE_ANGLE_LIMIT
 
     # @return [Boolean] true; Saturn is a superior planet
     def self.superior_planet?
@@ -32,18 +31,18 @@ module Astronoby
     #    Almanac (2018)
     #  Authors: Anthony Mallama and James L. Hilton
     def magnitude_correction_term
-      alpha = phase_angle.degrees
-      if alpha < RINGS_PHASE_ANGLE_LIMIT
+      phase_angle_degrees = phase_angle.degrees
+      if phase_angle_degrees < RINGS_PHASE_ANGLE_LIMIT
         tilt = ring_tilt
         -1.825 * tilt.sin +
-          0.026 * alpha -
-          0.378 * tilt.sin * Math.exp(-2.25 * alpha)
+          0.026 * phase_angle_degrees -
+          0.378 * tilt.sin * Math.exp(-2.25 * phase_angle_degrees)
       else
         -0.026 +
-          2.446 * 10**-4 * alpha +
-          2.672 * 10**-4 * alpha * alpha -
-          1.505 * 10**-6 * alpha**3 +
-          4.767 * 10**-9 * alpha**4
+          2.446 * 10**-4 * phase_angle_degrees +
+          2.672 * 10**-4 * phase_angle_degrees * phase_angle_degrees -
+          1.505 * 10**-6 * phase_angle_degrees**3 +
+          4.767 * 10**-9 * phase_angle_degrees**4
       end
     end
 
