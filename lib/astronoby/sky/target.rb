@@ -217,7 +217,7 @@ module Astronoby
           window: window,
           horizon: HORIZON_IN_DAYS,
           time_of: :instant.to_proc,
-          last_tt: @sky.ephem.coverage.last,
+          coverage: @sky.ephem.coverage,
           &search
         )
       end

@@ -40,6 +40,13 @@ RSpec.describe Astronoby::Instant do
 
       expect(described_class.from(time)).to eq(described_class.from_time(time))
     end
+
+    it "raises for anything else" do
+      expect { described_class.from(Date.new(2025, 10, 1)) }.to raise_error(
+        Astronoby::UnsupportedFormatError,
+        "Expected an Astronoby::Instant or a Time, got #<Date: 2025-10-01 ((2460950j,0s,0n),+0s,2299161j)>"
+      )
+    end
   end
 
   describe ".from_time" do
@@ -47,6 +54,15 @@ RSpec.describe Astronoby::Instant do
       instant = described_class.from_time(Time.now)
 
       expect(instant).to be_a(Astronoby::Instant)
+    end
+
+    it "leaves the Time it is given as it is" do
+      time = Time.new(2025, 1, 1, 12, 0, 0, "+02:00").freeze
+
+      instant = described_class.from_time(time)
+
+      expect(instant.to_time).to eq(Time.utc(2025, 1, 1, 10))
+      expect(time.utc_offset).to eq(7200)
     end
 
     it "adds TT - UTC, 32.184 seconds plus the leap seconds" do

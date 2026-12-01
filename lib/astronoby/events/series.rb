@@ -5,11 +5,14 @@ module Astronoby
     # The events of one phenomenon over time, read with #on, #between or
     # #from. Nothing is searched until one of them is called.
     class Series
+      SEARCH_PADDING_IN_DAYS = 1.0 / Constants::SECONDS_PER_DAY
+      SAME_EVENT_IN_DAYS = 0.01 / Constants::SECONDS_PER_DAY
+
       # @api private
-      def initialize(window:, horizon:, time_of:, last_tt: nil, &search)
+      def initialize(window:, horizon:, time_of:, coverage: nil, &search)
         @window = window
         @horizon = horizon
-        @last_tt = last_tt
+        @first_tt, @last_tt = coverage
         @time_of = time_of
         @search = search
       end
@@ -26,11 +29,16 @@ module Astronoby
       end
 
       # @param date [Date] the civil day
-      # @param utc_offset [String, Integer] UTC offset of the civil day, e.g.
-      #   "+02:00"
+      # @param utc_offset [String, Integer] UTC offset of the civil day, as a
+      #   String such as "+02:00" or an Integer in seconds such as 7200
       # @return [Array] the events from midnight to the next midnight, sorted
       #   by time
+      # @raise [ArgumentError] if date is not a Date
       def on(date, utc_offset: 0)
+        unless date.is_a?(Date)
+          raise ArgumentError, "Expected a Date, got #{date.inspect}"
+        end
+
         following = date.next_day
         events_in(
           midnight(date, utc_offset),
@@ -53,7 +61,7 @@ module Astronoby
         if @last_tt
           if start_tt > @last_tt
             raise ::Ephem::OutOfRangeError.new(
-              "The ephemeris ends before #{start_time}",
+              "The ephemeris ends before #{Instant.from(start_time).to_time}",
               [start_tt]
             )
           end
@@ -62,6 +70,7 @@ module Astronoby
 
         Enumerator.new do |yielder|
           window_start = start_tt
+          last_yielded_tt = nil
           while window_start < limit
             window_end = [window_start + @window, limit].min
             begin
@@ -75,7 +84,14 @@ module Astronoby
 
               break
             end
-            events.each { |event| yielder << event }
+            events.each do |event|
+              event_tt = @time_of.call(event).tt
+              next if last_yielded_tt &&
+                event_tt - last_yielded_tt < SAME_EVENT_IN_DAYS
+
+              last_yielded_tt = event_tt
+              yielder << event
+            end
             window_start = window_end
           end
         end.lazy
@@ -88,15 +104,26 @@ module Astronoby
       private
 
       def events_in(start_instant, end_instant, include_end:)
+        first_tt = start_instant.tt - SAME_EVENT_IN_DAYS
+        last_tt = end_instant.tt
         @search
-          .call(start_instant, end_instant)
+          .call(padded(start_instant), end_instant)
           .map { |event| [@time_of.call(event), event] }
           .select do |instant, _|
-            instant >= start_instant &&
-              (include_end ? instant <= end_instant : instant < end_instant)
+            instant.tt >= first_tt &&
+              (include_end ? instant.tt <= last_tt : instant.tt < last_tt)
           end
           .sort_by(&:first)
           .map(&:last)
+      end
+
+      def padded(start_instant)
+        start_tt = start_instant.tt
+        return start_instant if @first_tt && start_tt <= @first_tt
+
+        padded_tt = start_tt - SEARCH_PADDING_IN_DAYS
+        padded_tt = [padded_tt, @first_tt].max if @first_tt
+        Instant.from_terrestrial_time(padded_tt)
       end
 
       def midnight(date, utc_offset)

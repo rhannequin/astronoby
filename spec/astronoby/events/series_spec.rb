@@ -38,6 +38,13 @@ RSpec.describe Astronoby::Events::Series do
 
       expect(found).to eq(events[1..2])
     end
+
+    it "raises an ArgumentError for a day that is not a Date" do
+      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) { [] }
+
+      expect { series.on(Time.utc(2025, 10, 1)) }
+        .to raise_error(ArgumentError, "Expected a Date, got 2025-10-01 00:00:00 UTC")
+    end
   end
 
   describe "#from" do
@@ -45,7 +52,7 @@ RSpec.describe Astronoby::Events::Series do
       windows = []
       series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) do |start, finish|
         windows << [start, finish]
-        [Astronoby::Instant.from_terrestrial_time(start.tt + 0.5)]
+        [Astronoby::Instant.from_terrestrial_time(finish.tt - 0.5)]
       end
       start = instant_at(Time.utc(2025, 10, 1))
 
@@ -67,12 +74,12 @@ RSpec.describe Astronoby::Events::Series do
 
     it "stops at the end of the ephemeris" do
       start = instant_at(Time.utc(2025, 10, 1))
-      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) do |window_start, _|
-        if window_start.tt >= start.tt + 2
-          raise ::Ephem::OutOfRangeError.new("out", [window_start.tt])
+      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) do |_, window_end|
+        if window_end.tt > start.tt + 2
+          raise ::Ephem::OutOfRangeError.new("out", [window_end.tt])
         end
 
-        [Astronoby::Instant.from_terrestrial_time(window_start.tt + 0.5)]
+        [Astronoby::Instant.from_terrestrial_time(window_end.tt - 0.5)]
       end
 
       found = series.from(start).to_a
@@ -87,15 +94,15 @@ RSpec.describe Astronoby::Events::Series do
         window: 1,
         horizon: 10,
         time_of: :itself.to_proc,
-        last_tt: start.tt + 2.5
-      ) do |window_start, window_end|
-        windows << window_end.tt - window_start.tt
+        coverage: [start.tt - 10, start.tt + 2.5]
+      ) do |_, window_end|
+        windows << window_end.tt
         []
       end
 
       series.from(start).to_a
 
-      expect(windows).to eq([1, 1, 0.5])
+      expect(windows).to eq([start.tt + 1, start.tt + 2, start.tt + 2.5])
     end
 
     it "raises when the start is after the last time the ephemeris covers" do
@@ -104,13 +111,72 @@ RSpec.describe Astronoby::Events::Series do
         window: 1,
         horizon: 10,
         time_of: :itself.to_proc,
-        last_tt: start.tt - 1
+        coverage: [start.tt - 10, start.tt - 1]
       ) { [] }
 
       expect { series.from(start).first }
         .to raise_error(::Ephem::OutOfRangeError) { |error|
           expect(error.out_of_range_times).to eq([start.tt])
         }
+    end
+
+    it "finds an event at the start of a window that the search finds slightly earlier" do
+      start = instant_at(Time.utc(2025, 10, 1))
+      event_tt = start.tt + 1
+      series = described_class.new(window: 1, horizon: 3, time_of: :itself.to_proc) do |window_start, window_end|
+        found_tt = (window_start.tt < event_tt) ? event_tt : event_tt - 1e-9
+        (window_start.tt...window_end.tt).cover?(found_tt) ? [Astronoby::Instant.from_terrestrial_time(found_tt)] : []
+      end
+
+      found = series.from(start).to_a
+
+      expect(found.size).to eq(1)
+    end
+
+    it "gives an event found twice across a window boundary once" do
+      start = instant_at(Time.utc(2025, 10, 1))
+      event_tt = start.tt + 1
+      series = described_class.new(window: 1, horizon: 3, time_of: :itself.to_proc) do |window_start, _|
+        found_tt = (window_start.tt < start.tt + 0.5) ? event_tt - 1e-9 : event_tt + 1e-9
+        [Astronoby::Instant.from_terrestrial_time(found_tt)]
+      end
+
+      found = series.from(start).to_a
+
+      expect(found.size).to eq(1)
+    end
+
+    it "starts each search a little before the window to find an event at its start" do
+      start = instant_at(Time.utc(2025, 10, 1))
+      searched_from = []
+      series = described_class.new(window: 1, horizon: 1, time_of: :itself.to_proc) do |window_start, _|
+        searched_from << window_start.tt
+        []
+      end
+
+      series.from(start).to_a
+
+      expect(searched_from).to eq([start.tt - Astronoby::Events::Series::SEARCH_PADDING_IN_DAYS])
+    end
+
+    it "raises with the date when the start is after the last time the ephemeris covers" do
+      start = instant_at(Time.utc(2025, 10, 1))
+      series = described_class.new(
+        window: 1,
+        horizon: 10,
+        time_of: :itself.to_proc,
+        coverage: [start.tt - 10, start.tt - 1]
+      ) { [] }
+
+      expect { series.from(start).first }
+        .to raise_error(::Ephem::OutOfRangeError, /ends before 2025-10-01/)
+    end
+
+    it "raises an ArgumentError for a start that is neither an Instant nor a Time" do
+      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) { [] }
+
+      expect { series.from(Date.new(2025, 10, 1)) }
+        .to raise_error(Astronoby::UnsupportedFormatError, /Expected an Astronoby::Instant or a Time/)
     end
 
     it "raises when the ephemeris does not cover the start" do

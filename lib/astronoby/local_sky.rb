@@ -37,6 +37,12 @@ module Astronoby
     # @param altitude [Astronoby::Altitude] the altitude to cross
     # @return [Astronoby::Events::Series] of Astronoby::AltitudeCrossing
     def crossings(target, altitude)
+      unless altitude.is_a?(Altitude)
+        raise ArgumentError,
+          "Expected an Astronoby::Altitude, such as " \
+          "Astronoby::Altitude.true(degrees: -6), got #{altitude.inspect}"
+      end
+
       body, reference = body_and_reference(target)
       calculator = AltitudeCrossingCalculator.new(
         body: body,
@@ -157,7 +163,7 @@ module Astronoby
     private
 
     def body_and_reference(target)
-      case target
+      body, reference = case target
       when Sky::TargetPoint then [target.target.body, target.reference]
       when Sky::Target then [target.body, :center]
       when DeepSkyObject then [target, :center]
@@ -166,6 +172,12 @@ module Astronoby
           "Expected a target of the sky or a deep-sky object, " \
           "got #{target.inspect}"
       end
+      if body == Earth
+        raise ArgumentError, "The observer stands on the Earth, which has " \
+          "no altitude in their sky"
+      end
+
+      [body, reference]
     end
 
     def horizon_body(target)
@@ -237,7 +249,7 @@ module Astronoby
         window: WINDOW_IN_DAYS,
         horizon: HORIZON_IN_DAYS,
         time_of: time_of,
-        last_tt: @sky.ephem.coverage.last,
+        coverage: @sky.ephem.coverage,
         &search
       )
     end

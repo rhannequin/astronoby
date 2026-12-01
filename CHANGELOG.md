@@ -106,6 +106,9 @@ _If you are upgrading: please see [UPGRADING.md]._
 * The `Ephem::OutOfRangeError` that event searches raise gives
   `out_of_range_times` as an Array, like the errors ephem raises from 0.6
   ([#360])
+* `Instant.from_time` leaves the Time it is given in its own UTC offset
+  instead of converting it to UTC in place, and accepts a frozen Time instead
+  of raising `FrozenError` ([#374])
 
 ### Features
 
@@ -310,6 +313,7 @@ will be removed in 0.14.0 ([#350]):
 [#370]: https://github.com/rhannequin/astronoby/pull/370
 [#371]: https://github.com/rhannequin/astronoby/pull/371
 [#372]: https://github.com/rhannequin/astronoby/pull/372
+[#374]: https://github.com/rhannequin/astronoby/pull/374
 
 ## 0.12.0 - 2026-11-24
 
