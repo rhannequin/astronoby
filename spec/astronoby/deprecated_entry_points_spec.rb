@@ -372,6 +372,69 @@ RSpec.describe "Deprecated entry points", :deprecations do
     ).to_stderr
   end
 
+  it "warns on a planet's apsides with the planet's series" do
+    ephem = test_ephem
+    start_time = Time.utc(2025, 1, 1)
+    end_time = Time.utc(2025, 2, 1)
+    apsides = Astronoby::ExtremumCalculator.new(
+      body: Astronoby::Earth,
+      primary_body: Astronoby::Sun,
+      ephem: ephem
+    )
+
+    expect {
+      apsides.periapsis_events_between(start_time, end_time)
+    }.to output(
+      deprecation(
+        "Astronoby::ExtremumCalculator#periapsis_events_between",
+        "sky.earth.perihelia"
+      )
+    ).to_stderr
+    expect {
+      apsides.apoapsis_events_between(start_time, end_time)
+    }.to output(
+      deprecation(
+        "Astronoby::ExtremumCalculator#apoapsis_events_between",
+        "sky.earth.aphelia"
+      )
+    ).to_stderr
+  end
+
+  it "warns on a planet's extrema with the series of their type" do
+    ephem = test_ephem
+    apsides = Astronoby::ExtremumCalculator.new(
+      body: Astronoby::Mars,
+      primary_body: Astronoby::Sun,
+      ephem: ephem
+    )
+    start_jd = Astronoby::Instant.from_time(Time.utc(2025, 1, 1)).tt
+    end_jd = Astronoby::Instant.from_time(Time.utc(2025, 2, 1)).tt
+
+    expect {
+      apsides.find_extrema(start_jd, end_jd, type: :minimum)
+    }.to output(
+      deprecation(
+        "Astronoby::ExtremumCalculator#find_extrema",
+        "sky.mars.perihelia"
+      )
+    ).to_stderr
+  end
+
+  it "warns without a replacement for other pairs of bodies" do
+    ephem = test_ephem
+    apsides = Astronoby::ExtremumCalculator.new(
+      body: Astronoby::Mars,
+      primary_body: Astronoby::Earth,
+      ephem: ephem
+    )
+
+    expect {
+      apsides.periapsis_events_between(Time.utc(2025, 1, 1), Time.utc(2025, 1, 2))
+    }.to output(
+      /ExtremumCalculator#periapsis_events_between is deprecated and will be removed in Astronoby \d+\.\d+\.\d+, with no replacement\n\z/
+    ).to_stderr
+  end
+
   it "warns on an equinox or solstice time" do
     ephem = test_ephem
 

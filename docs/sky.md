@@ -123,7 +123,8 @@ sky
 - `greatest_elongations` for Mercury and Venus, as `Astronoby::GreatestElongation`
 - `eclipses` for the Moon, as `Astronoby::LunarEclipse`
 - `phases` for the Moon, as `Astronoby::MoonPhase`
-- `apogees` and `perigees` for the Moon, as `Astronoby::ExtremumEvent` with the Moon's geometric distance as `value`
+- `apogees` and `perigees` for the Moon, as `Astronoby::ExtremumEvent` with the Moon's geometric distance as `distance`
+- `perihelia` and `aphelia` for the planets, Earth included, as `Astronoby::ExtremumEvent` with the planet's geometric distance from the Sun's centre as `distance`
 
 Other targets raise `Astronoby::UnsupportedEventError`. You can learn more about these events on the [Planetary phenomena page] and the [Lunar eclipses page].
 
@@ -155,9 +156,27 @@ perigee = sky
 perigee.instant.to_time.round
 # => 2025-01-08 00:01:05 UTC
 
-perigee.value.km.round
+perigee.distance.km.round
 # => 370171
 ```
+
+The perihelia and aphelia of a planet are found the same way, from its geometric distance to the centre of the Sun:
+
+```rb
+perihelion = sky
+  .earth
+  .perihelia
+  .from(Astronoby::Instant.from_time(Time.utc(2026, 1, 1)))
+  .first
+
+perihelion.instant.to_time.round
+# => 2026-01-03 17:15:38 UTC
+
+perihelion.distance.km.round
+# => 147099894
+```
+
+The Sun moves around the barycentre of the Solar System by about its own radius, which adds small oscillations to the distance of the outer planets. Near a flat extremum, they can add a perihelion and an aphelion close to each other: Neptune has perihelia in September 2042 and June 2050, with an aphelion in November 2049 between them.
 
 ## Seasons
 

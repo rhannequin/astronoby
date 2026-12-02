@@ -145,6 +145,14 @@ _If you are upgrading: please see [UPGRADING.md]._
 * `sky.moon.apogees` and `sky.moon.perigees` give when the Moon is farthest
   from and closest to Earth, as `Astronoby::ExtremumEvent` objects with the
   geometric distance as value ([#350])
+* `sky.earth.perihelia` and `sky.earth.aphelia`, and the same for every
+  planet, give when the planet is closest to and farthest from the Sun, as
+  `Astronoby::ExtremumEvent` objects with the geometric distance from the
+  Sun's centre as value. They replace `ExtremumCalculator` with the Sun as
+  primary body, whose deprecation warning now names them.
+  `sky.earth.perigees` and `sky.moon.perihelia` raise a message naming the
+  right series
+* `ExtremumEvent#distance` gives the extreme distance of an apsis
 * `local_sky.culminations(target, refraction: false)` gives the upper and
   lower culminations of a target with its altitude, as
   `Astronoby::AltitudeExtreme` objects, and accepts a limb ([#350])
@@ -216,6 +224,8 @@ will be removed in 0.14.0 ([#350]):
 * `Topocentric.build_from_apparent`, which leaves out the aberration from the
   observer's velocity, replaced by `Topocentric.build_from_astrometric` or
   `observed_by` ([#353])
+* `ExtremumEvent#value`, replaced by `ExtremumEvent#distance`, the name of the
+  quantity it holds, as other events name theirs
 
 ### Backward-incompatible changes
 
