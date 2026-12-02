@@ -193,6 +193,16 @@ RSpec.describe Astronoby::LocalSky do
         .to eq([Time.utc(2025, 10, 1, 7, 7, 41)])
     end
 
+    it "accepts a Solar System body class" do
+      sky = Astronoby::Sky.new(test_ephem)
+      local_sky = sky.over(paris)
+
+      settings = local_sky.settings(Astronoby::Sun).on(Date.new(2025, 10, 1))
+
+      expect(settings.map { _1.to_time.round })
+        .to eq([Time.utc(2025, 10, 1, 17, 29, 15)])
+    end
+
     it "finds both events of a short dip below the horizon" do
       sky = Astronoby::Sky.new(test_ephem_inpop_2000_2050)
       local_sky = sky.over(observer_at(64, -99))
@@ -412,9 +422,10 @@ RSpec.describe Astronoby::LocalSky do
     sky = Astronoby::Sky.new(test_ephem)
     local_sky = sky.over(paris)
 
-    expect { local_sky.risings(Astronoby::Mars) }.to raise_error(
+    expect { local_sky.risings("Mars") }.to raise_error(
       ArgumentError,
-      "Expected a target of the sky or a deep-sky object, got Astronoby::Mars"
+      "Expected a target of the sky, a Solar System body class or a " \
+      "deep-sky object, got \"Mars\""
     )
   end
 

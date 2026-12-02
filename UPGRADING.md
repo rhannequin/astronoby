@@ -36,6 +36,7 @@ local_sky = sky.over(observer)
 | `Astronoby::Mars.at(instant, ephem: ephem)` | `sky.mars.at(instant)` |
 | `Astronoby::Mars.new(ephem: ephem, instant: instant)` | `sky.mars.at(instant)` |
 | `Astronoby::Moon.new(ephem: ephem, instant: instant, orientation: orientation)` | `sky.moon.at(instant)` |
+| `body.at(instant, ephem: ephem)`, with `body` a class such as `Astronoby::Mars` | `sky[body].at(instant)` |
 | `vega.at(instant, ephem: ephem)` | `sky[vega].at(instant)` |
 | `Astronoby::Mars.rise_transit_set_events(observer:, ephem:, date:)` | `local_sky.passes(sky.mars).on(date)` |
 | `Astronoby::Mars.rise_transit_set_events(observer:, ephem:, start_time:, end_time:)` | `local_sky.passes(sky.mars).between(start_time, end_time)` |

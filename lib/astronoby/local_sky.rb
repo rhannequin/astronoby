@@ -32,8 +32,8 @@ module Astronoby
     end
 
     # @param target [Astronoby::Sky::Target, Astronoby::Sky::TargetPoint,
-    #   Astronoby::DeepSkyObject] what crosses the altitude, its centre unless
-    #   a limb is given
+    #   Astronoby::DeepSkyObject, Class] what crosses the altitude, its centre
+    #   unless a limb is given
     # @param altitude [Astronoby::Altitude] the altitude to cross
     # @return [Astronoby::Events::Series] of Astronoby::AltitudeCrossing
     def crossings(target, altitude)
@@ -59,8 +59,8 @@ module Astronoby
     # points as it crosses the meridian, with its altitude at each.
     #
     # @param target [Astronoby::Sky::Target, Astronoby::Sky::TargetPoint,
-    #   Astronoby::DeepSkyObject] whose altitude is given, its centre unless a
-    #   limb is given
+    #   Astronoby::DeepSkyObject, Class] whose altitude is given, its centre
+    #   unless a limb is given
     # @param refraction [Boolean] whether the altitude includes atmospheric
     #   refraction, which is held at its value at -1° below that altitude, so
     #   a refracted altitude far below the horizon has no physical meaning
@@ -84,7 +84,8 @@ module Astronoby
     # follow each body's standard horizon: the Sun's and the Moon's upper
     # limb, refraction included.
     #
-    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
+    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject,
+    #   Class]
     # @return [Astronoby::Events::Series] of Astronoby::Pass
     def passes(target)
       calculator, altitude = horizon_search(horizon_body(target))
@@ -104,19 +105,22 @@ module Astronoby
       end
     end
 
-    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
+    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject,
+    #   Class]
     # @return [Astronoby::Events::Series] of Astronoby::Instant
     def risings(target)
       horizon_events(target, :rising)
     end
 
-    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
+    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject,
+    #   Class]
     # @return [Astronoby::Events::Series] of Astronoby::Instant
     def transits(target)
       horizon_events(target, :transit)
     end
 
-    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
+    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject,
+    #   Class]
     # @return [Astronoby::Events::Series] of Astronoby::Instant
     def settings(target)
       horizon_events(target, :setting)
@@ -157,14 +161,16 @@ module Astronoby
     private
 
     def body_and_reference(target)
+      target = @sky[target] if target.is_a?(Class)
+
       case target
       when Sky::TargetPoint then [target.target.body, target.reference]
       when Sky::Target then [target.body, :center]
       when DeepSkyObject then [target, :center]
       else
         raise ArgumentError,
-          "Expected a target of the sky or a deep-sky object, " \
-          "got #{target.inspect}"
+          "Expected a target of the sky, a Solar System body class or a " \
+          "deep-sky object, got #{target.inspect}"
       end
     end
 

@@ -122,7 +122,7 @@ end
 
 ## Targets
 
-Every method accepts a target of the sky (`sky.saturn`, `sky[vega]`) or a deep-sky object directly. `crossings` and `culminations` also accept a point of a Solar System body: `sky.moon.center`, `sky.moon.upper_limb` or `sky.moon.lower_limb`.
+Every method accepts a target of the sky (`sky.saturn`, `sky[vega]`), or directly a Solar System body class (i.e. `Astronoby::Saturn`) or a deep-sky object. `crossings` and `culminations` also accept a point of a Solar System body: `sky.moon.center`, `sky.moon.upper_limb` or `sky.moon.lower_limb`.
 
 [Sky page]: sky.md
 [Observer page]: observer.md
