@@ -196,7 +196,7 @@ _If you are upgrading: please see [UPGRADING.md]._
 
 Each of these prints a warning naming its replacement, once per process, and
 will be removed in 0.14.0 ([#350]), with the `:deprecated` category when
-`Warning[:deprecated]` is on ([#PR]):
+`Warning[:deprecated]` is on ([#384]):
 
 * `ephem:` in `SolarSystemBody.at` and `.new`, `DeepSkyObject#at` and
   `orientation:` in `Moon.at` and `.new`, replaced by `Astronoby::Sky`
@@ -311,6 +311,7 @@ will be removed in 0.14.0 ([#350]), with the `:deprecated` category when
 [#370]: https://github.com/rhannequin/astronoby/pull/370
 [#371]: https://github.com/rhannequin/astronoby/pull/371
 [#372]: https://github.com/rhannequin/astronoby/pull/372
+[#384]: https://github.com/rhannequin/astronoby/pull/384
 
 ## 0.12.0 - 2026-11-24
 
