@@ -151,8 +151,8 @@ _If you are upgrading: please see [UPGRADING.md]._
   Sun's centre as value. They replace `ExtremumCalculator` with the Sun as
   primary body, whose deprecation warning now names them.
   `sky.earth.perigees` and `sky.moon.perihelia` raise a message naming the
-  right series
-* `ExtremumEvent#distance` gives the extreme distance of an apsis
+  right series ([#378])
+* `ExtremumEvent#distance` gives the extreme distance of an apsis ([#378])
 * `local_sky.culminations(target, refraction: false)` gives the upper and
   lower culminations of a target with its altitude, as
   `Astronoby::AltitudeExtreme` objects, and accepts a limb ([#350])
@@ -225,7 +225,7 @@ will be removed in 0.14.0 ([#350]):
   observer's velocity, replaced by `Topocentric.build_from_astrometric` or
   `observed_by` ([#353])
 * `ExtremumEvent#value`, replaced by `ExtremumEvent#distance`, the name of the
-  quantity it holds, as other events name theirs
+  quantity it holds, as other events name theirs ([#378])
 
 ### Backward-incompatible changes
 
@@ -320,6 +320,7 @@ will be removed in 0.14.0 ([#350]):
 [#370]: https://github.com/rhannequin/astronoby/pull/370
 [#371]: https://github.com/rhannequin/astronoby/pull/371
 [#372]: https://github.com/rhannequin/astronoby/pull/372
+[#378]: https://github.com/rhannequin/astronoby/pull/378
 
 ## 0.12.0 - 2026-11-24
 
