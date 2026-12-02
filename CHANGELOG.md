@@ -109,7 +109,7 @@ _If you are upgrading: please see [UPGRADING.md]._
 * `AltitudeCrossingCalculator` and `RiseTransitSetCalculator` raise
   `IncompatibleArgumentsError` for Earth, on which the observer stands. The
   crossing search never returned, and the rise, transit and set times were
-  those of the geocentre, about 90° below the horizon
+  those of the geocentre, about 90° below the horizon ([#382])
 
 ### Features
 
@@ -314,6 +314,7 @@ will be removed in 0.14.0 ([#350]):
 [#370]: https://github.com/rhannequin/astronoby/pull/370
 [#371]: https://github.com/rhannequin/astronoby/pull/371
 [#372]: https://github.com/rhannequin/astronoby/pull/372
+[#382]: https://github.com/rhannequin/astronoby/pull/382
 
 ## 0.12.0 - 2026-11-24
 
