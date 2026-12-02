@@ -195,7 +195,8 @@ _If you are upgrading: please see [UPGRADING.md]._
 ### Deprecations
 
 Each of these prints a warning naming its replacement, once per process, and
-will be removed in 0.14.0 ([#350]):
+will be removed in 0.14.0 ([#350]), with the `:deprecated` category when
+`Warning[:deprecated]` is on ([#PR]):
 
 * `ephem:` in `SolarSystemBody.at` and `.new`, `DeepSkyObject#at` and
   `orientation:` in `Moon.at` and `.new`, replaced by `Astronoby::Sky`
