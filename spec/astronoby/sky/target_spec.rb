@@ -73,6 +73,15 @@ RSpec.describe Astronoby::Sky::Target do
       expect { sky[vega].upper_limb }
         .to raise_error(ArgumentError, "A deep-sky object has no limb")
     end
+
+    it "raises for the limbs of Earth, on which the observer stands" do
+      sky = Astronoby::Sky.new(test_ephem)
+
+      expect { sky.earth.lower_limb }.to raise_error(
+        ArgumentError,
+        "Earth has no limb for an observer standing on it"
+      )
+    end
   end
 
   describe "#oppositions" do

@@ -9,6 +9,22 @@ RSpec.describe Astronoby::RiseTransitSetCalculator do
   # Transit times are compared to the IMCCE as it is not related to the
   # horizon angle, and the USNO does not provide them.
 
+  describe "#initialize" do
+    it "raises for Earth, on which the observer stands" do
+      observer = Astronoby::Observer.new(
+        latitude: Astronoby::Angle.zero,
+        longitude: Astronoby::Angle.zero
+      )
+
+      expect {
+        described_class.new(body: Astronoby::Earth, observer: observer, ephem: nil)
+      }.to raise_error(
+        Astronoby::IncompatibleArgumentsError,
+        "The observer stands on Earth and cannot observe it"
+      )
+    end
+  end
+
   describe "#events_on" do
     it "computes lists of rising, transit and setting times for a given date" do
       ephem = test_ephem

@@ -106,6 +106,10 @@ _If you are upgrading: please see [UPGRADING.md]._
 * The `Ephem::OutOfRangeError` that event searches raise gives
   `out_of_range_times` as an Array, like the errors ephem raises from 0.6
   ([#360])
+* `AltitudeCrossingCalculator` and `RiseTransitSetCalculator` raise
+  `IncompatibleArgumentsError` for Earth, on which the observer stands. The
+  crossing search never returned, and the rise, transit and set times were
+  those of the geocentre, about 90° below the horizon
 
 ### Features
 
