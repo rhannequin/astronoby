@@ -89,7 +89,7 @@ RSpec.describe "Deprecated entry points", :deprecations do
     }.to output(
       deprecation(
         "Astronoby::Mars.rise_transit_set_events",
-        "sky.over(observer).passes(sky.mars)"
+        "sky.over(observer).rise_transit_set(sky.mars)"
       )
     ).to_stderr
   end
@@ -223,13 +223,13 @@ RSpec.describe "Deprecated entry points", :deprecations do
     expect { calculator.event_on(Date.new(2025, 10, 1)) }.to output(
       deprecation(
         "Astronoby::RiseTransitSetCalculator#event_on",
-        "sky.over(observer).passes(target)"
+        "sky.over(observer).rise_transit_set(target)"
       )
     ).to_stderr
     expect { calculator.events_on(Date.new(2025, 10, 1)) }.to output(
       deprecation(
         "Astronoby::RiseTransitSetCalculator#events_on",
-        "sky.over(observer).passes(target)"
+        "sky.over(observer).rise_transit_set(target)"
       )
     ).to_stderr
     expect {
@@ -237,7 +237,7 @@ RSpec.describe "Deprecated entry points", :deprecations do
     }.to output(
       deprecation(
         "Astronoby::RiseTransitSetCalculator#events_between",
-        "sky.over(observer).passes(target)"
+        "sky.over(observer).rise_transit_set(target)"
       )
     ).to_stderr
   end

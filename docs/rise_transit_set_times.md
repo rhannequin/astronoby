@@ -16,6 +16,25 @@ observer = Astronoby::Observer.new(
 local_sky = sky.over(observer)
 ```
 
+## Which one to use
+
+There are three ways to get these times, depending on the question:
+
+- `passes(target)` gives each passage of the body, with the rising before its
+  transit and the setting after it, even across midnight. Use it to observe a
+  body through a night: when Saturn rises in the evening and sets the next
+  morning.
+- `rise_transit_set(target)` gives the risings, transits and settings that
+  happen on a day, each dated by its own instant, like an almanac. Use it to
+  show what a body does on a calendar day.
+- `risings(target)`, `transits(target)` and `settings(target)` give one kind
+  of event. Use them when you only need that one, such as the next sunset.
+
+A pass and a day don't always match. A pass dated on a day can rise the day
+before, a rising on that day can belong to the next pass, and about once a
+month the Moon has a day with no rising, a day with no transit and a day with no
+setting.
+
 ## Passes
 
 `passes` returns each passage of a body across the observer's meridian as an
@@ -63,6 +82,27 @@ pass.setting.to_time.round.localtime(utc_offset)
 # => 2025-05-01 16:14:24 +0300
 ```
 
+## The events of a day
+
+`rise_transit_set` returns `Astronoby::RiseTransitSetCrossing` objects sorted
+by time. Each one has an `instant` and a `kind`, `:rising`, `:transit` or
+`:setting`, with `rising?`, `transit?` and `setting?`, and is dated by its own
+instant rather than by its transit:
+
+```rb
+local_sky
+  .rise_transit_set(sky.moon)
+  .on(Date.new(2025, 12, 6))
+  .map { |crossing| [crossing.kind, crossing.instant.to_time.round] }
+# => [[:setting, 2025-12-06 07:07:06 UTC],
+#     [:rising, 2025-12-06 15:53:27 UTC]]
+```
+
+The Moon does not cross the meridian on that day: it transits at 22:55 UTC on
+the 5th and at 00:01 UTC on the 7th. `passes(sky.moon)` finds no pass dated on
+the 6th, while `rise_transit_set` gives the setting and the rising that happen
+on it.
+
 ## Risings, transits and settings
 
 `risings`, `transits` and `settings` return the instants of one kind of event,
@@ -78,8 +118,8 @@ local_sky
 # => [2025-05-01 05:29:19 UTC]
 ```
 
-Each of them runs its own search. When you need the three, `passes` finds them
-in one search.
+Each of them runs its own search. When you need more than one kind, use
+`rise_transit_set`, which finds the three in one search.
 
 ## Horizon
 

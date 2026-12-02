@@ -152,7 +152,7 @@ module Astronoby
     # @return [Astronoby::RiseTransitSetEvent,
     #   Array<Astronoby::RiseTransitSetEvent>] Rise, transit, and set events for
     #   the given date or time range.
-    # @deprecated Use {Astronoby::LocalSky#passes} instead
+    # @deprecated Use {Astronoby::LocalSky#rise_transit_set} instead
     def self.rise_transit_set_events(
       observer:,
       ephem:,
@@ -164,7 +164,7 @@ module Astronoby
       Deprecation.warn(self, :rise_transit_set_events) do
         [
           "#{name}.rise_transit_set_events",
-          "sky.over(observer).passes(sky.#{sky_name})"
+          "sky.over(observer).rise_transit_set(sky.#{sky_name})"
         ]
       end
       Deprecation.nested do

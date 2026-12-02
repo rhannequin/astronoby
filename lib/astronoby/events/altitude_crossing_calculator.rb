@@ -237,7 +237,15 @@ module Astronoby
         ).map { |culmination| Instant.from_terrestrial_time(culmination.tt) }
       end
 
-      def horizon_events(altitude, first_tt, last_tt, sides, edges: false)
+      def horizon_events(
+        altitude,
+        first_tt,
+        last_tt,
+        sides,
+        edges: false,
+        rising_from_tt: -Float::INFINITY,
+        setting_until_tt: Float::INFINITY
+      )
         ensure_start_covered
         target = altitude.radians
         before_coverage = first_tt < coverage_first
@@ -253,8 +261,12 @@ module Astronoby
           kinds: [AltitudeExtreme::UPPER_CULMINATION]
         )
         events = transits.map do |transit|
-          rising = side_crossing(transit, target, :rising) if sides.include?(:rising)
-          setting = side_crossing(transit, target, :setting) if sides.include?(:setting)
+          if sides.include?(:rising) && transit.tt >= rising_from_tt
+            rising = side_crossing(transit, target, :rising)
+          end
+          if sides.include?(:setting) && transit.tt <= setting_until_tt
+            setting = side_crossing(transit, target, :setting)
+          end
           [rising&.tt, transit.tt, setting&.tt]
         end
 

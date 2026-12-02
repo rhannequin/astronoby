@@ -154,6 +154,11 @@ _If you are upgrading: please see [UPGRADING.md]._
   `AltitudeCrossingCalculator#crossings_between` accept instants as well as
   times ([#347]), and so do `ConjunctionOppositionCalculator`,
   `GreatestElongationCalculator` and `LunarEclipseCalculator` ([#349])
+* `local_sky.rise_transit_set(target)` gives the risings, transits and
+  settings of a target in one search, as `Astronoby::RiseTransitSetCrossing`
+  objects with an `instant` and a `kind`, each dated by its own instant. A
+  day's three events take about two thirds of the time of `risings`,
+  `transits` and `settings` searched apart
 
 ### Improvements
 
