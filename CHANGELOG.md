@@ -106,6 +106,23 @@ _If you are upgrading: please see [UPGRADING.md]._
 * The `Ephem::OutOfRangeError` that event searches raise gives
   `out_of_range_times` as an Array, like the errors ephem raises from 0.6
   ([#360])
+* With the cache enabled, geometric positions and the positions of
+  `RiseTransitSetCalculator` are cached per ephemeris. They were shared by
+  every ephemeris at the same instant, so a second kernel loaded in the same
+  process returned the first one's positions, up to 22 km apart for Mars
+  between DE440s and INPOP19a, and a kernel that did not cover the instant
+  returned another kernel's position instead of raising
+  `Ephem::OutOfRangeError`
+* With the cache enabled, a geometric position read from the cache carries
+  the instant it was asked for, not the instant of the call that filled the
+  cache. Two frames asked for at the same instant could otherwise be refused
+  by `#separation` as being at different instants
+* The cache of `RiseTransitSetCalculator` follows the `:rise_transit_set`
+  precision, which had no effect, and its default is now 9 instead of 5, the
+  precision it was actually used with. It keys deep-sky objects on the object
+  instead of its `to_s`, a memory address that could be reused by another
+  object after garbage collection, and computes positions at the rounded
+  instant whether the cache is enabled or not
 
 ### Features
 
