@@ -158,7 +158,7 @@ _If you are upgrading: please see [UPGRADING.md]._
   settings of a target in one search, as `Astronoby::RiseTransitSetCrossing`
   objects with an `instant` and a `kind`, each dated by its own instant. A
   day's three events take about two thirds of the time of `risings`,
-  `transits` and `settings` searched apart
+  `transits` and `settings` searched apart ([#379])
 
 ### Improvements
 
@@ -315,6 +315,7 @@ will be removed in 0.14.0 ([#350]):
 [#370]: https://github.com/rhannequin/astronoby/pull/370
 [#371]: https://github.com/rhannequin/astronoby/pull/371
 [#372]: https://github.com/rhannequin/astronoby/pull/372
+[#379]: https://github.com/rhannequin/astronoby/pull/379
 
 ## 0.12.0 - 2026-11-24
 
