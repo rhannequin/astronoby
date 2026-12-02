@@ -9,6 +9,7 @@ module Astronoby
       MONTH_IN_DAYS = 31
       HORIZON_IN_DAYS = 100 * YEAR_IN_DAYS
       EXTREMUM_PADDING_IN_DAYS = 20
+      APSIS_PADDING_IN_DAYS = 2
       # @return [Class, Astronoby::DeepSkyObject] the body class, or the
       #   deep-sky object
       attr_reader :body
@@ -108,10 +109,19 @@ module Astronoby
       #   Moon
       def apogees
         moon_only!("apogees")
-        series(window: YEAR_IN_DAYS) do |start_instant, end_instant|
+        series(
+          window: YEAR_IN_DAYS,
+          first_window: MONTH_IN_DAYS
+        ) do |start_instant, end_instant|
           Deprecation.nested do
             apsis_calculator
-              .apoapsis_events_between(*padded(start_instant, end_instant))
+              .apoapsis_events_between(
+                *padded(
+                  start_instant,
+                  end_instant,
+                  padding: APSIS_PADDING_IN_DAYS
+                )
+              )
           end
         end
       end
@@ -124,10 +134,19 @@ module Astronoby
       #   Moon
       def perigees
         moon_only!("perigees")
-        series(window: YEAR_IN_DAYS) do |start_instant, end_instant|
+        series(
+          window: YEAR_IN_DAYS,
+          first_window: MONTH_IN_DAYS
+        ) do |start_instant, end_instant|
           Deprecation.nested do
             apsis_calculator
-              .periapsis_events_between(*padded(start_instant, end_instant))
+              .periapsis_events_between(
+                *padded(
+                  start_instant,
+                  end_instant,
+                  padding: APSIS_PADDING_IN_DAYS
+                )
+              )
           end
         end
       end
@@ -194,27 +213,32 @@ module Astronoby
         )
       end
 
-      def padded(start_instant, end_instant)
+      def padded(
+        start_instant,
+        end_instant,
+        padding: EXTREMUM_PADDING_IN_DAYS
+      )
         first, last = @sky.ephem.coverage
         [
           Instant.from_terrestrial_time(
             [
-              start_instant.tt - EXTREMUM_PADDING_IN_DAYS,
+              start_instant.tt - padding,
               first + GreatestElongationCalculator::RATE_STEP_IN_DAYS
             ].max
           ),
           Instant.from_terrestrial_time(
             [
-              end_instant.tt + EXTREMUM_PADDING_IN_DAYS,
+              end_instant.tt + padding,
               last - GreatestElongationCalculator::RATE_STEP_IN_DAYS
             ].min
           )
         ]
       end
 
-      def series(window:, &search)
+      def series(window:, first_window: window, &search)
         Events::Series.new(
           window: window,
+          first_window: first_window,
           horizon: HORIZON_IN_DAYS,
           time_of: :instant.to_proc,
           last_tt: @sky.ephem.coverage.last,
