@@ -14,15 +14,26 @@ module Astronoby
         @search = search
       end
 
-      # @param start_time [Astronoby::Instant, Time] start of the range
-      # @param end_time [Astronoby::Instant, Time] end of the range, included
+      # A date stands for its whole civil day: a start date for its midnight,
+      # an end date up to the next midnight.
+      #
+      # @param start_time [Astronoby::Instant, Time, Date] start of the range
+      # @param end_time [Astronoby::Instant, Time, Date] end of the range,
+      #   included
+      # @param utc_offset [String, Integer] UTC offset of the civil days given
+      #   as dates, e.g. "+02:00"
       # @return [Array] the events in the range, sorted by time
-      def between(start_time, end_time)
-        events_in(
-          Instant.from(start_time),
-          Instant.from(end_time),
-          include_end: true
-        )
+      def between(start_time, end_time, utc_offset: 0)
+        start_instant = instant_from(start_time, utc_offset)
+        if civil_day?(end_time)
+          events_in(
+            start_instant,
+            midnight(end_time.next_day, utc_offset),
+            include_end: false
+          )
+        else
+          events_in(start_instant, Instant.from(end_time), include_end: true)
+        end
       end
 
       # @param date [Date] the civil day
@@ -31,24 +42,22 @@ module Astronoby
       # @return [Array] the events from midnight to the next midnight, sorted
       #   by time
       def on(date, utc_offset: 0)
-        following = date.next_day
-        events_in(
-          midnight(date, utc_offset),
-          midnight(following, utc_offset),
-          include_end: false
-        )
+        between(date, date, utc_offset: utc_offset)
       end
 
       # Searches one window at a time, as the events are asked for. Stops at
       # the end of the ephemeris or after the horizon: a year for a local sky,
       # a hundred years for the events seen from the centre of the Earth.
       #
-      # @param start_time [Astronoby::Instant, Time] start of the search
+      # @param start_time [Astronoby::Instant, Time, Date] start of the
+      #   search, midnight for a date
+      # @param utc_offset [String, Integer] UTC offset of the midnight of a
+      #   date, e.g. "+02:00"
       # @return [Enumerator::Lazy] the events from that time on
       # @raise [::Ephem::OutOfRangeError] if the ephemeris does not cover the
       #   start of the search
-      def from(start_time)
-        start_tt = Instant.from(start_time).tt
+      def from(start_time, utc_offset: 0)
+        start_tt = instant_from(start_time, utc_offset).tt
         limit = start_tt + @horizon
         if @last_tt
           if start_tt > @last_tt
@@ -97,6 +106,14 @@ module Astronoby
           end
           .sort_by(&:first)
           .map(&:last)
+      end
+
+      def instant_from(time, utc_offset)
+        civil_day?(time) ? midnight(time, utc_offset) : Instant.from(time)
+      end
+
+      def civil_day?(time)
+        time.is_a?(Date) && !time.is_a?(DateTime)
       end
 
       def midnight(date, utc_offset)
