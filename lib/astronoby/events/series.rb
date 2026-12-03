@@ -47,7 +47,11 @@ module Astronoby
             include_end: false
           )
         else
-          events_in(start_instant, Instant.from(end_time), include_end: true)
+          events_in(
+            start_instant,
+            instant_from(end_time, utc_offset),
+            include_end: true
+          )
         end
       end
 
@@ -158,7 +162,17 @@ module Astronoby
       end
 
       def instant_from(time, utc_offset)
-        civil_day?(time) ? midnight(time, utc_offset) : Instant.from(time)
+        case time
+        when Instant, Time then Instant.from(time)
+        else
+          unless civil_day?(time)
+            raise UnsupportedFormatError,
+              "Expected an Astronoby::Instant, a Time or a Date, " \
+              "got #{time.inspect}"
+          end
+
+          midnight(time, utc_offset)
+        end
       end
 
       def civil_day?(time)
