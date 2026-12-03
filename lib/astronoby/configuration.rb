@@ -6,7 +6,7 @@ module Astronoby
       geometric: 9,        # 8.64e-5 seconds
       nutation: 2,         # 864 seconds
       precession: 2,       # 864 seconds
-      rise_transit_set: 5  # 0.1 seconds
+      rise_transit_set: 9  # 8.64e-5 seconds
     }.freeze
 
     attr_accessor :cache_enabled
