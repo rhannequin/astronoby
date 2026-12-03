@@ -13,6 +13,14 @@ RSpec.describe Astronoby::Seasons do
       expect(year.to_a).to eq([])
     end
 
+    it "returns no season for a year the ephemeris does not cover" do
+      sky = Astronoby::Sky.new(test_ephem)
+
+      year = sky.seasons.in(2030)
+
+      expect(year.to_a).to eq([])
+    end
+
     it "returns the equinoxes and solstices of the year" do
       sky = Astronoby::Sky.new(test_ephem)
 
@@ -62,6 +70,13 @@ RSpec.describe Astronoby::Seasons do
   end
 
   describe "#between" do
+    it "raises for a range the ephemeris does not cover" do
+      sky = Astronoby::Sky.new(test_ephem)
+
+      expect { sky.seasons.between(Time.utc(2030, 1, 1), Time.utc(2031, 1, 1)) }
+        .to raise_error(::Ephem::OutOfRangeError, /ends before 2030-01-01/)
+    end
+
     it "returns the equinoxes and solstices in the range" do
       sky = Astronoby::Sky.new(test_ephem)
 

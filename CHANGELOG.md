@@ -140,6 +140,13 @@ _If you are upgrading: please see [UPGRADING.md]._
   `IncompatibleArgumentsError` for Earth, on which the observer stands. The
   crossing search never returned, and the rise, transit and set times were
   those of the geocentre, about 90° below the horizon ([#382])
+* `between` and `on` of event series raise `Ephem::OutOfRangeError` naming
+  the dates when the ephemeris covers no part of the range, and search only
+  the part it covers otherwise. Moon phases, eclipses, seasons and risings
+  returned an empty list for a range outside the ephemeris, while
+  oppositions and twilights raised, and twilights raised for a range only
+  partly covered. `sky.seasons.in(year)` still gives `nil` for the seasons
+  outside the ephemeris ([#386])
 
 ### Features
 
@@ -369,6 +376,7 @@ category when `Warning[:deprecated]` is on ([#384]):
 [#379]: https://github.com/rhannequin/astronoby/pull/379
 [#382]: https://github.com/rhannequin/astronoby/pull/382
 [#384]: https://github.com/rhannequin/astronoby/pull/384
+[#386]: https://github.com/rhannequin/astronoby/pull/386
 
 ## 0.12.0 - 2026-11-24
 

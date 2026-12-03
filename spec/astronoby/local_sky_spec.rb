@@ -467,6 +467,20 @@ RSpec.describe Astronoby::LocalSky do
       end
     end
 
+    it "raises for a range or a day the ephemeris does not cover" do
+      sky = Astronoby::Sky.new(test_ephem)
+      local_sky = sky.over(paris)
+
+      [:risings, :settings, :transits, :passes, :rise_transit_set].each do |series|
+        expect { local_sky.public_send(series, sky.sun).between(Time.utc(2030, 1, 1), Time.utc(2030, 1, 3)) }
+          .to raise_error(::Ephem::OutOfRangeError)
+        expect { local_sky.public_send(series, sky.sun).on(Date.new(2030, 1, 1)) }
+          .to raise_error(::Ephem::OutOfRangeError)
+      end
+      expect { local_sky.twilights.between(Time.utc(2030, 1, 1), Time.utc(2030, 1, 3)) }
+        .to raise_error(::Ephem::OutOfRangeError, /ends before 2030-01-01/)
+    end
+
     it "raises when the ephemeris starts after the search" do
       sky = Astronoby::Sky.new(test_ephem)
       local_sky = sky.over(paris)
