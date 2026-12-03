@@ -20,6 +20,57 @@ RSpec.describe Astronoby::Events::Series do
 
       expect(found).to eq([events[1], events[0]])
     end
+
+    it "covers whole civil days when given dates" do
+      events = [
+        instant_at(Time.utc(2025, 9, 30, 21, 59)),
+        instant_at(Time.utc(2025, 9, 30, 22)),
+        instant_at(Time.utc(2025, 10, 2, 21, 59)),
+        instant_at(Time.utc(2025, 10, 2, 22))
+      ]
+      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) do
+        events
+      end
+
+      found = series.between(
+        Date.new(2025, 10, 1),
+        Date.new(2025, 10, 2),
+        utc_offset: "+02:00"
+      )
+
+      expect(found).to eq(events[1..2])
+    end
+
+    it "starts at midnight of a start date and includes an end time" do
+      events = [
+        instant_at(Time.utc(2025, 9, 30, 23, 59)),
+        instant_at(Time.utc(2025, 10, 1)),
+        instant_at(Time.utc(2025, 10, 1, 12))
+      ]
+      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) do
+        events
+      end
+
+      found = series.between(Date.new(2025, 10, 1), Time.utc(2025, 10, 1, 12))
+
+      expect(found).to eq(events[1..2])
+    end
+
+    it "includes a start time and ends at the next midnight of an end date" do
+      events = [
+        instant_at(Time.utc(2025, 10, 1, 11, 59)),
+        instant_at(Time.utc(2025, 10, 1, 12)),
+        instant_at(Time.utc(2025, 10, 1, 23, 59)),
+        instant_at(Time.utc(2025, 10, 2))
+      ]
+      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) do
+        events
+      end
+
+      found = series.between(Time.utc(2025, 10, 1, 12), Date.new(2025, 10, 1))
+
+      expect(found).to eq(events[1..2])
+    end
   end
 
   describe "#on" do
@@ -53,6 +104,18 @@ RSpec.describe Astronoby::Events::Series do
 
       expect(found.map(&:tt)).to eq([start.tt + 0.5, start.tt + 1.5])
       expect(windows.size).to eq(2)
+    end
+
+    it "starts at midnight of a date in the given offset" do
+      starts = []
+      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) do |start, _|
+        starts << start
+        []
+      end
+
+      series.from(Date.new(2025, 10, 1), utc_offset: "+02:00").first
+
+      expect(starts.first).to eq(instant_at(Time.utc(2025, 9, 30, 22)))
     end
 
     it "doubles a shorter first window up to the window" do

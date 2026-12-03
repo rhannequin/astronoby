@@ -16,8 +16,16 @@ local_sky = sky.over(observer)
 Each method of the local sky returns an `Astronoby::Events::Series`, which searches nothing until it is read with one of these:
 
 - `on(date, utc_offset: 0)` returns the events of a civil day, from midnight to the next midnight in the given offset.
-- `between(start, finish)` returns the events between two instants (or `Time` objects), both ends included.
-- `from(start)` returns a lazy enumerator that searches one day at a time, as events are asked for.
+- `between(start, finish, utc_offset: 0)` returns the events between two instants (or `Time` objects), both ends included. A `Date` stands for its whole civil day: a start date for its midnight, an end date up to the next midnight.
+- `from(start, utc_offset: 0)` returns a lazy enumerator that searches one day at a time, as events are asked for, from an instant, a `Time`, or the midnight of a `Date`.
+
+```rb
+local_sky
+  .risings(sky.sun)
+  .between(Date.new(2025, 10, 1), Date.new(2025, 10, 3), utc_offset: "+02:00")
+  .size
+# => 3
+```
 
 ```rb
 local_sky
