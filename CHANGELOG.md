@@ -116,6 +116,10 @@ _If you are upgrading: please see [UPGRADING.md]._
 * Fix the third-order phase coefficient of Mercury's magnitude, 3.3644e-5
   instead of 3.3634e-5, which made Mercury too bright by 0.01 at a phase
   angle of 100° and 0.03 at 145°. It now matches IMCCE ([#373])
+* `Instant.from_time` and `Coordinates::Equatorial#compute_hour_angle`, and
+  so `#to_horizontal`, leave the Time they are given in its own UTC offset
+  instead of converting it to UTC in place, and accept a frozen Time instead
+  of raising `FrozenError` ([#374])
 * With the cache enabled, geometric positions and the positions of
   `RiseTransitSetCalculator` are cached per ephemeris. They were shared by
   every ephemeris at the same instant, so a second kernel loaded in the same
@@ -356,6 +360,7 @@ category when `Warning[:deprecated]` is on ([#384]):
 [#371]: https://github.com/rhannequin/astronoby/pull/371
 [#372]: https://github.com/rhannequin/astronoby/pull/372
 [#373]: https://github.com/rhannequin/astronoby/pull/373
+[#374]: https://github.com/rhannequin/astronoby/pull/374
 [#377]: https://github.com/rhannequin/astronoby/pull/377
 [#378]: https://github.com/rhannequin/astronoby/pull/378
 [#379]: https://github.com/rhannequin/astronoby/pull/379

@@ -57,6 +57,14 @@ RSpec.describe Astronoby::LocalSky do
       # Skyfield: 2025-10-01T16:03:58.78Z, 2025-10-01T22:41:08.38Z
     end
 
+    it "raises for an angle instead of an altitude" do
+      sky = Astronoby::Sky.new(test_ephem)
+      local_sky = sky.over(paris)
+
+      expect { local_sky.crossings(sky.sun, Astronoby::Angle.from_degrees(-6)) }
+        .to raise_error(ArgumentError, /Expected an Astronoby::Altitude/)
+    end
+
     it "finds nothing for an altitude a fixed star never reaches" do
       sky = Astronoby::Sky.new(test_ephem)
       local_sky = sky.over(paris)
@@ -181,6 +189,21 @@ RSpec.describe Astronoby::LocalSky do
         .to eq([Time.utc(2025, 10, 1, 11, 40, 15)])
       expect(settings.map { _1.to_time.round })
         .to eq([Time.utc(2025, 10, 1, 17, 29, 15)])
+    end
+
+    it "include the event a search starts from" do
+      sky = Astronoby::Sky.new(test_ephem)
+      local_sky = sky.over(paris)
+      starts = (1..7).map { Astronoby::Instant.from_time(Time.utc(2025, 3, _1)) }
+
+      starts.product([:risings, :transits, :settings], [sky.sun, sky.moon])
+        .each do |start, series, target|
+          event = local_sky.public_send(series, target).from(start).first
+
+          again = local_sky.public_send(series, target).from(event).first
+
+          expect((again.tt - event.tt).abs * 86400).to be < 0.01
+        end
     end
 
     it "accepts a deep-sky object" do
@@ -546,10 +569,14 @@ RSpec.describe Astronoby::LocalSky do
     sky = Astronoby::Sky.new(test_ephem)
     local_sky = sky.over(paris)
 
-    expect { local_sky.passes(sky.earth) }.to raise_error(
-      Astronoby::UnsupportedEventError,
-      "The observer stands on Earth and cannot observe it"
-    )
+    message = "The observer stands on Earth and cannot observe it"
+
+    expect { local_sky.passes(sky.earth) }
+      .to raise_error(Astronoby::UnsupportedEventError, message)
+    expect { local_sky.crossings(sky.earth, Astronoby::Altitude.true(degrees: 0)) }
+      .to raise_error(Astronoby::UnsupportedEventError, message)
+    expect { local_sky.culminations(sky.earth) }
+      .to raise_error(Astronoby::UnsupportedEventError, message)
   end
 
   it "raises for Earth when searching the events of a day" do

@@ -39,7 +39,15 @@ module Astronoby
     # @return [Astronoby::Events::Series] of Astronoby::AltitudeCrossing
     # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
     #   observer stands
+    # @raise [ArgumentError] if altitude is not an Astronoby::Altitude, or the
+    #   target cannot be observed
     def crossings(target, altitude)
+      unless altitude.is_a?(Altitude)
+        raise ArgumentError,
+          "Expected an Astronoby::Altitude, such as " \
+          "Astronoby::Altitude.true(degrees: -6), got #{altitude.inspect}"
+      end
+
       body, reference = body_and_reference(target)
       calculator = AltitudeCrossingCalculator.new(
         body: body,
@@ -70,6 +78,7 @@ module Astronoby
     # @return [Astronoby::Events::Series] of Astronoby::AltitudeExtreme
     # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
     #   observer stands
+    # @raise [ArgumentError] if the target cannot be observed
     def culminations(target, refraction: false)
       body, reference = body_and_reference(target)
       calculator = AltitudeCrossingCalculator.new(
@@ -95,6 +104,7 @@ module Astronoby
     # @return [Astronoby::Events::Series] of Astronoby::Pass
     # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
     #   observer stands
+    # @raise [ArgumentError] if the target is a limb or cannot be observed
     def passes(target)
       calculator, altitude = horizon_search(horizon_body(target))
 
@@ -123,6 +133,7 @@ module Astronoby
     # @return [Astronoby::Events::Series] of Astronoby::RiseTransitSetCrossing
     # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
     #   observer stands
+    # @raise [ArgumentError] if the target is a limb or cannot be observed
     def rise_transit_set(target)
       body = horizon_body(target)
       calculator, altitude = horizon_search(body)
@@ -160,6 +171,7 @@ module Astronoby
     # @return [Astronoby::Events::Series] of Astronoby::Instant
     # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
     #   observer stands
+    # @raise [ArgumentError] if the target is a limb or cannot be observed
     def risings(target)
       horizon_events(target, :rising)
     end
@@ -169,6 +181,7 @@ module Astronoby
     # @return [Astronoby::Events::Series] of Astronoby::Instant
     # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
     #   observer stands
+    # @raise [ArgumentError] if the target is a limb or cannot be observed
     def transits(target)
       horizon_events(target, :transit)
     end
@@ -178,6 +191,7 @@ module Astronoby
     # @return [Astronoby::Events::Series] of Astronoby::Instant
     # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
     #   observer stands
+    # @raise [ArgumentError] if the target is a limb or cannot be observed
     def settings(target)
       horizon_events(target, :setting)
     end
@@ -306,7 +320,7 @@ module Astronoby
         window: WINDOW_IN_DAYS,
         horizon: HORIZON_IN_DAYS,
         time_of: time_of,
-        last_tt: @sky.ephem.coverage.last,
+        coverage: @sky.ephem.coverage,
         &search
       )
     end

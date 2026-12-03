@@ -65,8 +65,15 @@ module Astronoby
       #
       # @param time [Astronoby::Instant, Time] an instant or a Time object
       # @return [Astronoby::Instant] the instant
+      # @raise [Astronoby::UnsupportedFormatError] if time is neither
       def from(time)
-        time.is_a?(Instant) ? time : from_time(time)
+        case time
+        when Instant then time
+        when Time then from_time(time)
+        else
+          raise UnsupportedFormatError,
+            "Expected an Astronoby::Instant or a Time, got #{time.inspect}"
+        end
       end
 
       # Creates a new Instant from a Terrestrial Time value
@@ -84,7 +91,7 @@ module Astronoby
       # @param time [Time] a Time object to convert
       # @return [Astronoby::Instant] a new Instant object
       def from_time(time)
-        from_utc_julian_date(time.utc.to_datetime.ajd)
+        from_utc_julian_date(time.getutc.to_datetime.ajd)
       end
 
       # Creates a new Instant from a Julian Date in UTC

@@ -37,7 +37,7 @@ module Astronoby
         window: WINDOW_IN_DAYS,
         horizon: HORIZON_IN_DAYS,
         time_of: :instant.to_proc,
-        last_tt: ephem.coverage.last
+        coverage: ephem.coverage
       ) do |start_instant, end_instant|
         SeasonCalculator
           .new(ephem: ephem)

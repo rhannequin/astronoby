@@ -249,7 +249,8 @@ RSpec.describe Astronoby::Sky::Target do
       sky.moon.apogees.from(start).first
       sky.moon.perigees.from(start).first
 
-      expect(searched_days).to all(be_within(1e-6).of(35))
+      padding = 1.0 / Astronoby::Constants::SECONDS_PER_DAY
+      expect(searched_days).to all(be_within(1e-6).of(35 + padding))
       expect(searched_days.size).to eq(2)
     end
 
