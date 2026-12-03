@@ -136,6 +136,10 @@ The instant when a superior planet's apparent ecliptic longitude is 180° from t
 
 The apparent shift in position of a nearby object when viewed from different locations. Important for calculating distances to nearby stars.
 
+### **Perihelion and Aphelion**
+
+The points of a planet's orbit closest to and farthest from the Sun. Astronoby finds them where the planet's distance from the Sun's centre stops shrinking or growing, with `sky.earth.perihelia` and `sky.earth.aphelia`, and the same for every planet.
+
 ### **Phase Angle**
 
 The angle between the Sun, a celestial object, and Earth. For planets, this determines how much of the disk is illuminated.
@@ -256,7 +260,7 @@ The standard Earth-fixed reference system, also known as ECEF (Earth-Centered Ea
 
 ### **Local Sky**
 
-The sky seen by one observer, `Astronoby::LocalSky`, returned by `sky.over(observer)`. It gives the events that depend on where the observer stands: passes, risings, transits, settings, altitude crossings, culminations and twilights.
+The sky seen by one observer, `Astronoby::LocalSky`, returned by `sky.over(observer)`. It gives the events that depend on where the observer stands: passes, risings, transits and settings, apart or in one search with `rise_transit_set`, altitude crossings, culminations and twilights.
 
 ### **Pass**
 
