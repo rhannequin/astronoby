@@ -240,8 +240,8 @@ RSpec.describe Astronoby::ExtremumCalculator do
       )
 
       if periapsis_events.any? && apoapsis_events.any?
-        periapsis_distance = periapsis_events.first.value
-        apoapsis_distance = apoapsis_events.first.value
+        periapsis_distance = periapsis_events.first.distance
+        apoapsis_distance = apoapsis_events.first.distance
         expect(periapsis_distance).to be < apoapsis_distance,
           "Periapsis distance should be less than apoapsis distance"
       end
@@ -276,7 +276,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
         expect(matching_event).not_to be_nil,
           "Expected Mercury aphelion at #{expected[:time]} not found"
         if matching_event
-          actual_distance_km = matching_event.value.km
+          actual_distance_km = matching_event.distance.km
           expect(actual_distance_km).to be_within(1).of(expected[:distance_km])
         end
       end
@@ -309,7 +309,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
         expect(matching_event).not_to be_nil,
           "Expected Mercury perihelion at #{expected[:time]} not found"
         if matching_event
-          actual_distance_km = matching_event.value.km
+          actual_distance_km = matching_event.distance.km
           expect(actual_distance_km).to be_within(1).of(expected[:distance_km])
         end
       end
@@ -340,7 +340,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
         end
         expect(matching_event).not_to be_nil
         if matching_event
-          actual_distance_km = matching_event.value.km
+          actual_distance_km = matching_event.distance.km
           expect(actual_distance_km).to be_within(1).of(expected[:distance_km])
         end
       end
@@ -370,7 +370,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
         end
         expect(matching_event).not_to be_nil
         if matching_event
-          actual_distance_km = matching_event.value.km
+          actual_distance_km = matching_event.distance.km
           expect(actual_distance_km).to be_within(1).of(expected[:distance_km])
         end
       end
@@ -401,7 +401,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
         end
         expect(matching_event).not_to be_nil
         if matching_event
-          actual_distance_km = matching_event.value.km
+          actual_distance_km = matching_event.distance.km
           expect(actual_distance_km).to be_within(1).of(expected[:distance_km])
         end
       end
@@ -430,7 +430,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
         end
         expect(matching_event).not_to be_nil
         if matching_event
-          actual_distance_km = matching_event.value.km
+          actual_distance_km = matching_event.distance.km
           expect(actual_distance_km).to be_within(1).of(expected[:distance_km])
         end
       end
@@ -461,7 +461,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
         end
         expect(matching_event).not_to be_nil
         if matching_event
-          actual_distance_km = matching_event.value.km
+          actual_distance_km = matching_event.distance.km
           expect(actual_distance_km).to be_within(1).of(expected[:distance_km])
         end
       end
@@ -526,7 +526,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
         end
         expect(matching_event).not_to be_nil
         if matching_event
-          actual_distance_km = matching_event.value.km
+          actual_distance_km = matching_event.distance.km
           expect(actual_distance_km).to be_within(1).of(expected[:distance_km])
         end
       end
@@ -555,7 +555,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
         end
         expect(matching_event).not_to be_nil
         if matching_event
-          actual_distance_km = matching_event.value.km
+          actual_distance_km = matching_event.distance.km
           expect(actual_distance_km).to be_within(1).of(expected[:distance_km])
         end
       end
@@ -603,7 +603,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
         end
         expect(matching_event).not_to be_nil
         if matching_event
-          actual_distance_km = matching_event.value.km
+          actual_distance_km = matching_event.distance.km
           expect(actual_distance_km).to be_within(1).of(expected[:distance_km])
         end
       end
@@ -632,7 +632,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
         end
         expect(matching_event).not_to be_nil
         if matching_event
-          actual_distance_km = matching_event.value.km
+          actual_distance_km = matching_event.distance.km
           expect(actual_distance_km).to be_within(1).of(expected[:distance_km])
         end
       end
@@ -680,7 +680,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
         end
         expect(matching_event).not_to be_nil
         if matching_event
-          actual_distance_km = matching_event.value.km
+          actual_distance_km = matching_event.distance.km
           expect(actual_distance_km).to be_within(1).of(expected[:distance_km])
         end
       end
@@ -709,7 +709,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
         end
         expect(matching_event).not_to be_nil
         if matching_event
-          actual_distance_km = matching_event.value.km
+          actual_distance_km = matching_event.distance.km
           expect(actual_distance_km).to be_within(1).of(expected[:distance_km])
         end
       end
@@ -805,7 +805,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
           event_time = event.instant.to_time
           expect(event_time).to be >= start_time
           expect(event_time).to be < end_time
-          expect(event.value).to be_positive
+          expect(event.distance).to be_positive
         end
 
         times = events.map { |e| e.instant.to_time }
@@ -975,7 +975,7 @@ RSpec.describe Astronoby::ExtremumCalculator do
         "Expected event at #{expected[:time]} not found in #{period_name}"
 
       if matching_event
-        actual_distance_km = matching_event.value.km
+        actual_distance_km = matching_event.distance.km
         expect(actual_distance_km).to be_within(1).of(expected[:distance_km]),
           "Distance mismatch in #{period_name} for event at #{expected[:time]}"
       end
