@@ -55,7 +55,8 @@ local_sky = sky.over(observer)
 | `ConjunctionOppositionCalculator#conjunction_events_between`, `#opposition_events_between` | `sky.mars.conjunctions`, `sky.mars.oppositions` |
 | `GreatestElongationCalculator#greatest_elongation_events_between` | `sky.venus.greatest_elongations` |
 | `LunarEclipseCalculator#events_between` | `sky.moon.eclipses` |
-| `ExtremumCalculator#apoapsis_events_between`, `#periapsis_events_between`, `#find_extrema` | `sky.moon.apogees`, `sky.moon.perigees` |
+| `ExtremumCalculator#apoapsis_events_between`, `#periapsis_events_between`, `#find_extrema` | `sky.moon.apogees`, `sky.moon.perigees` for the Moon around Earth, `sky.earth.aphelia`, `sky.earth.perihelia` for a planet around the Sun. Other pairs of bodies have no replacement |
+| `ExtremumEvent#value` | `ExtremumEvent#distance` |
 | `Astronoby::Sun.june_solstice(year, ephem: ephem)` | `sky.seasons.in(year).june_solstice` |
 | `Astronoby::EquinoxSolstice.june_solstice(year, ephem)` | `sky.seasons.in(year).june_solstice` |
 | `Astronoby::EquinoxSolstice.new(year, event, ephem).time` | `sky.seasons.in(year)` |

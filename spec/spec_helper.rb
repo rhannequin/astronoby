@@ -25,7 +25,7 @@ RSpec.configure do |config|
     if example.metadata[:deprecations]
       Astronoby::Deprecation.reset
     else
-      allow(Astronoby::Deprecation).to receive(:warn) do |*, uplevel: 1|
+      allow(Astronoby::Deprecation).to receive(:warn) do |*, uplevel: 1, **|
         next if Thread.current[Astronoby::Deprecation::NESTED_KEY]
 
         call_site = caller_locations

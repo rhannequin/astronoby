@@ -106,6 +106,23 @@ _If you are upgrading: please see [UPGRADING.md]._
 * The `Ephem::OutOfRangeError` that event searches raise gives
   `out_of_range_times` as an Array, like the errors ephem raises from 0.6
   ([#360])
+* With the cache enabled, geometric positions and the positions of
+  `RiseTransitSetCalculator` are cached per ephemeris. They were shared by
+  every ephemeris at the same instant, so a second kernel loaded in the same
+  process returned the first one's positions, up to 22 km apart for Mars
+  between DE440s and INPOP19a, and a kernel that did not cover the instant
+  returned another kernel's position instead of raising
+  `Ephem::OutOfRangeError` ([#377])
+* With the cache enabled, a geometric position read from the cache carries
+  the instant it was asked for, not the instant of the call that filled the
+  cache. Two frames asked for at the same instant could otherwise be refused
+  by `#separation` as being at different instants ([#377])
+* The cache of `RiseTransitSetCalculator` follows the `:rise_transit_set`
+  precision, which had no effect, and its default is now 9 instead of 5, the
+  precision it was actually used with. It keys deep-sky objects on the object
+  instead of its `to_s`, a memory address that could be reused by another
+  object after garbage collection, and computes positions at the rounded
+  instant whether the cache is enabled or not ([#377])
 
 ### Features
 
@@ -145,6 +162,14 @@ _If you are upgrading: please see [UPGRADING.md]._
 * `sky.moon.apogees` and `sky.moon.perigees` give when the Moon is farthest
   from and closest to Earth, as `Astronoby::ExtremumEvent` objects with the
   geometric distance as value ([#350])
+* `sky.earth.perihelia` and `sky.earth.aphelia`, and the same for every
+  planet, give when the planet is closest to and farthest from the Sun, as
+  `Astronoby::ExtremumEvent` objects with the geometric distance from the
+  Sun's centre as value. They replace `ExtremumCalculator` with the Sun as
+  primary body, whose deprecation warning now names them.
+  `sky.earth.perigees` and `sky.moon.perihelia` raise a message naming the
+  right series ([#378])
+* `ExtremumEvent#distance` gives the extreme distance of an apsis ([#378])
 * `local_sky.culminations(target, refraction: false)` gives the upper and
   lower culminations of a target with its altitude, as
   `Astronoby::AltitudeExtreme` objects, and accepts a limb ([#350])
@@ -221,6 +246,8 @@ will be removed in 0.14.0 ([#350]):
 * `Topocentric.build_from_apparent`, which leaves out the aberration from the
   observer's velocity, replaced by `Topocentric.build_from_astrometric` or
   `observed_by` ([#353])
+* `ExtremumEvent#value`, replaced by `ExtremumEvent#distance`, the name of the
+  quantity it holds, as other events name theirs ([#378])
 
 ### Backward-incompatible changes
 
@@ -315,6 +342,8 @@ will be removed in 0.14.0 ([#350]):
 [#370]: https://github.com/rhannequin/astronoby/pull/370
 [#371]: https://github.com/rhannequin/astronoby/pull/371
 [#372]: https://github.com/rhannequin/astronoby/pull/372
+[#377]: https://github.com/rhannequin/astronoby/pull/377
+[#378]: https://github.com/rhannequin/astronoby/pull/378
 [#379]: https://github.com/rhannequin/astronoby/pull/379
 
 ## 0.12.0 - 2026-11-24

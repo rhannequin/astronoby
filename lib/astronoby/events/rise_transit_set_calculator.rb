@@ -302,32 +302,26 @@ module Astronoby
     end
 
     def calculate_positions_at_instants(instants)
-      if Astronoby.configuration.cache_enabled?
-        instants.map do |instant|
-          cache_key = CacheKey.generate(
-            :observed_by,
-            instant,
-            @body.to_s,
-            @observer.hash
+      @positions_cache ||= {}
+      precision = Astronoby.configuration.cache_precision(:rise_transit_set)
+      instants.map do |instant|
+        rounded_instant = Instant.from_terrestrial_time(
+          instant.tt.round(precision)
+        )
+        @positions_cache[rounded_instant] ||= begin
+          cache_key = CacheKey.generate_for_ephem(
+            :rise_transit_set,
+            rounded_instant,
+            @ephem,
+            @body,
+            @observer
           )
           Astronoby.cache.fetch(cache_key) do
             Sky::Snapshot
-              .new(ephem: @ephem, instant: instant)
+              .new(ephem: @ephem, instant: rounded_instant)
               .body(@body)
               .observed_by(@observer)
           end
-        end
-      else
-        @positions_cache ||= {}
-        precision = Astronoby.configuration.cache_precision(:observed_by)
-        instants.map do |instant|
-          rounded_instant = Instant.from_terrestrial_time(
-            instant.tt.round(precision)
-          )
-          @positions_cache[rounded_instant] ||= Sky::Snapshot
-            .new(ephem: @ephem, instant: rounded_instant)
-            .body(@body)
-            .observed_by(@observer)
         end
       end
     end

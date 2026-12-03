@@ -77,9 +77,15 @@ module Astronoby
       segments = ephemeris_segments(ephem.type)
       segment1 = segments[0]
       segment2 = segments[1] if segments.size == 2
-      cache_key = CacheKey.generate(:geometric, instant, segment1, segment2)
+      cache_key = CacheKey.generate_for_ephem(
+        :geometric,
+        instant,
+        ephem,
+        segment1,
+        segment2
+      )
 
-      Astronoby.cache.fetch(cache_key) do
+      geometric = Astronoby.cache.fetch(cache_key) do
         state1 = ephem[*segment1].state_at(instant.tt)
 
         if segment2
@@ -110,6 +116,14 @@ module Astronoby
           target_body: self
         )
       end
+      return geometric if geometric.instant == instant
+
+      Geometric.new(
+        position: geometric.position,
+        velocity: geometric.velocity,
+        instant: instant,
+        target_body: self
+      )
     end
 
     # @param _ephem_source [Symbol] the ephemeris source type
