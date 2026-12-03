@@ -14,7 +14,10 @@ public API, please read the upgrading notes for each release.
 `Astronoby::Sky` holds the ephemeris, so that it is given once instead of to
 every call, and `sky.over(observer)` gives what an observer sees. The `ephem:`
 arguments and the calculators they replace still work, print a warning naming
-their replacement once per process, and will be removed in 0.14.0.
+their replacement once per process, and will be removed in 0.14.0. When Ruby
+shows deprecation warnings, with `Warning[:deprecated] = true`, `-w` or
+`-W:deprecated`, these come with the `:deprecated` category, for a
+`Warning.warn` override to filter them.
 
 Load a sky once and share it:
 
@@ -36,10 +39,11 @@ local_sky = sky.over(observer)
 | `Astronoby::Mars.at(instant, ephem: ephem)` | `sky.mars.at(instant)` |
 | `Astronoby::Mars.new(ephem: ephem, instant: instant)` | `sky.mars.at(instant)` |
 | `Astronoby::Moon.new(ephem: ephem, instant: instant, orientation: orientation)` | `sky.moon.at(instant)` |
+| `body.at(instant, ephem: ephem)`, with `body` a class such as `Astronoby::Mars` | `sky[body].at(instant)` |
 | `vega.at(instant, ephem: ephem)` | `sky[vega].at(instant)` |
-| `Astronoby::Mars.rise_transit_set_events(observer:, ephem:, date:)` | `local_sky.passes(sky.mars).on(date)` |
-| `Astronoby::Mars.rise_transit_set_events(observer:, ephem:, start_time:, end_time:)` | `local_sky.passes(sky.mars).between(start_time, end_time)` |
-| `RiseTransitSetCalculator#event_on`, `#events_on`, `#events_between` | `local_sky.passes(target)`, or `risings`, `transits` and `settings` |
+| `Astronoby::Mars.rise_transit_set_events(observer:, ephem:, date:)` | `local_sky.rise_transit_set(sky.mars).on(date)` |
+| `Astronoby::Mars.rise_transit_set_events(observer:, ephem:, start_time:, end_time:)` | `local_sky.rise_transit_set(sky.mars).between(start_time, end_time)` |
+| `RiseTransitSetCalculator#event_on`, `#events_on`, `#events_between` | `local_sky.rise_transit_set(target)` for the events of a day, `local_sky.passes(target)` for whole passages, or `risings`, `transits` and `settings` |
 | `Astronoby::Sun.twilight_events(observer:, ephem:, date:)` | `local_sky.twilights.on(date)` |
 | `TwilightCalculator#event_on`, `#events_between` | `local_sky.twilights` |
 | `TwilightCalculator#time_for_zenith_angle(date:, period_of_the_day:, zenith_angle:)` | `local_sky.crossings(sky.sun, Astronoby::Altitude.true(degrees: 90 - zenith_angle.degrees)).on(date).find { _1.direction == :rising }`, or `:setting` for `:evening` |
@@ -55,7 +59,8 @@ local_sky = sky.over(observer)
 | `ConjunctionOppositionCalculator#conjunction_events_between`, `#opposition_events_between` | `sky.mars.conjunctions`, `sky.mars.oppositions` |
 | `GreatestElongationCalculator#greatest_elongation_events_between` | `sky.venus.greatest_elongations` |
 | `LunarEclipseCalculator#events_between` | `sky.moon.eclipses` |
-| `ExtremumCalculator#apoapsis_events_between`, `#periapsis_events_between`, `#find_extrema` | `sky.moon.apogees`, `sky.moon.perigees` |
+| `ExtremumCalculator#apoapsis_events_between`, `#periapsis_events_between`, `#find_extrema` | `sky.moon.apogees`, `sky.moon.perigees` for the Moon around Earth, `sky.earth.aphelia`, `sky.earth.perihelia` for a planet around the Sun. Other pairs of bodies have no replacement |
+| `ExtremumEvent#value` | `ExtremumEvent#distance` |
 | `Astronoby::Sun.june_solstice(year, ephem: ephem)` | `sky.seasons.in(year).june_solstice` |
 | `Astronoby::EquinoxSolstice.june_solstice(year, ephem)` | `sky.seasons.in(year).june_solstice` |
 | `Astronoby::EquinoxSolstice.new(year, event, ephem).time` | `sky.seasons.in(year)` |
@@ -76,9 +81,21 @@ The new methods differ from the old ones in a few ways:
 - Moon phases, equinoxes and solstices are searched in the ephemeris.
   Equinoxes and solstices agree with the previous values to about a second,
   and Moon phases with `Astronoby::Events::MoonPhases.phases_for` to about ten
-  seconds.
-  `Astronoby::Events::MoonPhases.phases_for` is not deprecated and still gives
-  the phases without an ephemeris.
+  seconds. `Astronoby::Events::MoonPhases.phases_for` is not deprecated and
+  still gives the phases without an ephemeris.
+
+### UTC and Terrestrial Time are converted with the leap seconds
+
+`Instant.from_time`, `Instant.from_utc_julian_date`, `Instant#to_time`,
+`#to_datetime` and `#to_date` convert between UTC and Terrestrial Time with
+the leap seconds, TT - UTC = 32.184 s + TAI - UTC, instead of ΔT = TT - UT1.
+An instant built from a UTC time moves by UT1 - UTC, up to 0.9 seconds, and so
+does every event time read back in UTC. Instants built from Terrestrial Time do
+not move, but their UTC times do. Before 1961, when UTC did not run yet, ΔT is
+still used.
+
+`Instant#utc_offset` returns TT - UTC in days, as documented, instead of ΔT.
+`Instant#delta_t` still gives ΔT, in seconds.
 
 ### Apparent positions include light deflection
 
@@ -164,6 +181,17 @@ With an ephemeris, the velocities of deep-sky objects given only coordinates
 are now the opposite of the Earth's velocity instead of zero. Positions do not
 change.
 
+### Earth orientation comes from the IERS EOP 20 C04 series
+
+iers 0.4.0 reads UT1 and polar motion for past dates from the IERS EOP 20 C04
+series instead of finals2000A. From 1973, UT1 moves by tens of microseconds
+since 1994 and by up to about 5 ms in the 1970s and 1980s, and sidereal time
+and horizontal coordinates move by up to 70 mas. To keep the previous values:
+
+```rb
+IERS.configure { |config| config.eop_source = :finals }
+```
+
 ### Elongations are measured between astrometric directions
 
 `SolarSystemBody#elongation`, `#eastern?`, `#western?` and the angle of
@@ -183,10 +211,11 @@ shadow. It is now the least angular distance, as seen from Earth's centre, as
 IMCCE dates greatest eclipse. The instant moves by up to 12 seconds for
 penumbral eclipses where the Moon passes far from the axis, and by a few
 seconds for partial ones. The magnitudes, `#gamma`, `#shadow_axis_distance`
-and `#geometry` are taken at the new instant. The contacts do not change. The
-kind of eclipse still follows the magnitudes at greatest eclipse, as IMCCE
-classifies it, so it changes only for an eclipse that grazes the edge of the
-umbra or the penumbra by a few metres.
+and `#geometry` are taken at the new instant. This change alone does not move
+the contacts, which move for another reason, see below. The kind of eclipse
+still follows the magnitudes at greatest eclipse, as IMCCE classifies it, so
+it changes only for an eclipse that grazes the edge of the umbra or the
+penumbra by a few metres.
 
 ### The phase angle is measured at the body
 
@@ -196,10 +225,8 @@ the body between the Sun, seen from the body when the light left it and
 aberrated by the body's velocity around the Sun, and the centre of the Earth,
 opposite the apparent direction of the body, as IMCCE computes it for apparent
 places. Phase angles of the planets move by up to 23″ and the Moon's by up to
-0.84″.
-`#illuminated_fraction` moves by up to 0.00005 and `#apparent_magnitude` by up
-to 0.001, except for Saturn within some hours of its phase angle crossing 6°,
-where its magnitude formula changes and jumps by 0.05.
+0.84″. `#illuminated_fraction` moves by up to 0.00005 and
+`#apparent_magnitude` by up to 0.001.
 
 ### Lunar eclipse contacts use a calibrated lunar radius
 

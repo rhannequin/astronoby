@@ -29,6 +29,11 @@ with default precision values:
 - Greenwich mean and apparent sidereal times, which also cover the local
   apparent sidereal time
 
+Geometric and topocentric positions are cached for each loaded ephemeris, so two
+kernels never share positions, even when loaded in the same process. The same
+file loaded twice is two ephemerides that don't share entries either: load a
+`Sky` once and reuse it to get the most out of the cache.
+
 Sidereal times are cached for the exact UTC time, with no rounding. The cache
 helps when the same instant is used many times, for example when converting
 many points to horizontal coordinates for one observer. Calling
@@ -46,7 +51,8 @@ precision.
 It is possible to change the precision value for the following:
 
 - Geometric position, default: `9`
-- Topocentric position, default: `5`
+- Topocentric position when computing rising/transit/setting times
+  (`:rise_transit_set`), default: `9`
 - Nutation, default: `2`
 - Precession, default: `2`
 
@@ -108,4 +114,3 @@ Astronoby.cache.max_size
 - [Reference Frames](reference_frames.md) - for understanding position calculations
 - [Ephemerides](ephem.md) - for data sources
 - [Performance Benchmarks](../benchmarks/README.md) - for measuring changes in speed
-- [Cache System](cache.md) - for detailed caching information

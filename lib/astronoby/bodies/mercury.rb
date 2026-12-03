@@ -33,7 +33,7 @@ module Astronoby
       phase_angle_degrees = phase_angle.degrees
       6.328 * 10**-2 * phase_angle_degrees -
         1.6336 * 10**-3 * phase_angle_degrees * phase_angle_degrees +
-        3.3634 * 10**-5 * phase_angle_degrees**3 -
+        3.3644 * 10**-5 * phase_angle_degrees**3 -
         3.4265 * 10**-7 * phase_angle_degrees**4 +
         1.6893 * 10**-9 * phase_angle_degrees**5 -
         3.0334 * 10**-12 * phase_angle_degrees**6

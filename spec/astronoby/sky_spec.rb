@@ -87,12 +87,29 @@ RSpec.describe Astronoby::Sky do
       expect(sky[vega].body).to be(vega)
     end
 
-    it "raises for anything but a deep-sky object" do
+    it "returns the target of a Solar System body" do
       sky = described_class.new(test_ephem)
 
-      expect { sky[Astronoby::Mars] }.to raise_error(
+      expect(sky[Astronoby::Mars]).to be(sky.mars)
+    end
+
+    it "raises for anything but a Solar System body class or a deep-sky object" do
+      sky = described_class.new(test_ephem)
+
+      expect { sky["Mars"] }.to raise_error(
         ArgumentError,
-        "Expected an Astronoby::DeepSkyObject, got Astronoby::Mars"
+        "Expected a Solar System body class, such as Astronoby::Mars, or an " \
+        "Astronoby::DeepSkyObject, got \"Mars\""
+      )
+    end
+
+    it "asks for the class when given a Solar System body" do
+      sky = described_class.new(test_ephem)
+      mars = sky.mars.at(Astronoby::Instant.from_time(Time.utc(2025, 10, 1)))
+
+      expect { sky[mars] }.to raise_error(
+        ArgumentError,
+        "Expected the class Astronoby::Mars, not an instance of it"
       )
     end
   end

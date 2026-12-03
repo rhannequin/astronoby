@@ -119,6 +119,7 @@ Each set of events is compared with one endpoint of Opale's `/v1/phenomena` API.
 | `greatest_elongations` | Greatest elongations of Mercury and Venus | `#greatest_elongations` | `elongations`, `extrema=max` |
 | `oppositions` | Oppositions of Mars, Jupiter, Saturn, Uranus and Neptune | `#oppositions` | `oppositions` |
 | `lunar_apsides` | Perigees and apogees of the Moon | `sky.moon.perigees`, `sky.moon.apogees` | `distances`, `bodies=399,301` |
+| `planetary_apsides` | Perihelia and aphelia of Earth and the planets | `#perihelia`, `#aphelia` | `distances`, `bodies=10,399`, `10,1`, `10,2` and `10,4` to `10,8` |
 | `lunar_eclipses` | Contacts P1, U1, U2, U3, U4, P2 and greatest eclipse | `sky.moon.eclipses` | `eclipses/301` |
 | `rise_transit_set` | Rise, upper transit and set of the Sun and the Moon, civil, nautical and astronomical twilights | `LocalSky#crossings`, `#transits`, `#twilights` | `rts`, `twilight=true` |
 
@@ -126,7 +127,7 @@ All events are dated in UTC. Geocentric events are compared from 1973, as the UT
 
 For each event Opale gives, the comparison takes the nearest Astronoby event of the same kind, within an hour, and reports the difference in seconds as maximum, root mean square, 99th percentile and mean. An event found on one side only is reported as missing or extra and fails the set, as does a maximum over the tolerance. Opale gives seasons, Moon phases, rise, transit and set and eclipse contacts to the second, and elongations, oppositions and distances to a tenth of a second, so differences up to 0.5 s and 0.05 s come from that rounding alone.
 
-The reference data lives in `accuracy/fixtures`, one CSV file per set, with the same credit and comment lines as the positions, retrieved on 2026-11-30.
+The reference data lives in `accuracy/fixtures`, one CSV file per set, with the same credit and comment lines as the positions, retrieved on 2026-11-30, and on 2026-12-02 for `planetary_apsides`.
 
 ### Results
 
@@ -139,16 +140,21 @@ Compared with ephem 0.6.0, iers 0.4.0 and horologium 0.1.1:
 | `greatest_elongations` | 958 | 0.32 s | 0.12 s |
 | `oppositions` | 550 | 0.11 s | 0.04 s |
 | `lunar_apsides` | 3366 | 0.08 s | 0.03 s |
+| `planetary_apsides` | 1893 | 23 s | 0.88 s |
 | `lunar_eclipses` | 1450 | 1.3 s | 0.33 s |
 | `rise_transit_set` | 4974 | 0.57 s | 0.29 s |
 
-No event is missing on either side, including the polar day and night at 78.2° N. Rise, transit, set and twilights are within the rounding of Opale's times, and so are the seasons but for a tenth of a second. Eclipse contacts are within 1.3 s, with a root mean square of 0.33 s against the 0.29 s the rounding alone gives. The first and last contacts are allowed 2 s, for the grazing penumbral eclipse of 2027-07-18, whose contacts move by seconds for a few tens of metres, see [Lunar eclipses](lunar_eclipses.md#precision). The full tables, by event, are printed by `rake accuracy:compare`.
+No event is missing on either side, including the polar day and night at 78.2° N. Rise, transit, set and twilights are within the rounding of Opale's times, and so are the seasons but for a tenth of a second. Eclipse contacts are within 1.3 s, with a root mean square of 0.33 s against the 0.29 s the rounding alone gives. Grazing eclipses are the hardest to match, as a few tens of metres move their contacts by seconds, see [Lunar eclipses](lunar_eclipses.md#precision). The full tables, by event, are printed by `rake accuracy:compare`.
 
 ### Known differences
 
 #### Rising and setting
 
 Opale rises and sets the centre of the Sun and of the Moon at a true altitude of -36′36″, the horizontal refraction of Radau's tables. `LocalSky#risings` and `#settings` follow the upper limb at -34′, the convention of most almanacs, which puts sunrise about 100 s earlier and sunset about 100 s later. The comparison asks Astronoby for Opale's convention with `crossings(target.center, Altitude.true(degrees: -36.6 / 60))`.
+
+#### Perihelia and aphelia
+
+Mercury's perihelia and aphelia are within 0.09 s of Opale's. The other planets are further apart the flatter their distance is at its extremum: up to 0.74 s for Earth, Venus and Mars, 3.2 s for Jupiter, 7.7 s for Saturn, 19 s for Uranus and 23 s for Neptune. Astronoby finds the instant where the radial velocity is zero, and agrees with Skyfield's zero of the geometric radial velocity on the same kernel to 2 ms for Earth, Jupiter, Saturn, Uranus and Neptune. Opale's instants look limited by the precision of the distance itself: the 2026 perihelion of Earth is 17:15:38.0 when searched from 2025 and 17:15:38.1 when searched from 1973, and the differences grow as the square root of the distance's precision over its curvature, which gives about 0.8 s for Earth and 36 s for Uranus. The tolerances are the measured maxima, per planet, with a margin.
 
 #### Moon phases
 

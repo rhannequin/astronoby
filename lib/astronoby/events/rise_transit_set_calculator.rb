@@ -28,12 +28,17 @@ module Astronoby
     # @param observer [Astronoby::Observer] Observer location
     # @param ephem [::Ephem::SPK, nil] Ephemeris data source
     def initialize(body:, observer:, ephem: nil)
+      if body == Earth
+        raise IncompatibleArgumentsError,
+          "The observer stands on Earth and cannot observe it"
+      end
+
       @body = body
       @observer = observer
       @ephem = ephem
     end
 
-    # @deprecated Use {Astronoby::LocalSky#passes} instead
+    # @deprecated Use {Astronoby::LocalSky#rise_transit_set} instead
     # @param date [Date] the day
     # @param utc_offset [String, Integer] UTC offset of the day, e.g. "+02:00"
     # @return [Astronoby::RiseTransitSetEvent] the first rising, transit and
@@ -48,7 +53,7 @@ module Astronoby
       )
     end
 
-    # @deprecated Use {Astronoby::LocalSky#passes} instead
+    # @deprecated Use {Astronoby::LocalSky#rise_transit_set} instead
     # @param date [Date] the day
     # @param utc_offset [String, Integer] UTC offset of the day, e.g. "+02:00"
     # @return [Astronoby::RiseTransitSetEvents] the events of the day, rounded
@@ -58,7 +63,7 @@ module Astronoby
       rounded_events_on(date, utc_offset)
     end
 
-    # @deprecated Use {Astronoby::LocalSky#passes} instead
+    # @deprecated Use {Astronoby::LocalSky#rise_transit_set} instead
     # @param start_time [Time, Astronoby::Instant] start of the window
     # @param end_time [Time, Astronoby::Instant] end of the window
     # @return [Astronoby::RiseTransitSetEvents] the events in the window,
@@ -91,7 +96,7 @@ module Astronoby
       Deprecation.warn(self.class, method_name, uplevel: 2) do
         [
           "Astronoby::RiseTransitSetCalculator##{method_name}",
-          "sky.over(observer).passes(target)"
+          "sky.over(observer).rise_transit_set(target)"
         ]
       end
     end
@@ -302,32 +307,26 @@ module Astronoby
     end
 
     def calculate_positions_at_instants(instants)
-      if Astronoby.configuration.cache_enabled?
-        instants.map do |instant|
-          cache_key = CacheKey.generate(
-            :observed_by,
-            instant,
-            @body.to_s,
-            @observer.hash
+      @positions_cache ||= {}
+      precision = Astronoby.configuration.cache_precision(:rise_transit_set)
+      instants.map do |instant|
+        rounded_instant = Instant.from_terrestrial_time(
+          instant.tt.round(precision)
+        )
+        @positions_cache[rounded_instant] ||= begin
+          cache_key = CacheKey.generate_for_ephem(
+            :rise_transit_set,
+            rounded_instant,
+            @ephem,
+            @body,
+            @observer
           )
           Astronoby.cache.fetch(cache_key) do
             Sky::Snapshot
-              .new(ephem: @ephem, instant: instant)
+              .new(ephem: @ephem, instant: rounded_instant)
               .body(@body)
               .observed_by(@observer)
           end
-        end
-      else
-        @positions_cache ||= {}
-        precision = Astronoby.configuration.cache_precision(:observed_by)
-        instants.map do |instant|
-          rounded_instant = Instant.from_terrestrial_time(
-            instant.tt.round(precision)
-          )
-          @positions_cache[rounded_instant] ||= Sky::Snapshot
-            .new(ephem: @ephem, instant: rounded_instant)
-            .body(@body)
-            .observed_by(@observer)
         end
       end
     end
