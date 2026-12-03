@@ -158,7 +158,18 @@ Mercury's perihelia and aphelia are within 0.09 s of Opale's. The other planets 
 
 #### Moon phases
 
-Moon phases are within the rounding of Opale's times until about 2020, then the difference grows to about 1 s by 2035 and 2.1 s by 2099, changing sign within the year. Reading DE440 instead of INPOP19a does not change it, and the seasons, oppositions, elongations and lunar apsides do not show it, so it is not the ephemeris file nor the timescale. Where it comes from is not explained yet.
+Moon phases are within the rounding of Opale's times until about 2020, then the difference grows to about 1 s by 2035 and 2.1 s by 2099, changing sign within the year. The seasons, oppositions, elongations and lunar apsides do not show it.
+
+Opale's own positions show the same difference. Finding the phases from the apparent geocentric longitudes of the Moon and the Sun given by Opale's `/v1/positions` endpoint, in the ecliptic of date, gives the instants Astronoby finds, within 0.03 s on the dates checked, and they differ from `/v1/phenomena/moonphases` just as Astronoby does:
+
+| Event | `moonphases` | From `/v1/positions`, INPOP19A | Astronoby |
+|---|---|---|---|
+| Full moon | 1995-02-15T12:15:23 | -0.29 s | -0.29 s |
+| First quarter | 2080-09-20T22:49:47 | -1.88 s | -1.88 s |
+| Last quarter | 2091-09-06T03:49:08 | +1.92 s | +1.92 s |
+| Last quarter | 2098-03-24T18:27:54 | -2.11 s | -2.11 s |
+
+The positions give the same instants with `theory=INPOP19A` and with `theory=DE441`, within 0.03 s. The difference is therefore between the two Opale endpoints, and comes neither from Astronoby's reduction nor from the ephemeris file. The `moonphases` endpoint takes no `theory` parameter and covers the years -4700 to 2100, beyond the span of INPOP19a, so it may rely on another model. Where the difference comes from is not explained yet.
 
 [Opale]: https://opale.imcce.fr/
 [Licence Ouverte 2.0]: https://www.etalab.gouv.fr/wp-content/uploads/2018/11/open-licence.pdf
