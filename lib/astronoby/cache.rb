@@ -161,6 +161,10 @@ module Astronoby
   end
 
   class CacheKey
+    @ephemeris_ids = ObjectSpace::WeakMap.new
+    @ephemeris_id_lock = Mutex.new
+    @last_ephemeris_id = 0
+
     class << self
       # Generate a cache key with appropriate precision
       # @param type [Symbol] The calculation type (e.g., :geometric, :nutation)
@@ -173,6 +177,20 @@ module Astronoby
         precision = Astronoby.configuration.cache_precision(type)
         rounded_tt = round_terrestrial_time(instant.tt, precision)
         [type, rounded_tt, *components]
+      end
+
+      # Generate a cache key for data read from an ephemeris. The key holds an
+      # id given to the ephemeris rather than the ephemeris itself, so that the
+      # cache does not keep a discarded ephemeris in memory.
+      # @param type [Symbol] The calculation type (e.g., :geometric)
+      # @param instant [Astronoby::Instant] The time instant
+      # @param ephem [::Ephem::SPK, Astronoby::Ephem, nil] The ephemeris
+      # @param components [Array] Additional components for the key
+      # @return [Array, nil] The complete cache key, nil if cache is disabled
+      def generate_for_ephem(type, instant, ephem, *components)
+        return nil unless Astronoby.configuration.cache_enabled?
+
+        generate(type, instant, ephemeris_id(ephem), *components)
       end
 
       # Generate a cache key for a UTC time, without rounding. Sidereal time
@@ -196,6 +214,16 @@ module Astronoby
         return tt if precision <= 0
 
         tt.round(precision)
+      end
+
+      private
+
+      def ephemeris_id(ephem)
+        return if ephem.nil?
+
+        @ephemeris_ids[ephem] || @ephemeris_id_lock.synchronize do
+          @ephemeris_ids[ephem] ||= (@last_ephemeris_id += 1)
+        end
       end
     end
   end

@@ -64,6 +64,21 @@ RSpec.describe Astronoby::Coordinates::Equatorial do
 
       expect(hour_angle.str(:hms)).to eq "9h 52m 23.3681s"
     end
+
+    it "leaves the Time it is given as it is" do
+      time = Time.new(1980, 4, 22, 14, 36, 51.67, "-04:00").freeze
+      coordinates = described_class.new(
+        right_ascension: Astronoby::Angle.from_hms(18, 32, 21),
+        declination: Astronoby::Angle.zero
+      )
+
+      coordinates.compute_hour_angle(
+        time: time,
+        longitude: Astronoby::Angle.from_degrees(-64)
+      )
+
+      expect(time.utc_offset).to eq(-4 * 3600)
+    end
   end
 
   describe "#to_horizontal" do

@@ -57,6 +57,9 @@ module Astronoby
       @targets = BODIES.transform_values do |body_class|
         Target.new(sky: self, body: body_class)
       end
+      @targets_by_body = @targets.values
+        .to_h { |target| [target.body, target] }
+        .compare_by_identity
     end
 
     # @api private
@@ -72,18 +75,20 @@ module Astronoby
       @targets.values.select { |target| target.body.planet? }
     end
 
-    # @param object [Astronoby::DeepSkyObject] an object defined outside the
+    # @param object [Class, Astronoby::DeepSkyObject] a Solar System body
+    #   class, such as Astronoby::Mars, or an object defined outside the
     #   ephemeris
-    # @return [Astronoby::Sky::Target] the object, corrected for parallax,
-    #   aberration and light deflection from this sky's Earth and Sun
-    # @raise [ArgumentError] if the object is not a deep-sky object
+    # @return [Astronoby::Sky::Target] for a body class, the same target as
+    #   its accessor (+sky[Astronoby::Mars]+ is +sky.mars+); for a deep-sky
+    #   object, the object corrected for parallax, aberration and light
+    #   deflection from this sky's Earth and Sun
+    # @raise [ArgumentError] if the object is neither
     def [](object)
-      unless object.is_a?(DeepSkyObject)
-        raise ArgumentError,
-          "Expected an Astronoby::DeepSkyObject, got #{object.inspect}"
-      end
+      return Target.new(sky: self, body: object) if object.is_a?(DeepSkyObject)
 
-      Target.new(sky: self, body: object)
+      @targets_by_body.fetch(object) do
+        raise ArgumentError, unknown_target_message(object)
+      end
     end
 
     # @return [Astronoby::Seasons] the equinoxes and solstices
@@ -121,6 +126,17 @@ module Astronoby
 
     def inspect
       "#<#{self.class} #{@ephem.inspect}>"
+    end
+
+    private
+
+    def unknown_target_message(object)
+      if object.is_a?(SolarSystemBody)
+        "Expected the class #{object.class}, not an instance of it"
+      else
+        "Expected a Solar System body class, such as Astronoby::Mars, or an " \
+          "Astronoby::DeepSkyObject, got #{object.inspect}"
+      end
     end
   end
 end

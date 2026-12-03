@@ -12,7 +12,7 @@ module Accuracy
   # event names and Astronoby::Instant, over the span the requests cover.
   #
   # `tolerance` is the largest difference the comparison accepts, in
-  # seconds. `tolerances` overrides it for single event names.
+  # seconds. `tolerances` overrides it for single event names or bodies.
   EventSet = Data.define(
     :name,
     :description,
@@ -29,8 +29,8 @@ module Accuracy
       !observers.nil?
     end
 
-    def tolerance_for(event_name)
-      tolerances.fetch(event_name, tolerance)
+    def tolerance_for(event_name, body_name)
+      tolerances.fetch(event_name) { tolerances.fetch(body_name, tolerance) }
     end
   end
 
@@ -275,6 +275,46 @@ module Accuracy
           ["MaximalDistance", _1.instant]
         end
         perigees + apogees
+      end
+    ),
+    EventSet.new(
+      name: "planetary_apsides",
+      description: "Perihelia and aphelia of the planets",
+      endpoint: "distances",
+      bodies: [EARTH, *PLANETS],
+      observers: nil,
+      tolerance: 0.1,
+      tolerances: {
+        "Earth" => 0.8,
+        "Venus" => 0.8,
+        "Mars" => 0.9,
+        "Jupiter" => 4,
+        "Saturn" => 9,
+        "Uranus" => 23,
+        "Neptune" => 28
+      },
+      requests: lambda do |body, _observer|
+        EVENT_INTERVALS.map do |date, nbd|
+          [
+            "distances",
+            {
+              bodies: [SUN.naif_id, body.naif_id].join(","),
+              "distance-unit": "Km",
+              **INTERVAL_QUERY.call(date, nbd)
+            }
+          ]
+        end
+      end,
+      parse: DATA_EVENTS.call("phenomena"),
+      events: lambda do |sky, body, _observer|
+        target = sky.public_send(body.sky_name)
+        perihelia = between_events(target.perihelia).map do
+          ["MinimalDistance", _1.instant]
+        end
+        aphelia = between_events(target.aphelia).map do
+          ["MaximalDistance", _1.instant]
+        end
+        perihelia + aphelia
       end
     ),
     EventSet.new(

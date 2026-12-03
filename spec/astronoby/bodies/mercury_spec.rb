@@ -437,7 +437,7 @@ RSpec.describe Astronoby::Mercury do
 
       apparent_magnitude = planet.apparent_magnitude
 
-      expect(apparent_magnitude.round(2)).to eq(1.11)
+      expect(apparent_magnitude.round(2)).to eq(1.13)
       # IMCCE:      1.13
       # Horizons:   1.131
       # Stellarium: 1.13

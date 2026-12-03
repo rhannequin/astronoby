@@ -37,7 +37,7 @@ module Astronoby
         window: WINDOW_IN_DAYS,
         horizon: HORIZON_IN_DAYS,
         time_of: :instant.to_proc,
-        last_tt: ephem.coverage.last
+        coverage: ephem.coverage
       ) do |start_instant, end_instant|
         SeasonCalculator
           .new(ephem: ephem)
@@ -54,8 +54,8 @@ module Astronoby
     end
 
     # @see Astronoby::Events::Series#between
-    def between(start_time, end_time)
-      @series.between(start_time, end_time)
+    def between(start_time, end_time, utc_offset: 0)
+      @series.between(start_time, end_time, utc_offset: utc_offset)
     end
 
     # @see Astronoby::Events::Series#on
@@ -64,8 +64,8 @@ module Astronoby
     end
 
     # @see Astronoby::Events::Series#from
-    def from(start_time)
-      @series.from(start_time)
+    def from(start_time, utc_offset: 0)
+      @series.from(start_time, utc_offset: utc_offset)
     end
 
     def inspect
