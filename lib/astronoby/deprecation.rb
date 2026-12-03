@@ -14,9 +14,14 @@ module Astronoby
 
       warned[name] = true
       subject, replacement = yield
+      advice = if replacement
+        "use #{instead} instead: #{replacement}"
+      else
+        "with no replacement"
+      end
       Kernel.warn(
         "#{subject} is deprecated and will be removed in Astronoby " \
-        "#{REMOVAL_VERSION}, use #{instead} instead: #{replacement}",
+        "#{REMOVAL_VERSION}, #{advice}",
         uplevel: uplevel + 1,
         category: Warning[:deprecated] ? :deprecated : nil
       )

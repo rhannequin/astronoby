@@ -79,21 +79,20 @@ You can learn more about coordinates on the [Coordinates page].
 ```rb
 local_sky = sky.over(observer)
 
-pass = local_sky.passes(sky.jupiter).on(Date.new(2025, 5, 1)).first
-
-pass.rising.to_time.round
-# => 2025-05-01 06:35:35 UTC
-
-pass.transit.to_time.round
-# => 2025-05-01 14:34:34 UTC
-
-pass.setting.to_time.round
-# => 2025-05-01 22:33:37 UTC
+local_sky
+  .rise_transit_set(sky.jupiter)
+  .on(Date.new(2025, 5, 1))
+  .map { |crossing| [crossing.kind, crossing.instant.to_time.round] }
+# => [[:rising, 2025-05-01 06:35:35 UTC],
+#     [:transit, 2025-05-01 14:34:34 UTC],
+#     [:setting, 2025-05-01 22:33:37 UTC]]
 ```
 
-You can learn more about what an observer sees on the [Local sky page], and
-about how these times are computed on the
-[Rise, transit and setting times page].
+To follow a body through one night instead, from its rising to its setting
+even after midnight, use `local_sky.passes`. The
+[Rise, transit and setting times page] explains which one to choose and how
+these times are computed, and the [Local sky page] shows what else an observer
+sees.
 
 ## Get the twilight times of the day
 

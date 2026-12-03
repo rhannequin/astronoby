@@ -30,6 +30,16 @@ RSpec.describe Astronoby::Deprecation, :deprecations do
       ).to_stderr
     end
 
+    it "says when there is no replacement" do
+      owner = Class.new
+
+      expect {
+        described_class.warn(owner, :call) { ["Old.call", nil] }
+      }.to output(
+        /Old\.call is deprecated and will be removed in Astronoby 0\.14\.0, with no replacement\n\z/
+      ).to_stderr
+    end
+
     it "warns again for another entry point of the same owner" do
       owner = Class.new
 

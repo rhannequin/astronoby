@@ -57,7 +57,7 @@ module Accuracy
             differences: [],
             missing: [],
             extra: [],
-            tolerance: @event_set.tolerance_for(event)
+            tolerance: @event_set.tolerance_for(event, body.name)
           )
         end
 

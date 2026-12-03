@@ -73,6 +73,15 @@ RSpec.describe Astronoby::Sky::Target do
       expect { sky[vega].upper_limb }
         .to raise_error(ArgumentError, "A deep-sky object has no limb")
     end
+
+    it "raises for the limbs of Earth, on which the observer stands" do
+      sky = Astronoby::Sky.new(test_ephem)
+
+      expect { sky.earth.lower_limb }.to raise_error(
+        ArgumentError,
+        "Earth has no limb for an observer standing on it"
+      )
+    end
   end
 
   describe "#oppositions" do
@@ -197,11 +206,11 @@ RSpec.describe Astronoby::Sky::Target do
       expect(apogees.size).to eq(1)
       expect(apogees.first.instant.to_time)
         .to be_within(0.01).of(Time.utc(2025, 1, 21, 4, 54, 7.51))
-      expect(apogees.first.value.km).to be_within(0.001).of(404298.089)
+      expect(apogees.first.distance.km).to be_within(0.001).of(404298.089)
       expect(perigees.size).to eq(1)
       expect(perigees.first.instant.to_time)
         .to be_within(0.01).of(Time.utc(2025, 1, 8, 0, 1, 5.20))
-      expect(perigees.first.value.km).to be_within(0.001).of(370170.692)
+      expect(perigees.first.distance.km).to be_within(0.001).of(370170.692)
       # IMCCE:    2025-01-21T04:54:07.5Z 404298.089 km,
       #           2025-01-08T00:01:05.2Z 370170.692 km
       # Skyfield, zero of the geometric radial velocity:
@@ -213,23 +222,177 @@ RSpec.describe Astronoby::Sky::Target do
 
       within_month = sky.moon.perigees
         .between(Time.utc(2025, 1, 1), Time.utc(2025, 2, 1))
-      within_year = sky.moon.perigees
+      searched_from = sky.moon.perigees
         .from(Astronoby::Instant.from_time(Time.utc(2025, 1, 1)))
         .first
 
-      expect(within_year.instant).to eq(within_month.first.instant)
+      expect(searched_from.instant).to eq(within_month.first.instant)
+    end
+
+    it "search a month first when read from a start" do
+      sky = Astronoby::Sky.new(test_ephem)
+      searched_days = []
+      allow(Astronoby::ExtremumCalculator)
+        .to receive(:new).and_wrap_original do |new, **options|
+          calculator = new.call(**options)
+          %i[apoapsis_events_between periapsis_events_between].each do |name|
+            allow(calculator).to receive(name)
+              .and_wrap_original do |search, start_instant, end_instant|
+                searched_days << end_instant.tt - start_instant.tt
+                search.call(start_instant, end_instant)
+              end
+          end
+          calculator
+        end
+      start = Astronoby::Instant.from_time(Time.utc(2025, 3, 1))
+
+      sky.moon.apogees.from(start).first
+      sky.moon.perigees.from(start).first
+
+      expect(searched_days).to all(be_within(1e-6).of(35))
+      expect(searched_days.size).to eq(2)
     end
 
     it "raise for anything but the Moon" do
       sky = Astronoby::Sky.new(test_ephem)
 
-      expect { sky.mars.apogees }.to raise_error(
+      expect { sky.sun.apogees }.to raise_error(
         Astronoby::UnsupportedEventError,
         "Only the Moon has apogees"
       )
-      expect { sky.mars.perigees }.to raise_error(
+      expect { sky.sun.perigees }.to raise_error(
         Astronoby::UnsupportedEventError,
         "Only the Moon has perigees"
+      )
+    end
+
+    it "point a planet to its perihelia and aphelia" do
+      sky = Astronoby::Sky.new(test_ephem)
+
+      expect { sky.earth.perigees }.to raise_error(
+        Astronoby::UnsupportedEventError,
+        "Astronoby::Earth has perihelia and aphelia, not perigees"
+      )
+      expect { sky.mars.apogees }.to raise_error(
+        Astronoby::UnsupportedEventError,
+        "Astronoby::Mars has perihelia and aphelia, not apogees"
+      )
+    end
+  end
+
+  describe "#perihelia and #aphelia" do
+    it "return when Earth is closest to and farthest from the Sun" do
+      sky = Astronoby::Sky.new(test_ephem_inpop_2000_2050)
+
+      start_time = Time.utc(2026, 1, 1)
+      end_time = Time.utc(2027, 1, 1)
+
+      perihelia = sky.earth.perihelia.between(start_time, end_time)
+      aphelia = sky.earth.aphelia.between(start_time, end_time)
+
+      expect(perihelia.size).to eq(1)
+      expect(perihelia.first.instant.to_time)
+        .to be_within(0.01).of(Time.utc(2026, 1, 3, 17, 15, 38.03))
+      expect(perihelia.first.distance.km).to be_within(0.001).of(147099894.017)
+      expect(aphelia.size).to eq(1)
+      expect(aphelia.first.instant.to_time)
+        .to be_within(0.01).of(Time.utc(2026, 7, 6, 17, 30, 38.74))
+      expect(aphelia.first.distance.km).to be_within(0.001).of(152087774.325)
+      # IMCCE:    2026-01-03T17:15:38.1Z 147099894.017 km,
+      #           2026-07-06T17:30:39.0Z 152087774.325 km
+      # Skyfield, zero of the geometric radial velocity:
+      #           2026-01-03T17:15:38.03Z
+    end
+
+    it "return the apsides of an inner planet" do
+      sky = Astronoby::Sky.new(test_ephem_inpop_2000_2050)
+
+      start_time = Time.utc(2025, 1, 1)
+      end_time = Time.utc(2025, 4, 1)
+
+      perihelia = sky.mercury.perihelia.between(start_time, end_time)
+      aphelia = sky.mercury.aphelia.between(start_time, end_time)
+
+      expect(perihelia.size).to eq(1)
+      expect(perihelia.first.instant.to_time)
+        .to be_within(0.01).of(Time.utc(2025, 3, 4, 13, 38, 57.50))
+      expect(perihelia.first.distance.km).to be_within(0.001).of(46000815.576)
+      expect(aphelia.size).to eq(1)
+      expect(aphelia.first.instant.to_time)
+        .to be_within(0.01).of(Time.utc(2025, 1, 19, 14, 0, 38.94))
+      expect(aphelia.first.distance.km).to be_within(0.001).of(69817561.841)
+      # IMCCE:    2025-03-04T13:38:57.5Z 46000815.576 km,
+      #           2025-01-19T14:00:38.9Z 69817561.841 km
+    end
+
+    it "return the perihelia of a giant planet" do
+      sky = Astronoby::Sky.new(test_ephem_inpop_2000_2050)
+
+      perihelia = sky.jupiter.perihelia
+        .between(Time.utc(2022, 1, 1), Time.utc(2024, 1, 1))
+
+      expect(perihelia.size).to eq(1)
+      expect(perihelia.first.instant.to_time)
+        .to be_within(0.01).of(Time.utc(2023, 1, 20, 11, 41, 25.47))
+      # IMCCE:    2023-01-20T11:41:26.6Z
+      # Skyfield, zero of the geometric radial velocity:
+      #           2023-01-20T11:41:25.47Z
+    end
+
+    it "find every extremum of the distance, as the Sun moves" do
+      sky = Astronoby::Sky.new(test_ephem_inpop_full)
+
+      start_time = Time.utc(2040, 1, 1)
+      end_time = Time.utc(2052, 1, 1)
+
+      perihelia = sky.neptune.perihelia.between(start_time, end_time)
+      aphelia = sky.neptune.aphelia.between(start_time, end_time)
+
+      expect(perihelia.map { _1.instant.to_time.round }).to eq([
+        Time.utc(2042, 9, 3, 12, 24, 47),
+        Time.utc(2050, 6, 29, 15, 35, 48)
+      ])
+      expect(aphelia.map { _1.instant.to_time.round }).to eq([
+        Time.utc(2049, 11, 1, 3, 26, 14)
+      ])
+      # IMCCE:    2042-09-03T12:24:35.0Z, 2050-06-29T15:35:50.0Z,
+      #           2049-11-01T03:25:50.7Z
+      # Skyfield, zero of the geometric radial velocity:
+      #           2042-09-03T12:24:47.00Z, 2050-06-29T15:35:48.13Z
+    end
+
+    it "do not depend on the range searched" do
+      sky = Astronoby::Sky.new(test_ephem_inpop_2000_2050)
+
+      within_year = sky.earth.perihelia
+        .between(Time.utc(2026, 1, 1), Time.utc(2027, 1, 1))
+      from_start = sky.earth.perihelia
+        .from(Astronoby::Instant.from_time(Time.utc(2025, 6, 1)))
+        .first
+
+      expect(from_start.instant).to eq(within_year.first.instant)
+    end
+
+    it "raise for anything but a planet" do
+      sky = Astronoby::Sky.new(test_ephem)
+      vega = Astronoby::DeepSkyObject.new(
+        equatorial_coordinates: Astronoby::Coordinates::Equatorial.new(
+          right_ascension: Astronoby::Angle.from_hms(18, 36, 56.336),
+          declination: Astronoby::Angle.from_dms(38, 47, 1.28)
+        )
+      )
+
+      expect { sky.moon.perihelia }.to raise_error(
+        Astronoby::UnsupportedEventError,
+        "Astronoby::Moon has apogees and perigees, not perihelia"
+      )
+      expect { sky.sun.aphelia }.to raise_error(
+        Astronoby::UnsupportedEventError,
+        "Only planets have aphelia"
+      )
+      expect { sky[vega].perihelia }.to raise_error(
+        Astronoby::UnsupportedEventError,
+        "Only planets have perihelia"
       )
     end
   end
