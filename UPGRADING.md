@@ -81,9 +81,21 @@ The new methods differ from the old ones in a few ways:
 - Moon phases, equinoxes and solstices are searched in the ephemeris.
   Equinoxes and solstices agree with the previous values to about a second,
   and Moon phases with `Astronoby::Events::MoonPhases.phases_for` to about ten
-  seconds.
-  `Astronoby::Events::MoonPhases.phases_for` is not deprecated and still gives
-  the phases without an ephemeris.
+  seconds. `Astronoby::Events::MoonPhases.phases_for` is not deprecated and
+  still gives the phases without an ephemeris.
+
+### UTC and Terrestrial Time are converted with the leap seconds
+
+`Instant.from_time`, `Instant.from_utc_julian_date`, `Instant#to_time`,
+`#to_datetime` and `#to_date` convert between UTC and Terrestrial Time with
+the leap seconds, TT - UTC = 32.184 s + TAI - UTC, instead of ΔT = TT - UT1.
+An instant built from a UTC time moves by UT1 - UTC, up to 0.9 seconds, and so
+does every event time read back in UTC. Instants built from Terrestrial Time do
+not move, but their UTC times do. Before 1961, when UTC did not run yet, ΔT is
+still used.
+
+`Instant#utc_offset` returns TT - UTC in days, as documented, instead of ΔT.
+`Instant#delta_t` still gives ΔT, in seconds.
 
 ### Apparent positions include light deflection
 
@@ -169,6 +181,17 @@ With an ephemeris, the velocities of deep-sky objects given only coordinates
 are now the opposite of the Earth's velocity instead of zero. Positions do not
 change.
 
+### Earth orientation comes from the IERS EOP 20 C04 series
+
+iers 0.4.0 reads UT1 and polar motion for past dates from the IERS EOP 20 C04
+series instead of finals2000A. From 1973, UT1 moves by tens of microseconds
+since 1994 and by up to about 5 ms in the 1970s and 1980s, and sidereal time
+and horizontal coordinates move by up to 70 mas. To keep the previous values:
+
+```rb
+IERS.configure { |config| config.eop_source = :finals }
+```
+
 ### Elongations are measured between astrometric directions
 
 `SolarSystemBody#elongation`, `#eastern?`, `#western?` and the angle of
@@ -188,10 +211,11 @@ shadow. It is now the least angular distance, as seen from Earth's centre, as
 IMCCE dates greatest eclipse. The instant moves by up to 12 seconds for
 penumbral eclipses where the Moon passes far from the axis, and by a few
 seconds for partial ones. The magnitudes, `#gamma`, `#shadow_axis_distance`
-and `#geometry` are taken at the new instant. The contacts do not change. The
-kind of eclipse still follows the magnitudes at greatest eclipse, as IMCCE
-classifies it, so it changes only for an eclipse that grazes the edge of the
-umbra or the penumbra by a few metres.
+and `#geometry` are taken at the new instant. This change alone does not move
+the contacts, which move for another reason, see below. The kind of eclipse
+still follows the magnitudes at greatest eclipse, as IMCCE classifies it, so
+it changes only for an eclipse that grazes the edge of the umbra or the
+penumbra by a few metres.
 
 ### The phase angle is measured at the body
 

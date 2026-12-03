@@ -16,6 +16,10 @@ The length of the path light travels through Earth's atmosphere, relative to the
 
 The angular distance of a celestial object above the observer's local horizon, measured in degrees from 0° (horizon) to 90° (zenith).
 
+### **Apogee and Perigee**
+
+The points of the Moon's orbit farthest from and closest to the Earth. Astronoby finds them where the Moon's distance stops growing or shrinking, with `sky.moon.apogees` and `sky.moon.perigees`.
+
 ### **Apparent Position**
 
 The position of a celestial object as it appears in the sky, corrected for light-time, aberration, and other effects. This is what you actually see when looking through a telescope.
@@ -40,6 +44,10 @@ The projection of Earth's equator onto the celestial sphere. It's the reference 
 
 An imaginary sphere surrounding Earth, on which all celestial objects appear to be located. Used as a reference system for astronomical coordinates.
 
+### **Conjunction**
+
+The instant when a planet and the Sun have the same apparent ecliptic longitude, seen from the Earth's centre.
+
 ### **Constellation**
 
 A region of the sky containing a group of stars that form a recognizable pattern. Astronoby can determine which constellation a celestial body appears to be in.
@@ -48,9 +56,17 @@ A region of the sky containing a group of stars that form a recognizable pattern
 
 The angular distance north or south of the celestial equator, measured in degrees. Positive values are north, negative values are south.
 
+### **ΔT (Delta T)**
+
+The difference TT - UT1 between Terrestrial Time and the time given by the Earth's rotation. It grows irregularly as the Earth's rotation slows, and is about 69 seconds in 2025.
+
 ### **Ecliptic**
 
 The apparent path of the Sun across the celestial sphere throughout the year. It's the plane of Earth's orbit around the Sun.
+
+### **Elongation**
+
+The angle between a planet and the Sun seen from the Earth. Astronoby measures it between astrometric directions, as IMCCE does. A greatest elongation is the largest elongation of Mercury or Venus on one side of the Sun.
 
 ### **Ephemeris**
 
@@ -64,6 +80,10 @@ The two times each year when the Sun crosses the celestial equator, making day a
 
 As seen from the centre of Earth. Geocentric coordinates are useful for calculations but don't account for an observer's specific location.
 
+### **Greatest Eclipse**
+
+The instant of a lunar eclipse when the Moon's centre is closest, in angle, to the axis of Earth's shadow, seen from Earth's centre.
+
 ### **Horizon**
 
 The apparent boundary between Earth and sky as seen by an observer. The local horizon depends on the observer's location and elevation.
@@ -76,9 +96,21 @@ The portion of a celestial body's disk that appears illuminated as seen from Ear
 
 A continuous count of days since January 1, 4713 BCE. Used in astronomy for precise time measurements and calculations.
 
+### **Leap Second**
+
+A second added to UTC, at the end of June or December, to keep it within 0.9 seconds of UT1. Terrestrial Time does not have them, so TT - UTC grows by one second at each.
+
+### **Light Deflection**
+
+The bending of light from a star or a planet by the Sun's gravity, up to 1.75″ at the solar limb and a few milliarcseconds elsewhere in the sky. Apparent positions include it.
+
 ### **Light-Time Correction**
 
 The adjustment made to account for the time it takes light to travel from a celestial object to Earth. Important for accurate position calculations.
+
+### **Lunar Eclipse Contacts**
+
+The instants when the Moon's limb touches the edge of Earth's penumbra or umbra: P1 and P4 (P2 at IMCCE) for the penumbra, U1 to U4 for the umbra.
 
 ### **Magnitude**
 
@@ -96,13 +128,25 @@ Small periodic variations in the orientation of Earth's rotation axis, caused by
 
 The angle between Earth's equatorial plane and the ecliptic plane. Currently about 23.4° and slowly decreasing.
 
+### **Opposition**
+
+The instant when a superior planet's apparent ecliptic longitude is 180° from the Sun's, seen from the Earth's centre.
+
 ### **Parallax**
 
 The apparent shift in position of a nearby object when viewed from different locations. Important for calculating distances to nearby stars.
 
+### **Perihelion and Aphelion**
+
+The points of a planet's orbit closest to and farthest from the Sun. Astronoby finds them where the planet's distance from the Sun's centre stops shrinking or growing, with `sky.earth.perihelia` and `sky.earth.aphelia`, and the same for every planet.
+
 ### **Phase Angle**
 
 The angle between the Sun, a celestial object, and Earth. For planets, this determines how much of the disk is illuminated.
+
+### **Polar Motion**
+
+The wander of the Earth's rotation axis relative to its crust, within about ten metres at the poles, measured by the IERS. It relates the terrestrial frame fixed to the crust (ITRS) to the axis the Earth turns around, and Astronoby applies it when placing the observer in the celestial frame.
 
 ### **Precession**
 
@@ -132,9 +176,17 @@ The reference frame used by the SGP4/SDP4 satellite orbit propagators. It shares
 
 The moment when a celestial object crosses the observer's meridian, reaching its highest point in the sky for that day.
 
+### **TT (Terrestrial Time)**
+
+The uniform time scale in which Astronoby keeps every instant. It runs 32.184 seconds ahead of International Atomic Time, so TT - UTC = 32.184 s + TAI - UTC, which is 69.184 s since 2017.
+
 ### **Twilight**
 
 The period before sunrise and after sunset when the sky is partially illuminated by scattered sunlight. Civil, nautical, and astronomical twilight have different definitions based on the Sun's position below the horizon.
+
+### **UT1**
+
+The time given by the Earth's rotation, which sidereal time and the observer's place in the sky follow. It stays within 0.9 seconds of UTC.
 
 ### **Zenith**
 
@@ -198,9 +250,21 @@ The hour angle of the mean vernal equinox at the Greenwich meridian. It measures
 
 The standard celestial reference system adopted by the IAU. Its axes are defined by the positions of extragalactic radio sources and are practically fixed in space. JPL ephemeris data is given in ICRS-aligned coordinates.
 
+### **Instant**
+
+A moment in time, `Astronoby::Instant`, kept as a Julian Date in Terrestrial Time and converted from and to UTC.
+
 ### **ITRS (International Terrestrial Reference System)**
 
 The standard Earth-fixed reference system, also known as ECEF (Earth-Centered Earth-Fixed). Observer positions in Astronoby are expressed in ITRS before being rotated into the celestial frame.
+
+### **Local Sky**
+
+The sky seen by one observer, `Astronoby::LocalSky`, returned by `sky.over(observer)`. It gives the events that depend on where the observer stands: passes, risings, transits and settings, apart or in one search with `rise_transit_set`, altitude crossings, culminations and twilights.
+
+### **Pass**
+
+One passage of a body across the observer's meridian, `Astronoby::Pass`: its transit, with the rising before it and the setting after it.
 
 ### **Position**
 
@@ -214,13 +278,25 @@ A coordinate system used to specify positions. Astronoby provides geometric, ast
 
 The geodetic reference system used by GPS and Astronoby for specifying observer latitude, longitude, and elevation. Observer coordinates are converted from WGS-84 geodetic to ITRS geocentric Cartesian internally.
 
+### **Series**
+
+The events of one phenomenon over time, `Astronoby::Events::Series`, read for a civil day with `on`, over a range with `between`, or one at a time from an instant with `from`.
+
+### **Sky**
+
+The ephemeris loaded once, `Astronoby::Sky`, through which every body and event is reached: `sky.mars.at(instant)`, `sky.seasons`, `sky.over(observer)`.
+
 ### **SPICE**
 
 A NASA toolkit for computing positions and orientations of Solar System bodies. Astronoby uses SPICE binary kernels (.bsp files) for ephemeris data.
 
+### **Target**
+
+A body in the sky, `Astronoby::Sky::Target`, returned by `sky.mars` or `sky[deep_sky_object]`. It has no instant: `at(instant)` gives the body at an instant, and its methods give the series of its events.
+
 ### **UTC (Coordinated Universal Time)**
 
-The primary time standard used worldwide. All astronomical calculations in Astronoby are based on UTC.
+The primary time standard used worldwide, kept within 0.9 seconds of UT1 by leap seconds. Astronoby takes and gives times in UTC, and converts them to Terrestrial Time for its calculations.
 
 ## Units and Measurements
 

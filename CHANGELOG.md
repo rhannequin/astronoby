@@ -68,8 +68,7 @@ _If you are upgrading: please see [UPGRADING.md]._
   normalisation loses precision on tiny negative values and wraps values
   beyond a full turn, so a proper motion of -188.94 mas/yr came back as
   -190.78 mas/yr. Stars with a negative proper motion were propagated with
-  that error, by up to 0.03″ over a few decades for Aldebaran and Arcturus.
-  The propagated positions now agree with ERFA's `starpm` to 0.0015″
+  that error, by up to 0.03″ over a few decades for Aldebaran and Arcturus
   ([#355])
 * The space velocity of a star now applies the relativistic terms of ERFA's
   `starpv` (Stumpff, 1985), and agrees with it to 1 mm/s. Its radial part
@@ -214,6 +213,8 @@ _If you are upgrading: please see [UPGRADING.md]._
 * Altitude crossings are about 35% faster and twilights 15%, as culminations
   are searched in time order with the hour angle rate they measure. Passes
   are about 20% faster and transits 12% ([#351])
+* Add a `CITATION.cff`, so that GitHub offers to cite the repository and
+  Zenodo can archive releases ([#361])
 * Keep the list of supported kernel types in Astronoby instead of reading
   `Ephem::SPK::TYPES` ([#360])
 * Raise the minimum `ephem` version from 0.5.2 to 0.6.0. All its errors
@@ -225,8 +226,9 @@ _If you are upgrading: please see [UPGRADING.md]._
   tolerance. `docs/accuracy.md` gives the results and explains every known
   difference ([#365])
 * Compare events with Opale's phenomena too: seasons, Moon phases, greatest
-  elongations, oppositions, lunar perigees and apogees, lunar eclipse contacts,
-  and rise, transit, set and twilight times, from 1973 to 2099 ([#367])
+  elongations, oppositions, lunar perigees and apogees and lunar eclipse
+  contacts from 1973 to 2099, and rise, transit, set and twilight times on 120
+  dates from 1973 to 2026 ([#367])
 * Remove the accuracy benchmark in `benchmarks/`, which compared rise, transit
   and set times of 2024 with IMCCE and SunCalc within 5 minutes. The Opale
   comparison checks them to the second, at four observers. The Moon's
@@ -349,6 +351,7 @@ category when `Warning[:deprecated]` is on ([#384]):
 [#358]: https://github.com/rhannequin/astronoby/pull/358
 [#359]: https://github.com/rhannequin/astronoby/pull/359
 [#360]: https://github.com/rhannequin/astronoby/pull/360
+[#361]: https://github.com/rhannequin/astronoby/pull/361
 [#362]: https://github.com/rhannequin/astronoby/pull/362
 [#363]: https://github.com/rhannequin/astronoby/pull/363
 [#365]: https://github.com/rhannequin/astronoby/pull/365
