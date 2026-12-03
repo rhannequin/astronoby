@@ -213,11 +213,35 @@ RSpec.describe Astronoby::Sky::Target do
 
       within_month = sky.moon.perigees
         .between(Time.utc(2025, 1, 1), Time.utc(2025, 2, 1))
-      within_year = sky.moon.perigees
+      searched_from = sky.moon.perigees
         .from(Astronoby::Instant.from_time(Time.utc(2025, 1, 1)))
         .first
 
-      expect(within_year.instant).to eq(within_month.first.instant)
+      expect(searched_from.instant).to eq(within_month.first.instant)
+    end
+
+    it "search a month first when read from a start" do
+      sky = Astronoby::Sky.new(test_ephem)
+      searched_days = []
+      allow(Astronoby::ExtremumCalculator)
+        .to receive(:new).and_wrap_original do |new, **options|
+          calculator = new.call(**options)
+          %i[apoapsis_events_between periapsis_events_between].each do |name|
+            allow(calculator).to receive(name)
+              .and_wrap_original do |search, start_instant, end_instant|
+                searched_days << end_instant.tt - start_instant.tt
+                search.call(start_instant, end_instant)
+              end
+          end
+          calculator
+        end
+      start = Astronoby::Instant.from_time(Time.utc(2025, 3, 1))
+
+      sky.moon.apogees.from(start).first
+      sky.moon.perigees.from(start).first
+
+      expect(searched_days).to all(be_within(1e-6).of(35))
+      expect(searched_days.size).to eq(2)
     end
 
     it "raise for anything but the Moon" do

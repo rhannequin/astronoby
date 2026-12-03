@@ -9,6 +9,7 @@ module Astronoby
       MONTH_IN_DAYS = 31
       HORIZON_IN_DAYS = 100 * YEAR_IN_DAYS
       EXTREMUM_PADDING_IN_DAYS = 20
+      LUNAR_APSIS_PADDING_IN_DAYS = 2
       APSIS_MIN_SAMPLES_PER_PERIOD = 60
       APSIS_MAX_SAMPLE_STEP_IN_DAYS = 30
       # @return [Class, Astronoby::DeepSkyObject] the body class, or the
@@ -110,10 +111,14 @@ module Astronoby
       #   Moon
       def apogees
         lunar_apsides_only!("apogees")
-        series(window: YEAR_IN_DAYS) do |start_instant, end_instant|
+        series(
+          window: YEAR_IN_DAYS,
+          first_window: MONTH_IN_DAYS
+        ) do |start_instant, end_instant|
           Deprecation.nested do
-            lunar_apsis_calculator
-              .apoapsis_events_between(*padded(start_instant, end_instant))
+            lunar_apsis_calculator.apoapsis_events_between(
+              *padded(start_instant, end_instant, LUNAR_APSIS_PADDING_IN_DAYS)
+            )
           end
         end
       end
@@ -126,10 +131,14 @@ module Astronoby
       #   Moon
       def perigees
         lunar_apsides_only!("perigees")
-        series(window: YEAR_IN_DAYS) do |start_instant, end_instant|
+        series(
+          window: YEAR_IN_DAYS,
+          first_window: MONTH_IN_DAYS
+        ) do |start_instant, end_instant|
           Deprecation.nested do
-            lunar_apsis_calculator
-              .periapsis_events_between(*padded(start_instant, end_instant))
+            lunar_apsis_calculator.periapsis_events_between(
+              *padded(start_instant, end_instant, LUNAR_APSIS_PADDING_IN_DAYS)
+            )
           end
         end
       end
@@ -294,9 +303,10 @@ module Astronoby
         ]
       end
 
-      def series(window:, &search)
+      def series(window:, first_window: window, &search)
         Events::Series.new(
           window: window,
+          first_window: first_window,
           horizon: HORIZON_IN_DAYS,
           time_of: :instant.to_proc,
           last_tt: @sky.ephem.coverage.last,

@@ -6,8 +6,16 @@ module Astronoby
     # #from. Nothing is searched until one of them is called.
     class Series
       # @api private
-      def initialize(window:, horizon:, time_of:, last_tt: nil, &search)
+      def initialize(
+        window:,
+        horizon:,
+        time_of:,
+        first_window: window,
+        last_tt: nil,
+        &search
+      )
         @window = window
+        @first_window = first_window
         @horizon = horizon
         @last_tt = last_tt
         @time_of = time_of
@@ -39,9 +47,11 @@ module Astronoby
         )
       end
 
-      # Searches one window at a time, as the events are asked for. Stops at
-      # the end of the ephemeris or after the horizon: a year for a local sky,
-      # a hundred years for the events seen from the centre of the Earth.
+      # Searches one window at a time, as the events are asked for, starting
+      # with a short window when the first event is usually close and doubling
+      # it at each step. Stops at the end of the ephemeris or after the
+      # horizon: a year for a local sky, a hundred years for the events seen
+      # from the centre of the Earth.
       #
       # @param start_time [Astronoby::Instant, Time] start of the search
       # @return [Enumerator::Lazy] the events from that time on
@@ -62,8 +72,9 @@ module Astronoby
 
         Enumerator.new do |yielder|
           window_start = start_tt
+          window = @first_window
           while window_start < limit
-            window_end = [window_start + @window, limit].min
+            window_end = [window_start + window, limit].min
             begin
               events = events_in(
                 Instant.from_terrestrial_time(window_start),
@@ -77,6 +88,7 @@ module Astronoby
             end
             events.each { |event| yielder << event }
             window_start = window_end
+            window = [window * 2, @window].min
           end
         end.lazy
       end

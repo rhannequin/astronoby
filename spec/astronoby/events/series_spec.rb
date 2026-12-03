@@ -55,6 +55,23 @@ RSpec.describe Astronoby::Events::Series do
       expect(windows.size).to eq(2)
     end
 
+    it "doubles a shorter first window up to the window" do
+      windows = []
+      series = described_class.new(
+        window: 1,
+        first_window: 0.25,
+        horizon: 3,
+        time_of: :itself.to_proc
+      ) do |window_start, window_end|
+        windows << window_end.tt - window_start.tt
+        []
+      end
+
+      series.from(instant_at(Time.utc(2025, 10, 1))).to_a
+
+      expect(windows).to eq([0.25, 0.5, 1, 1, 0.25])
+    end
+
     it "stops after the horizon" do
       series = described_class.new(window: 1, horizon: 3, time_of: :itself.to_proc) do |start, _|
         [Astronoby::Instant.from_terrestrial_time(start.tt + 0.5)]
