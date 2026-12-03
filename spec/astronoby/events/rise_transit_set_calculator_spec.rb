@@ -414,6 +414,78 @@ RSpec.describe Astronoby::RiseTransitSetCalculator do
 
         Astronoby.reset_configuration!
       end
+
+      it "raises when the ephemeris does not cover a day another cached" do
+        Astronoby.configuration.cache_enabled = true
+        observer = Astronoby::Observer.new(
+          latitude: Astronoby::Angle.zero,
+          longitude: Astronoby::Angle.zero
+        )
+        date = Date.new(2040, 1, 1)
+        described_class
+          .new(
+            body: Astronoby::Mars,
+            observer: observer,
+            ephem: test_ephem_inpop_2000_2050
+          )
+          .event_on(date)
+        calculator = described_class.new(
+          body: Astronoby::Mars,
+          observer: observer,
+          ephem: test_ephem_inpop
+        )
+
+        expect { calculator.event_on(date) }
+          .to raise_error(Ephem::OutOfRangeError)
+      end
+
+      it "keeps two deep-sky objects apart" do
+        Astronoby.configuration.cache_enabled = true
+        observer = Astronoby::Observer.new(
+          latitude: Astronoby::Angle.from_degrees(51.5072),
+          longitude: Astronoby::Angle.from_degrees(-0.1276)
+        )
+        date = Date.new(2025, 10, 1)
+        sirius = Astronoby::DeepSkyObject.new(
+          equatorial_coordinates: Astronoby::Coordinates::Equatorial.new(
+            right_ascension: Astronoby::Angle.from_hms(6, 45, 8.917),
+            declination: Astronoby::Angle.from_dms(-16, 42, 58.02)
+          )
+        )
+        vega = Astronoby::DeepSkyObject.new(
+          equatorial_coordinates: Astronoby::Coordinates::Equatorial.new(
+            right_ascension: Astronoby::Angle.from_hms(18, 36, 56.336),
+            declination: Astronoby::Angle.from_dms(38, 47, 1.28)
+          )
+        )
+        allow(sirius).to receive(:to_s).and_return("star")
+        allow(vega).to receive(:to_s).and_return("star")
+        described_class.new(body: vega, observer: observer).event_on(date)
+        calculator = described_class.new(body: sirius, observer: observer)
+
+        event = calculator.event_on(date)
+
+        expect(event.transit_time).to eq Time.utc(2025, 10, 1, 6, 5, 53)
+      end
+
+      it "rounds instants to the rise_transit_set precision" do
+        Astronoby.configuration.cache_enabled = true
+        Astronoby.configuration.cache_precision(:rise_transit_set, 1)
+        observer = Astronoby::Observer.new(
+          latitude: Astronoby::Angle.zero,
+          longitude: Astronoby::Angle.zero
+        )
+        date = Date.new(2025, 3, 14)
+        calculator = described_class.new(
+          body: Astronoby::Sun,
+          observer: observer,
+          ephem: test_ephem
+        )
+
+        event = calculator.event_on(date)
+
+        expect(event.transit_time).not_to eq Time.utc(2025, 3, 14, 12, 9, 6)
+      end
     end
   end
 
