@@ -77,6 +77,18 @@ RSpec.describe Astronoby::Seasons do
 
       expect(starts.map(&:kind)).to eq([:december_solstice])
     end
+
+    it "reads dates as civil days in the given offset" do
+      sky = Astronoby::Sky.new(test_ephem)
+
+      starts = sky.seasons.between(
+        Date.new(2025, 6, 20),
+        Date.new(2025, 6, 20),
+        utc_offset: "-03:00"
+      )
+
+      expect(starts.map(&:kind)).to eq([:june_solstice])
+    end
   end
 
   describe "#on" do
@@ -98,6 +110,14 @@ RSpec.describe Astronoby::Seasons do
         .first(2)
 
       expect(starts.map(&:kind)).to eq([:september_equinox, :december_solstice])
+    end
+
+    it "starts at midnight of a date in the given offset" do
+      sky = Astronoby::Sky.new(test_ephem)
+
+      start = sky.seasons.from(Date.new(2025, 6, 21), utc_offset: "-03:00").first
+
+      expect(start.kind).to eq(:september_equinox)
     end
   end
 end

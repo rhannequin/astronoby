@@ -133,6 +133,10 @@ _If you are upgrading: please see [UPGRADING.md]._
   instead of its `to_s`, a memory address that could be reused by another
   object after garbage collection, and computes positions at the rounded
   instant whether the cache is enabled or not ([#377])
+* `AltitudeCrossingCalculator` and `RiseTransitSetCalculator` raise
+  `IncompatibleArgumentsError` for Earth, on which the observer stands. The
+  crossing search never returned, and the rise, transit and set times were
+  those of the geocentre, about 90° below the horizon ([#382])
 
 ### Features
 
@@ -171,7 +175,15 @@ _If you are upgrading: please see [UPGRADING.md]._
   `on`, `between` and `from` read them like any event series ([#349])
 * `sky.moon.apogees` and `sky.moon.perigees` give when the Moon is farthest
   from and closest to Earth, as `Astronoby::ExtremumEvent` objects with the
-  geometric distance as value ([#350])
+  geometric distance ([#350])
+* `sky.earth.perihelia` and `sky.earth.aphelia`, and the same for every
+  planet, give when the planet is closest to and farthest from the Sun, as
+  `Astronoby::ExtremumEvent` objects with the geometric distance from the
+  Sun's centre. They replace `ExtremumCalculator` with the Sun as
+  primary body, whose deprecation warning now names them.
+  `sky.earth.perigees` and `sky.moon.perihelia` raise a message naming the
+  right series ([#378])
+* `ExtremumEvent#distance` gives the extreme distance of an apsis ([#378])
 * `local_sky.culminations(target, refraction: false)` gives the upper and
   lower culminations of a target with its altitude, as
   `Astronoby::AltitudeExtreme` objects, and accepts a limb ([#350])
@@ -181,6 +193,11 @@ _If you are upgrading: please see [UPGRADING.md]._
   `AltitudeCrossingCalculator#crossings_between` accept instants as well as
   times ([#347]), and so do `ConjunctionOppositionCalculator`,
   `GreatestElongationCalculator` and `LunarEclipseCalculator` ([#349])
+* `local_sky.rise_transit_set(target)` gives the risings, transits and
+  settings of a target in one search, as `Astronoby::RiseTransitSetCrossing`
+  objects with an `instant` and a `kind`, each dated by its own instant. A
+  day's three events take about two thirds of the time of `risings`,
+  `transits` and `settings` searched apart ([#379])
 
 ### Improvements
 
@@ -221,8 +238,9 @@ _If you are upgrading: please see [UPGRADING.md]._
 
 ### Deprecations
 
-Each of these prints a warning naming its replacement, once per process, and
-will be removed in 0.14.0 ([#350]):
+Each of these prints a warning naming its replacement, if any, once per
+process, and will be removed in 0.14.0 ([#350]), with the `:deprecated`
+category when `Warning[:deprecated]` is on ([#384]):
 
 * `ephem:` in `SolarSystemBody.at` and `.new`, `DeepSkyObject#at` and
   `orientation:` in `Moon.at` and `.new`, replaced by `Astronoby::Sky`
@@ -243,6 +261,8 @@ will be removed in 0.14.0 ([#350]):
 * `Topocentric.build_from_apparent`, which leaves out the aberration from the
   observer's velocity, replaced by `Topocentric.build_from_astrometric` or
   `observed_by` ([#353])
+* `ExtremumEvent#value`, replaced by `ExtremumEvent#distance`, the name of the
+  quantity it holds, as other events name theirs ([#378])
 
 ### Backward-incompatible changes
 
@@ -337,6 +357,10 @@ will be removed in 0.14.0 ([#350]):
 [#372]: https://github.com/rhannequin/astronoby/pull/372
 [#373]: https://github.com/rhannequin/astronoby/pull/373
 [#377]: https://github.com/rhannequin/astronoby/pull/377
+[#378]: https://github.com/rhannequin/astronoby/pull/378
+[#379]: https://github.com/rhannequin/astronoby/pull/379
+[#382]: https://github.com/rhannequin/astronoby/pull/382
+[#384]: https://github.com/rhannequin/astronoby/pull/384
 
 ## 0.12.0 - 2026-11-24
 
