@@ -77,9 +77,15 @@ module Astronoby
       segments = ephemeris_segments(ephem.type)
       segment1 = segments[0]
       segment2 = segments[1] if segments.size == 2
-      cache_key = CacheKey.generate(:geometric, instant, segment1, segment2)
+      cache_key = CacheKey.generate_for_ephem(
+        :geometric,
+        instant,
+        ephem,
+        segment1,
+        segment2
+      )
 
-      Astronoby.cache.fetch(cache_key) do
+      geometric = Astronoby.cache.fetch(cache_key) do
         state1 = ephem[*segment1].state_at(instant.tt)
 
         if segment2
@@ -110,6 +116,14 @@ module Astronoby
           target_body: self
         )
       end
+      return geometric if geometric.instant == instant
+
+      Geometric.new(
+        position: geometric.position,
+        velocity: geometric.velocity,
+        instant: instant,
+        target_body: self
+      )
     end
 
     # @param _ephem_source [Symbol] the ephemeris source type
@@ -152,7 +166,7 @@ module Astronoby
     # @return [Astronoby::RiseTransitSetEvent,
     #   Array<Astronoby::RiseTransitSetEvent>] Rise, transit, and set events for
     #   the given date or time range.
-    # @deprecated Use {Astronoby::LocalSky#passes} instead
+    # @deprecated Use {Astronoby::LocalSky#rise_transit_set} instead
     def self.rise_transit_set_events(
       observer:,
       ephem:,
@@ -164,7 +178,7 @@ module Astronoby
       Deprecation.warn(self, :rise_transit_set_events) do
         [
           "#{name}.rise_transit_set_events",
-          "sky.over(observer).passes(sky.#{sky_name})"
+          "sky.over(observer).rise_transit_set(sky.#{sky_name})"
         ]
       end
       Deprecation.nested do
@@ -398,19 +412,15 @@ module Astronoby
       return unless sun
 
       @phase_angle ||= begin
-        sun_now = @snapshot.sun_geometric
-        light_time = light_time_seconds
-        body_position = light_time_corrected_position.map(&:m)
         body_velocity = light_time_corrected_velocity.map(&:mps)
-        sun_position = sun_now.position.map(&:m)
-        sun_velocity = sun_now.velocity.map(&:mps)
-        to_sun = Array.new(3) do |i|
-          sun_position[i] - sun_velocity[i] * light_time - body_position[i]
-        end
+        sun_velocity = @snapshot.sun_geometric.velocity.map(&:mps)
         heliocentric_velocity = Array.new(3) do |i|
           body_velocity[i] - sun_velocity[i]
         end
-        sun_from_body = Aberration.corrected_meters(to_sun, heliocentric_velocity)
+        sun_from_body = Aberration.corrected_meters(
+          sun_offset_from_body,
+          heliocentric_velocity
+        )
         sun_direction =
           nutation_matrix * (precession_matrix * Vector[*sun_from_body])
         observer_direction = apparent.position.map { -_1.m }.to_a
@@ -510,6 +520,19 @@ module Astronoby
 
     def nutation_matrix
       @snapshot.nutation_matrix
+    end
+
+    def sun_offset_from_body
+      @sun_offset_from_body ||= begin
+        sun_now = @snapshot.sun_geometric
+        light_time = light_time_seconds
+        body_position = light_time_corrected_position.map(&:m)
+        sun_position = sun_now.position.map(&:m)
+        sun_velocity = sun_now.velocity.map(&:mps)
+        Array.new(3) do |i|
+          sun_position[i] - sun_velocity[i] * light_time - body_position[i]
+        end
+      end
     end
 
     def light_time_corrected_position

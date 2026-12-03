@@ -216,6 +216,16 @@ RSpec.describe Astronoby::LocalSky do
         .to eq([Time.utc(2025, 10, 1, 7, 7, 41)])
     end
 
+    it "accepts a Solar System body class" do
+      sky = Astronoby::Sky.new(test_ephem)
+      local_sky = sky.over(paris)
+
+      settings = local_sky.settings(Astronoby::Sun).on(Date.new(2025, 10, 1))
+
+      expect(settings.map { _1.to_time.round })
+        .to eq([Time.utc(2025, 10, 1, 17, 29, 15)])
+    end
+
     it "finds both events of a short dip below the horizon" do
       sky = Astronoby::Sky.new(test_ephem_inpop_2000_2050)
       local_sky = sky.over(observer_at(64, -99))
@@ -284,6 +294,97 @@ RSpec.describe Astronoby::LocalSky do
     end
   end
 
+  describe "#rise_transit_set" do
+    it "returns the risings, transits and settings of the day, sorted by time" do
+      sky = Astronoby::Sky.new(test_ephem)
+      local_sky = sky.over(paris)
+
+      crossings = local_sky.rise_transit_set(sky.sun).on(Date.new(2025, 10, 1))
+
+      expect(crossings.map(&:kind)).to eq([:rising, :transit, :setting])
+      expect(crossings.map { _1.instant.to_time.round }).to eq(
+        [
+          Time.utc(2025, 10, 1, 5, 50, 23),
+          Time.utc(2025, 10, 1, 11, 40, 15),
+          Time.utc(2025, 10, 1, 17, 29, 15)
+        ]
+      )
+    end
+
+    it "dates each crossing by its own instant, not by its transit" do
+      sky = Astronoby::Sky.new(test_ephem)
+      local_sky = sky.over(paris)
+
+      crossings = local_sky.rise_transit_set(sky.moon).on(Date.new(2025, 12, 6))
+
+      expect(crossings.map { [_1.kind, _1.instant.to_time.round] }).to eq(
+        [
+          [:transit, Time.utc(2025, 12, 6, 0, 47, 12)],
+          [:setting, Time.utc(2025, 12, 6, 9, 39, 17)],
+          [:rising, Time.utc(2025, 12, 6, 17, 5, 9)]
+        ]
+      )
+    end
+
+    it "matches the risings, transits and settings searched apart" do
+      sky = Astronoby::Sky.new(test_ephem)
+      local_sky = sky.over(observer_at(68, 15))
+      start_time = Time.utc(2025, 2, 17)
+      end_time = Time.utc(2025, 2, 23)
+
+      crossings = local_sky
+        .rise_transit_set(sky.moon)
+        .between(start_time, end_time)
+
+      {
+        risings: :rising?,
+        transits: :transit?,
+        settings: :setting?
+      }.each do |series, kind|
+        apart = local_sky.public_send(series, sky.moon).between(start_time, end_time)
+        found = crossings.select(&kind).map { _1.instant.to_time }
+
+        expect(found).to match(apart.map { be_within(0.001).of(_1.to_time) })
+      end
+    end
+
+    it "has only a transit on a day of the midnight sun" do
+      sky = Astronoby::Sky.new(test_ephem)
+      local_sky = sky.over(observer_at(78.2, 15.6))
+
+      crossings = local_sky.rise_transit_set(sky.sun).on(Date.new(2025, 4, 18))
+
+      expect(crossings.map(&:kind)).to eq([:transit])
+    end
+
+    it "has only transits for a star that never sets" do
+      sky = Astronoby::Sky.new(test_ephem)
+      local_sky = sky.over(paris)
+      polaris = Astronoby::DeepSkyObject.new(
+        equatorial_coordinates: Astronoby::Coordinates::Equatorial.new(
+          right_ascension: Astronoby::Angle.from_hms(2, 31, 49),
+          declination: Astronoby::Angle.from_dms(89, 15, 51)
+        )
+      )
+
+      crossings = local_sky.rise_transit_set(polaris).on(Date.new(2025, 10, 1))
+
+      expect(crossings.map { [_1.kind, _1.instant.to_time.round] })
+        .to eq([[:transit, Time.utc(2025, 10, 1, 2, 16, 49)]])
+    end
+
+    it "raises for a limb" do
+      sky = Astronoby::Sky.new(test_ephem)
+      local_sky = sky.over(paris)
+
+      expect { local_sky.rise_transit_set(sky.moon.upper_limb) }.to raise_error(
+        ArgumentError,
+        "Risings, transits and settings follow each body's standard " \
+        "horizon; use crossings for a limb"
+      )
+    end
+  end
+
   describe "near the ends of the ephemeris" do
     it "finds the twilights of the first and last covered days" do
       sky = Astronoby::Sky.new(test_ephem)
@@ -326,6 +427,28 @@ RSpec.describe Astronoby::LocalSky do
       # Skyfield: 2025-01-01T09:09:33.06Z, 2026-01-03T18:49:46.24Z
     end
 
+    it "finds the crossings of a day whose transit is outside the ephemeris" do
+      sky = Astronoby::Sky.new(test_ephem)
+      local_sky = sky.over(observer_at(-33.9, 151.2))
+      first, last = sky.ephem.coverage
+
+      at_start = local_sky.rise_transit_set(sky.sun).between(
+        Astronoby::Instant.from_terrestrial_time(first),
+        Astronoby::Instant.from_terrestrial_time(first + 0.5)
+      )
+      at_end = local_sky.rise_transit_set(sky.sun).between(
+        Astronoby::Instant.from_terrestrial_time(last - 0.5),
+        Astronoby::Instant.from_terrestrial_time(last)
+      )
+
+      expect(at_start.map(&:kind)).to eq([:setting])
+      expect(at_start.first.instant.to_time.round)
+        .to eq(Time.utc(2025, 1, 1, 9, 9, 33))
+      expect(at_end.map(&:kind)).to eq([:rising])
+      expect(at_end.first.instant.to_time.round)
+        .to eq(Time.utc(2026, 1, 3, 18, 49, 46))
+    end
+
     it "searches risings, settings, transits and passes up to the end" do
       sky = Astronoby::Sky.new(test_ephem)
       local_sky = sky.over(paris)
@@ -337,7 +460,7 @@ RSpec.describe Astronoby::LocalSky do
           end_instant.tt - 1.3
         )
 
-        [:risings, :settings, :transits, :passes].each do |series|
+        [:risings, :settings, :transits, :passes, :rise_transit_set].each do |series|
           expect { local_sky.public_send(series, sky.moon).between(start_instant, end_instant) }
             .not_to raise_error
         end
@@ -350,7 +473,7 @@ RSpec.describe Astronoby::LocalSky do
       first, _ = sky.ephem.coverage
       start = Astronoby::Instant.from_terrestrial_time(first - 3)
 
-      [:risings, :settings, :transits, :passes].each do |series|
+      [:risings, :settings, :transits, :passes, :rise_transit_set].each do |series|
         expect { local_sky.public_send(series, sky.sun).from(start).first(1) }
           .to raise_error(::Ephem::OutOfRangeError)
       end
@@ -431,28 +554,59 @@ RSpec.describe Astronoby::LocalSky do
     end
   end
 
-  it "raises for the Earth, on which the observer stands" do
-    sky = Astronoby::Sky.new(test_ephem)
-    local_sky = sky.over(paris)
-
-    message = "The observer stands on the Earth, which has no altitude in " \
-      "their sky"
-
-    expect { local_sky.passes(sky.earth) }
-      .to raise_error(ArgumentError, message)
-    expect { local_sky.crossings(sky.earth, Astronoby::Altitude.true(degrees: 0)) }
-      .to raise_error(ArgumentError, message)
-    expect { local_sky.culminations(sky.earth) }
-      .to raise_error(ArgumentError, message)
-  end
-
   it "raises for something it cannot observe" do
     sky = Astronoby::Sky.new(test_ephem)
     local_sky = sky.over(paris)
 
-    expect { local_sky.risings(Astronoby::Mars) }.to raise_error(
+    expect { local_sky.risings("Mars") }.to raise_error(
       ArgumentError,
-      "Expected a target of the sky or a deep-sky object, got Astronoby::Mars"
+      "Expected a target of the sky, a Solar System body class or a " \
+      "deep-sky object, got \"Mars\""
+    )
+  end
+
+  it "raises for Earth, on which the observer stands" do
+    sky = Astronoby::Sky.new(test_ephem)
+    local_sky = sky.over(paris)
+
+    message = "The observer stands on Earth and cannot observe it"
+
+    expect { local_sky.passes(sky.earth) }
+      .to raise_error(Astronoby::UnsupportedEventError, message)
+    expect { local_sky.crossings(sky.earth, Astronoby::Altitude.true(degrees: 0)) }
+      .to raise_error(Astronoby::UnsupportedEventError, message)
+    expect { local_sky.culminations(sky.earth) }
+      .to raise_error(Astronoby::UnsupportedEventError, message)
+  end
+
+  it "raises for Earth when searching the events of a day" do
+    sky = Astronoby::Sky.new(test_ephem)
+    local_sky = sky.over(paris)
+
+    expect { local_sky.rise_transit_set(sky.earth) }.to raise_error(
+      Astronoby::UnsupportedEventError,
+      "The observer stands on Earth and cannot observe it"
+    )
+  end
+
+  it "raises for the Earth class, on which the observer stands" do
+    sky = Astronoby::Sky.new(test_ephem)
+    local_sky = sky.over(paris)
+
+    expect { local_sky.risings(Astronoby::Earth) }.to raise_error(
+      Astronoby::UnsupportedEventError,
+      "The observer stands on Earth and cannot observe it"
+    )
+  end
+
+  it "raises for the centre of Earth, on which the observer stands" do
+    sky = Astronoby::Sky.new(test_ephem)
+    local_sky = sky.over(paris)
+    altitude = Astronoby::Altitude.apparent(degrees: 0)
+
+    expect { local_sky.crossings(sky.earth.center, altitude) }.to raise_error(
+      Astronoby::UnsupportedEventError,
+      "The observer stands on Earth and cannot observe it"
     )
   end
 

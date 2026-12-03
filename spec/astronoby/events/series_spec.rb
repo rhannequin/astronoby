@@ -20,6 +20,57 @@ RSpec.describe Astronoby::Events::Series do
 
       expect(found).to eq([events[1], events[0]])
     end
+
+    it "covers whole civil days when given dates" do
+      events = [
+        instant_at(Time.utc(2025, 9, 30, 21, 59)),
+        instant_at(Time.utc(2025, 9, 30, 22)),
+        instant_at(Time.utc(2025, 10, 2, 21, 59)),
+        instant_at(Time.utc(2025, 10, 2, 22))
+      ]
+      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) do
+        events
+      end
+
+      found = series.between(
+        Date.new(2025, 10, 1),
+        Date.new(2025, 10, 2),
+        utc_offset: "+02:00"
+      )
+
+      expect(found).to eq(events[1..2])
+    end
+
+    it "starts at midnight of a start date and includes an end time" do
+      events = [
+        instant_at(Time.utc(2025, 9, 30, 23, 59)),
+        instant_at(Time.utc(2025, 10, 1)),
+        instant_at(Time.utc(2025, 10, 1, 12))
+      ]
+      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) do
+        events
+      end
+
+      found = series.between(Date.new(2025, 10, 1), Time.utc(2025, 10, 1, 12))
+
+      expect(found).to eq(events[1..2])
+    end
+
+    it "includes a start time and ends at the next midnight of an end date" do
+      events = [
+        instant_at(Time.utc(2025, 10, 1, 11, 59)),
+        instant_at(Time.utc(2025, 10, 1, 12)),
+        instant_at(Time.utc(2025, 10, 1, 23, 59)),
+        instant_at(Time.utc(2025, 10, 2))
+      ]
+      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) do
+        events
+      end
+
+      found = series.between(Time.utc(2025, 10, 1, 12), Date.new(2025, 10, 1))
+
+      expect(found).to eq(events[1..2])
+    end
   end
 
   describe "#on" do
@@ -71,6 +122,37 @@ RSpec.describe Astronoby::Events::Series do
 
       expect(found.map(&:tt)).to eq([start.tt + 0.5, start.tt + 1.5])
       expect(windows.size).to eq(2)
+    end
+
+    it "starts a second before midnight of a date in the given offset" do
+      starts = []
+      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) do |start, _|
+        starts << start
+        []
+      end
+
+      series.from(Date.new(2025, 10, 1), utc_offset: "+02:00").first
+
+      expect(starts.first.tt)
+        .to be_within(1e-9).of(instant_at(Time.utc(2025, 9, 30, 21, 59, 59)).tt)
+    end
+
+    it "doubles a shorter first window up to the window" do
+      windows = []
+      padding = 1.0 / Astronoby::Constants::SECONDS_PER_DAY
+      series = described_class.new(
+        window: 1,
+        first_window: 0.25,
+        horizon: 3,
+        time_of: :itself.to_proc
+      ) do |window_start, window_end|
+        windows << (window_end.tt - window_start.tt - padding).round(6)
+        []
+      end
+
+      series.from(instant_at(Time.utc(2025, 10, 1))).to_a
+
+      expect(windows).to eq([0.25, 0.5, 1, 1, 0.25])
     end
 
     it "stops after the horizon" do
@@ -183,10 +265,10 @@ RSpec.describe Astronoby::Events::Series do
         .to raise_error(::Ephem::OutOfRangeError, /ends before 2025-10-01/)
     end
 
-    it "raises an ArgumentError for a start that is neither an Instant nor a Time" do
+    it "raises for a start that is neither an Instant, a Time nor a Date" do
       series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) { [] }
 
-      expect { series.from(Date.new(2025, 10, 1)) }
+      expect { series.from("2025-10-01") }
         .to raise_error(Astronoby::UnsupportedFormatError, /Expected an Astronoby::Instant or a Time/)
     end
 

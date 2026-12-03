@@ -14,7 +14,10 @@ public API, please read the upgrading notes for each release.
 `Astronoby::Sky` holds the ephemeris, so that it is given once instead of to
 every call, and `sky.over(observer)` gives what an observer sees. The `ephem:`
 arguments and the calculators they replace still work, print a warning naming
-their replacement once per process, and will be removed in 0.14.0.
+their replacement once per process, and will be removed in 0.14.0. When Ruby
+shows deprecation warnings, with `Warning[:deprecated] = true`, `-w` or
+`-W:deprecated`, these come with the `:deprecated` category, for a
+`Warning.warn` override to filter them.
 
 Load a sky once and share it:
 
@@ -36,10 +39,11 @@ local_sky = sky.over(observer)
 | `Astronoby::Mars.at(instant, ephem: ephem)` | `sky.mars.at(instant)` |
 | `Astronoby::Mars.new(ephem: ephem, instant: instant)` | `sky.mars.at(instant)` |
 | `Astronoby::Moon.new(ephem: ephem, instant: instant, orientation: orientation)` | `sky.moon.at(instant)` |
+| `body.at(instant, ephem: ephem)`, with `body` a class such as `Astronoby::Mars` | `sky[body].at(instant)` |
 | `vega.at(instant, ephem: ephem)` | `sky[vega].at(instant)` |
-| `Astronoby::Mars.rise_transit_set_events(observer:, ephem:, date:)` | `local_sky.passes(sky.mars).on(date)` |
-| `Astronoby::Mars.rise_transit_set_events(observer:, ephem:, start_time:, end_time:)` | `local_sky.passes(sky.mars).between(start_time, end_time)` |
-| `RiseTransitSetCalculator#event_on`, `#events_on`, `#events_between` | `local_sky.passes(target)`, or `risings`, `transits` and `settings` |
+| `Astronoby::Mars.rise_transit_set_events(observer:, ephem:, date:)` | `local_sky.rise_transit_set(sky.mars).on(date)` |
+| `Astronoby::Mars.rise_transit_set_events(observer:, ephem:, start_time:, end_time:)` | `local_sky.rise_transit_set(sky.mars).between(start_time, end_time)` |
+| `RiseTransitSetCalculator#event_on`, `#events_on`, `#events_between` | `local_sky.rise_transit_set(target)` for the events of a day, `local_sky.passes(target)` for whole passages, or `risings`, `transits` and `settings` |
 | `Astronoby::Sun.twilight_events(observer:, ephem:, date:)` | `local_sky.twilights.on(date)` |
 | `TwilightCalculator#event_on`, `#events_between` | `local_sky.twilights` |
 | `TwilightCalculator#time_for_zenith_angle(date:, period_of_the_day:, zenith_angle:)` | `local_sky.crossings(sky.sun, Astronoby::Altitude.true(degrees: 90 - zenith_angle.degrees)).on(date).find { _1.direction == :rising }`, or `:setting` for `:evening` |
@@ -55,7 +59,8 @@ local_sky = sky.over(observer)
 | `ConjunctionOppositionCalculator#conjunction_events_between`, `#opposition_events_between` | `sky.mars.conjunctions`, `sky.mars.oppositions` |
 | `GreatestElongationCalculator#greatest_elongation_events_between` | `sky.venus.greatest_elongations` |
 | `LunarEclipseCalculator#events_between` | `sky.moon.eclipses` |
-| `ExtremumCalculator#apoapsis_events_between`, `#periapsis_events_between`, `#find_extrema` | `sky.moon.apogees`, `sky.moon.perigees` |
+| `ExtremumCalculator#apoapsis_events_between`, `#periapsis_events_between`, `#find_extrema` | `sky.moon.apogees`, `sky.moon.perigees` for the Moon around Earth, `sky.earth.aphelia`, `sky.earth.perihelia` for a planet around the Sun. Other pairs of bodies have no replacement |
+| `ExtremumEvent#value` | `ExtremumEvent#distance` |
 | `Astronoby::Sun.june_solstice(year, ephem: ephem)` | `sky.seasons.in(year).june_solstice` |
 | `Astronoby::EquinoxSolstice.june_solstice(year, ephem)` | `sky.seasons.in(year).june_solstice` |
 | `Astronoby::EquinoxSolstice.new(year, event, ephem).time` | `sky.seasons.in(year)` |
@@ -196,10 +201,8 @@ the body between the Sun, seen from the body when the light left it and
 aberrated by the body's velocity around the Sun, and the centre of the Earth,
 opposite the apparent direction of the body, as IMCCE computes it for apparent
 places. Phase angles of the planets move by up to 23″ and the Moon's by up to
-0.84″.
-`#illuminated_fraction` moves by up to 0.00005 and `#apparent_magnitude` by up
-to 0.001, except for Saturn within some hours of its phase angle crossing 6°,
-where its magnitude formula changes and jumps by 0.05.
+0.84″. `#illuminated_fraction` moves by up to 0.00005 and
+`#apparent_magnitude` by up to 0.001.
 
 ### Lunar eclipse contacts use a calibrated lunar radius
 
