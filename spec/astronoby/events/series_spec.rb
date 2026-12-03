@@ -71,6 +71,15 @@ RSpec.describe Astronoby::Events::Series do
 
       expect(found).to eq(events[1..2])
     end
+
+    it "raises for an end that is neither an Instant, a Time nor a Date" do
+      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) { [] }
+
+      expect { series.between(Date.new(2025, 10, 1), "2025-10-02") }.to raise_error(
+        Astronoby::UnsupportedFormatError,
+        "Expected an Astronoby::Instant, a Time or a Date, got \"2025-10-02\""
+      )
+    end
   end
 
   describe "#on" do
@@ -268,8 +277,10 @@ RSpec.describe Astronoby::Events::Series do
     it "raises for a start that is neither an Instant, a Time nor a Date" do
       series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) { [] }
 
-      expect { series.from("2025-10-01") }
-        .to raise_error(Astronoby::UnsupportedFormatError, /Expected an Astronoby::Instant or a Time/)
+      expect { series.from("2025-10-01") }.to raise_error(
+        Astronoby::UnsupportedFormatError,
+        "Expected an Astronoby::Instant, a Time or a Date, got \"2025-10-01\""
+      )
     end
 
     it "raises when the ephemeris does not cover the start" do

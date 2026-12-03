@@ -65,7 +65,8 @@ module Astronoby
       #
       # @param time [Astronoby::Instant, Time] an instant or a Time object
       # @return [Astronoby::Instant] the instant
-      # @raise [Astronoby::UnsupportedFormatError] if time is neither
+      # @raise [Astronoby::UnsupportedFormatError] if time is neither an
+      #   Instant nor a Time
       def from(time)
         case time
         when Instant then time
