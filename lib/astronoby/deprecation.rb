@@ -22,7 +22,8 @@ module Astronoby
       Kernel.warn(
         "#{subject} is deprecated and will be removed in Astronoby " \
         "#{REMOVAL_VERSION}, #{advice}",
-        uplevel: uplevel + 1
+        uplevel: uplevel + 1,
+        category: Warning[:deprecated] ? :deprecated : nil
       )
     end
 

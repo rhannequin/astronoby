@@ -49,6 +49,38 @@ RSpec.describe Astronoby::Deprecation, :deprecations do
       }.to output(/Old#first.*\n.*Old#second/).to_stderr
     end
 
+    it "tags the warning as deprecated when Ruby shows deprecation warnings" do
+      owner = Class.new
+      allow(Warning).to receive(:warn)
+      shown = Warning[:deprecated]
+
+      begin
+        Warning[:deprecated] = true
+        described_class.warn(owner, :call) { ["Old#call", "sky.call"] }
+      ensure
+        Warning[:deprecated] = shown
+      end
+
+      expect(Warning).to have_received(:warn)
+        .with(/Old#call is deprecated/, category: :deprecated)
+    end
+
+    it "warns without a category when Ruby hides deprecation warnings" do
+      owner = Class.new
+      allow(Warning).to receive(:warn)
+      shown = Warning[:deprecated]
+
+      begin
+        Warning[:deprecated] = false
+        described_class.warn(owner, :call) { ["Old#call", "sky.call"] }
+      ensure
+        Warning[:deprecated] = shown
+      end
+
+      expect(Warning).to have_received(:warn)
+        .with(/Old#call is deprecated/, category: nil)
+    end
+
     it "stays silent inside another deprecated call" do
       owner = Class.new
 

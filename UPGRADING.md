@@ -14,7 +14,10 @@ public API, please read the upgrading notes for each release.
 `Astronoby::Sky` holds the ephemeris, so that it is given once instead of to
 every call, and `sky.over(observer)` gives what an observer sees. The `ephem:`
 arguments and the calculators they replace still work, print a warning naming
-their replacement once per process, and will be removed in 0.14.0.
+their replacement once per process, and will be removed in 0.14.0. When Ruby
+shows deprecation warnings, with `Warning[:deprecated] = true`, `-w` or
+`-W:deprecated`, these come with the `:deprecated` category, for a
+`Warning.warn` override to filter them.
 
 Load a sky once and share it:
 

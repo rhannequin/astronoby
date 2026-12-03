@@ -165,11 +165,11 @@ _If you are upgrading: please see [UPGRADING.md]._
   `on`, `between` and `from` read them like any event series ([#349])
 * `sky.moon.apogees` and `sky.moon.perigees` give when the Moon is farthest
   from and closest to Earth, as `Astronoby::ExtremumEvent` objects with the
-  geometric distance as value ([#350])
+  geometric distance ([#350])
 * `sky.earth.perihelia` and `sky.earth.aphelia`, and the same for every
   planet, give when the planet is closest to and farthest from the Sun, as
   `Astronoby::ExtremumEvent` objects with the geometric distance from the
-  Sun's centre as value. They replace `ExtremumCalculator` with the Sun as
+  Sun's centre. They replace `ExtremumCalculator` with the Sun as
   primary body, whose deprecation warning now names them.
   `sky.earth.perigees` and `sky.moon.perihelia` raise a message naming the
   right series ([#378])
@@ -228,8 +228,9 @@ _If you are upgrading: please see [UPGRADING.md]._
 
 ### Deprecations
 
-Each of these prints a warning naming its replacement, once per process, and
-will be removed in 0.14.0 ([#350]):
+Each of these prints a warning naming its replacement, if any, once per
+process, and will be removed in 0.14.0 ([#350]), with the `:deprecated`
+category when `Warning[:deprecated]` is on ([#384]):
 
 * `ephem:` in `SolarSystemBody.at` and `.new`, `DeepSkyObject#at` and
   `orientation:` in `Moon.at` and `.new`, replaced by `Astronoby::Sky`
@@ -350,6 +351,7 @@ will be removed in 0.14.0 ([#350]):
 [#378]: https://github.com/rhannequin/astronoby/pull/378
 [#379]: https://github.com/rhannequin/astronoby/pull/379
 [#382]: https://github.com/rhannequin/astronoby/pull/382
+[#384]: https://github.com/rhannequin/astronoby/pull/384
 
 ## 0.12.0 - 2026-11-24
 
