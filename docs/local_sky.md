@@ -17,7 +17,7 @@ Each method of the local sky returns an `Astronoby::Events::Series`, which searc
 
 - `on(date, utc_offset: 0)` returns the events of a civil day, from midnight to the next midnight in the given offset.
 - `between(start, finish, utc_offset: 0)` returns the events between two instants (or `Time` objects), both ends included. A `Date` stands for its whole civil day: a start date for its midnight, an end date up to the next midnight.
-- `from(start, utc_offset: 0)` returns a lazy enumerator that searches one day at a time, as events are asked for, from an instant, a `Time`, or the midnight of a `Date`.
+- `from(start, utc_offset: 0)` returns a lazy enumerator that searches one day at a time, as events are asked for, from an instant, a `Time`, or the midnight of a `Date`. Started at the instant of an event, it gives that event first.
 
 ```rb
 local_sky
