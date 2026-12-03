@@ -201,10 +201,8 @@ the body between the Sun, seen from the body when the light left it and
 aberrated by the body's velocity around the Sun, and the centre of the Earth,
 opposite the apparent direction of the body, as IMCCE computes it for apparent
 places. Phase angles of the planets move by up to 23″ and the Moon's by up to
-0.84″.
-`#illuminated_fraction` moves by up to 0.00005 and `#apparent_magnitude` by up
-to 0.001, except for Saturn within some hours of its phase angle crossing 6°,
-where its magnitude formula changes and jumps by 0.05.
+0.84″. `#illuminated_fraction` moves by up to 0.00005 and
+`#apparent_magnitude` by up to 0.001.
 
 ### Lunar eclipse contacts use a calibrated lunar radius
 

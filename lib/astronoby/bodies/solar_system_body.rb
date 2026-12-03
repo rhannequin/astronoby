@@ -412,19 +412,15 @@ module Astronoby
       return unless sun
 
       @phase_angle ||= begin
-        sun_now = @snapshot.sun_geometric
-        light_time = light_time_seconds
-        body_position = light_time_corrected_position.map(&:m)
         body_velocity = light_time_corrected_velocity.map(&:mps)
-        sun_position = sun_now.position.map(&:m)
-        sun_velocity = sun_now.velocity.map(&:mps)
-        to_sun = Array.new(3) do |i|
-          sun_position[i] - sun_velocity[i] * light_time - body_position[i]
-        end
+        sun_velocity = @snapshot.sun_geometric.velocity.map(&:mps)
         heliocentric_velocity = Array.new(3) do |i|
           body_velocity[i] - sun_velocity[i]
         end
-        sun_from_body = Aberration.corrected_meters(to_sun, heliocentric_velocity)
+        sun_from_body = Aberration.corrected_meters(
+          sun_offset_from_body,
+          heliocentric_velocity
+        )
         sun_direction =
           nutation_matrix * (precession_matrix * Vector[*sun_from_body])
         observer_direction = apparent.position.map { -_1.m }.to_a
@@ -524,6 +520,19 @@ module Astronoby
 
     def nutation_matrix
       @snapshot.nutation_matrix
+    end
+
+    def sun_offset_from_body
+      @sun_offset_from_body ||= begin
+        sun_now = @snapshot.sun_geometric
+        light_time = light_time_seconds
+        body_position = light_time_corrected_position.map(&:m)
+        sun_position = sun_now.position.map(&:m)
+        sun_velocity = sun_now.velocity.map(&:mps)
+        Array.new(3) do |i|
+          sun_position[i] - sun_velocity[i] * light_time - body_position[i]
+        end
+      end
     end
 
     def light_time_corrected_position

@@ -106,6 +106,16 @@ _If you are upgrading: please see [UPGRADING.md]._
 * The `Ephem::OutOfRangeError` that event searches raise gives
   `out_of_range_times` as an Array, like the errors ephem raises from 0.6
   ([#360])
+* Include Saturn's rings in its magnitude, with the formula of Mallama and
+  Hilton for phase angles below 6.5° and the tilt of the rings seen from the
+  Earth and from the Sun. Saturn was given for its globe alone, up to 0.8 too
+  faint with the rings open, as in 2032, and up to 0.14 too bright with them
+  nearly edge-on, as in 2025. It now matches Opale within its rounding to
+  0.01. Beyond 6.5°, out of reach from the Earth, the globe's constant is
+  -8.94 instead of -8.888 ([#373])
+* Fix the third-order phase coefficient of Mercury's magnitude, 3.3644e-5
+  instead of 3.3634e-5, which made Mercury too bright by 0.01 at a phase
+  angle of 100° and 0.03 at 145°. It now matches IMCCE ([#373])
 * With the cache enabled, geometric positions and the positions of
   `RiseTransitSetCalculator` are cached per ephemeris. They were shared by
   every ephemeris at the same instant, so a second kernel loaded in the same
@@ -306,11 +316,9 @@ category when `Warning[:deprecated]` is on ([#384]):
   apparent direction of the body. The triangle of Meeus used until now, built
   from the apparent directions of the Sun and the body seen from the Earth,
   left out the body's aberration. Phase angles of the planets move by up to
-  23″ and the Moon's by up to 0.84″, and all now match Opale within 1.3 mas. Illuminated
-  fractions move by up to 0.00005 and apparent magnitudes by up to 0.001.
-  Saturn's magnitude jumps by 0.05 where its phase angle crosses 6°, the bound
-  between the two formulas of Mallama and Hilton, and that crossing moves by
-  some hours ([#371])
+  23″ and the Moon's by up to 0.84″, and all now match Opale within 1.3 mas.
+  Illuminated fractions move by up to 0.00005 and apparent magnitudes by up to
+  0.001 ([#371])
 * Lunar eclipse contacts and magnitudes use a lunar radius of 1737.9 km and
   a 64.15 km atmosphere around Earth's shadow, fitted together against IMCCE
   over the 290 eclipses from 1973 to 2099, instead of the IAU eclipse constant
@@ -347,6 +355,7 @@ category when `Warning[:deprecated]` is on ([#384]):
 [#370]: https://github.com/rhannequin/astronoby/pull/370
 [#371]: https://github.com/rhannequin/astronoby/pull/371
 [#372]: https://github.com/rhannequin/astronoby/pull/372
+[#373]: https://github.com/rhannequin/astronoby/pull/373
 [#377]: https://github.com/rhannequin/astronoby/pull/377
 [#378]: https://github.com/rhannequin/astronoby/pull/378
 [#379]: https://github.com/rhannequin/astronoby/pull/379
