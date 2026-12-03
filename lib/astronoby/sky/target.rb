@@ -9,7 +9,9 @@ module Astronoby
       MONTH_IN_DAYS = 31
       HORIZON_IN_DAYS = 100 * YEAR_IN_DAYS
       EXTREMUM_PADDING_IN_DAYS = 20
-      APSIS_PADDING_IN_DAYS = 2
+      LUNAR_APSIS_PADDING_IN_DAYS = 2
+      APSIS_MIN_SAMPLES_PER_PERIOD = 60
+      APSIS_MAX_SAMPLE_STEP_IN_DAYS = 30
       # @return [Class, Astronoby::DeepSkyObject] the body class, or the
       #   deep-sky object
       attr_reader :body
@@ -104,24 +106,19 @@ module Astronoby
       # When the Moon is farthest from Earth, at its geometric distance.
       #
       # @return [Astronoby::Events::Series] of Astronoby::ExtremumEvent, with
-      #   the distance as value
+      #   its distance
       # @raise [Astronoby::UnsupportedEventError] unless the target is the
       #   Moon
       def apogees
-        moon_only!("apogees")
+        lunar_apsides_only!("apogees")
         series(
           window: YEAR_IN_DAYS,
           first_window: MONTH_IN_DAYS
         ) do |start_instant, end_instant|
           Deprecation.nested do
-            apsis_calculator
-              .apoapsis_events_between(
-                *padded(
-                  start_instant,
-                  end_instant,
-                  padding: APSIS_PADDING_IN_DAYS
-                )
-              )
+            lunar_apsis_calculator.apoapsis_events_between(
+              *padded(start_instant, end_instant, LUNAR_APSIS_PADDING_IN_DAYS)
+            )
           end
         end
       end
@@ -129,24 +126,55 @@ module Astronoby
       # When the Moon is closest to Earth, at its geometric distance.
       #
       # @return [Astronoby::Events::Series] of Astronoby::ExtremumEvent, with
-      #   the distance as value
+      #   its distance
       # @raise [Astronoby::UnsupportedEventError] unless the target is the
       #   Moon
       def perigees
-        moon_only!("perigees")
+        lunar_apsides_only!("perigees")
         series(
           window: YEAR_IN_DAYS,
           first_window: MONTH_IN_DAYS
         ) do |start_instant, end_instant|
           Deprecation.nested do
-            apsis_calculator
-              .periapsis_events_between(
-                *padded(
-                  start_instant,
-                  end_instant,
-                  padding: APSIS_PADDING_IN_DAYS
-                )
-              )
+            lunar_apsis_calculator.periapsis_events_between(
+              *padded(start_instant, end_instant, LUNAR_APSIS_PADDING_IN_DAYS)
+            )
+          end
+        end
+      end
+
+      # When the planet is closest to the Sun, at its geometric distance from
+      # the Sun's centre.
+      #
+      # @return [Astronoby::Events::Series] of Astronoby::ExtremumEvent, with
+      #   its distance
+      # @raise [Astronoby::UnsupportedEventError] unless the target is a
+      #   planet, Earth included
+      def perihelia
+        planet_only!("perihelia")
+        series(window: @body::ORBITAL_PERIOD) do |start_instant, end_instant|
+          Deprecation.nested do
+            solar_apsis_calculator.periapsis_events_between(
+              *padded(start_instant, end_instant, solar_apsis_padding)
+            )
+          end
+        end
+      end
+
+      # When the planet is farthest from the Sun, at its geometric distance
+      # from the Sun's centre.
+      #
+      # @return [Astronoby::Events::Series] of Astronoby::ExtremumEvent, with
+      #   its distance
+      # @raise [Astronoby::UnsupportedEventError] unless the target is a
+      #   planet, Earth included
+      def aphelia
+        planet_only!("aphelia")
+        series(window: @body::ORBITAL_PERIOD) do |start_instant, end_instant|
+          Deprecation.nested do
+            solar_apsis_calculator.apoapsis_events_between(
+              *padded(start_instant, end_instant, solar_apsis_padding)
+            )
           end
         end
       end
@@ -201,11 +229,35 @@ module Astronoby
         raise UnsupportedEventError, "Only the Moon has #{events}"
       end
 
+      def lunar_apsides_only!(events)
+        if orbits_the_sun?
+          raise UnsupportedEventError,
+            "#{name} has perihelia and aphelia, not #{events}"
+        end
+
+        moon_only!(events)
+      end
+
+      def planet_only!(events)
+        return if orbits_the_sun?
+
+        if @body == Moon
+          raise UnsupportedEventError,
+            "#{name} has apogees and perigees, not #{events}"
+        end
+
+        raise UnsupportedEventError, "Only planets have #{events}"
+      end
+
+      def orbits_the_sun?
+        solar_system_body? && (@body.planet? || @body == Earth)
+      end
+
       def conjunction_opposition_calculator
         ConjunctionOppositionCalculator.new(body: @body, ephem: @sky.ephem)
       end
 
-      def apsis_calculator
+      def lunar_apsis_calculator
         ExtremumCalculator.new(
           body: Moon,
           primary_body: Earth,
@@ -213,11 +265,27 @@ module Astronoby
         )
       end
 
-      def padded(
-        start_instant,
-        end_instant,
-        padding: EXTREMUM_PADDING_IN_DAYS
-      )
+      def solar_apsis_calculator
+        ExtremumCalculator.new(
+          body: @body,
+          primary_body: Sun,
+          ephem: @sky.ephem,
+          samples_per_period: solar_apsis_samples_per_period
+        )
+      end
+
+      def solar_apsis_samples_per_period
+        [
+          APSIS_MIN_SAMPLES_PER_PERIOD,
+          (@body::ORBITAL_PERIOD / APSIS_MAX_SAMPLE_STEP_IN_DAYS).ceil
+        ].max
+      end
+
+      def solar_apsis_padding
+        2 * @body::ORBITAL_PERIOD / solar_apsis_samples_per_period
+      end
+
+      def padded(start_instant, end_instant, padding = EXTREMUM_PADDING_IN_DAYS)
         first, last = @sky.ephem.coverage
         [
           Instant.from_terrestrial_time(

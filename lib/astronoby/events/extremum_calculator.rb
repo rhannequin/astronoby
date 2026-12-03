@@ -22,9 +22,10 @@ module Astronoby
     # @param start_time [Time, Astronoby::Instant] Start time
     # @param end_time [Time, Astronoby::Instant] End time
     # @return [Array<Astronoby::ExtremumEvent>] Array of apoapsis events
-    # @deprecated Use {Astronoby::Sky::Target#apogees} instead
+    # @deprecated Use {Astronoby::Sky::Target#apogees} or
+    #   {Astronoby::Sky::Target#aphelia} instead
     def apoapsis_events_between(start_time, end_time)
-      warn_deprecated(:apoapsis_events_between, "sky.moon.apogees")
+      warn_deprecated(:apoapsis_events_between, :maximum)
       extrema_between(
         Instant.from(start_time).tt,
         Instant.from(end_time).tt,
@@ -36,9 +37,10 @@ module Astronoby
     # @param start_time [Time, Astronoby::Instant] Start time
     # @param end_time [Time, Astronoby::Instant] End time
     # @return [Array<Astronoby::ExtremumEvent>] Array of periapsis events
-    # @deprecated Use {Astronoby::Sky::Target#perigees} instead
+    # @deprecated Use {Astronoby::Sky::Target#perigees} or
+    #   {Astronoby::Sky::Target#perihelia} instead
     def periapsis_events_between(start_time, end_time)
-      warn_deprecated(:periapsis_events_between, "sky.moon.perigees")
+      warn_deprecated(:periapsis_events_between, :minimum)
       extrema_between(
         Instant.from(start_time).tt,
         Instant.from(end_time).tt,
@@ -52,18 +54,32 @@ module Astronoby
     # @param end_jd [Float] End time in Julian Date (Terrestrial Time)
     # @param type [Symbol] :maximum or :minimum
     # @return [Array<Astronoby::ExtremumEvent>] Array of extrema events
-    # @deprecated Use {Astronoby::Sky::Target#apogees} or
-    #   {Astronoby::Sky::Target#perigees} instead
+    # @deprecated Use {Astronoby::Sky::Target#apogees},
+    #   {Astronoby::Sky::Target#perigees}, {Astronoby::Sky::Target#aphelia} or
+    #   {Astronoby::Sky::Target#perihelia} instead
     def find_extrema(start_jd, end_jd, type: :maximum)
-      warn_deprecated(:find_extrema, "sky.moon.apogees or sky.moon.perigees")
+      warn_deprecated(:find_extrema, type)
       extrema_between(start_jd, end_jd, type: type)
     end
 
     private
 
-    def warn_deprecated(method_name, replacement)
-      Deprecation.warn(self.class, method_name, uplevel: 2) do
-        ["Astronoby::ExtremumCalculator##{method_name}", replacement]
+    def warn_deprecated(method_name, type)
+      Deprecation.warn(
+        self.class,
+        [method_name, @body, @primary_body],
+        uplevel: 2
+      ) do
+        ["Astronoby::ExtremumCalculator##{method_name}", replacement(type)]
+      end
+    end
+
+    def replacement(type)
+      if @body == Moon && @primary_body == Earth
+        (type == :maximum) ? "sky.moon.apogees" : "sky.moon.perigees"
+      elsif @primary_body == Sun && (@body.planet? || @body == Earth)
+        series = (type == :maximum) ? "aphelia" : "perihelia"
+        "sky.#{@body.sky_name}.#{series}"
       end
     end
 

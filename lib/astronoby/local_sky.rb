@@ -8,6 +8,7 @@ module Astronoby
   # @example
   #   local_sky = sky.over(observer)
   #   local_sky.passes(sky.saturn).on(date)
+  #   local_sky.rise_transit_set(sky.moon).on(date)
   #   local_sky.risings(sky.moon).from(instant).first(3)
   class LocalSky
     WINDOW_IN_DAYS = 1
@@ -82,7 +83,8 @@ module Astronoby
     # Each passage of the target across the meridian, dated by its transit,
     # with the rising before it and the setting after it. Rising and setting
     # follow each body's standard horizon: the Sun's and the Moon's upper
-    # limb, refraction included.
+    # limb, refraction included. For the events of a calendar day, each dated
+    # by its own instant, see {#rise_transit_set}.
     #
     # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
     # @return [Astronoby::Events::Series] of Astronoby::Pass
@@ -100,6 +102,45 @@ module Astronoby
           )
           .map do |rising, transit, setting|
             Pass.new(rising: rising, transit: transit, setting: setting)
+          end
+      end
+    end
+
+    # Risings, transits and settings of the target found in one search, each
+    # dated by its own instant, so that +on(date)+ gives the day's crossings
+    # whichever passage they belong to. Rising and setting follow each body's
+    # standard horizon, as in {#passes}.
+    #
+    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
+    # @return [Astronoby::Events::Series] of Astronoby::RiseTransitSetCrossing
+    def rise_transit_set(target)
+      body = horizon_body(target)
+      calculator, altitude = horizon_search(body)
+
+      series(time_of: :instant.to_proc) do |start_instant, end_instant|
+        search = calculator.search_between(start_instant, end_instant)
+        if unreachable?(body, altitude.angle, start_instant)
+          next search.transits.map do |instant|
+            RiseTransitSetCrossing.new(instant: instant, kind: :transit)
+          end
+        end
+
+        first_tt = start_instant.tt.to_f
+        last_tt = end_instant.tt.to_f
+        search
+          .horizon_events(
+            altitude.angle,
+            first_tt - HORIZON_EVENT_PADDING_IN_DAYS,
+            last_tt + HORIZON_EVENT_PADDING_IN_DAYS,
+            [:rising, :setting],
+            edges: true,
+            rising_from_tt: first_tt,
+            setting_until_tt: last_tt
+          )
+          .flat_map do |instants|
+            instants.zip([:rising, :transit, :setting]).filter_map do |instant, kind|
+              instant && RiseTransitSetCrossing.new(instant: instant, kind: kind)
+            end
           end
       end
     end
