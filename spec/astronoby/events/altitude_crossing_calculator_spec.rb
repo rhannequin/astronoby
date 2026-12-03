@@ -10,6 +10,15 @@ RSpec.describe Astronoby::AltitudeCrossingCalculator do
       }.to raise_error(Astronoby::IncompatibleArgumentsError)
     end
 
+    it "raises for Earth, on which the observer stands" do
+      expect {
+        described_class.new(body: Astronoby::Earth, observer: paris, ephem: nil)
+      }.to raise_error(
+        Astronoby::IncompatibleArgumentsError,
+        "The observer stands on Earth and cannot observe it"
+      )
+    end
+
     it "raises when the reference is unknown" do
       expect {
         sun_calculator(paris, reference: :edge)

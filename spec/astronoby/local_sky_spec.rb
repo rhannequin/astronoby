@@ -531,6 +531,37 @@ RSpec.describe Astronoby::LocalSky do
     )
   end
 
+  it "raises for Earth, on which the observer stands" do
+    sky = Astronoby::Sky.new(test_ephem)
+    local_sky = sky.over(paris)
+
+    expect { local_sky.passes(sky.earth) }.to raise_error(
+      Astronoby::UnsupportedEventError,
+      "The observer stands on Earth and cannot observe it"
+    )
+  end
+
+  it "raises for Earth when searching the events of a day" do
+    sky = Astronoby::Sky.new(test_ephem)
+    local_sky = sky.over(paris)
+
+    expect { local_sky.rise_transit_set(sky.earth) }.to raise_error(
+      Astronoby::UnsupportedEventError,
+      "The observer stands on Earth and cannot observe it"
+    )
+  end
+
+  it "raises for the centre of Earth, on which the observer stands" do
+    sky = Astronoby::Sky.new(test_ephem)
+    local_sky = sky.over(paris)
+    altitude = Astronoby::Altitude.apparent(degrees: 0)
+
+    expect { local_sky.crossings(sky.earth.center, altitude) }.to raise_error(
+      Astronoby::UnsupportedEventError,
+      "The observer stands on Earth and cannot observe it"
+    )
+  end
+
   describe "#inspect" do
     it "shows the observer's coordinates" do
       sky = Astronoby::Sky.new(test_ephem)

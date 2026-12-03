@@ -28,6 +28,11 @@ module Astronoby
     # @param observer [Astronoby::Observer] Observer location
     # @param ephem [::Ephem::SPK, nil] Ephemeris data source
     def initialize(body:, observer:, ephem: nil)
+      if body == Earth
+        raise IncompatibleArgumentsError,
+          "The observer stands on Earth and cannot observe it"
+      end
+
       @body = body
       @observer = observer
       @ephem = ephem

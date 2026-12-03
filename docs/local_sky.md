@@ -149,7 +149,7 @@ end
 
 ## Targets
 
-Every method accepts a target of the sky (`sky.saturn`, `sky[vega]`) or a deep-sky object directly. `crossings` and `culminations` also accept a point of a Solar System body: `sky.moon.center`, `sky.moon.upper_limb` or `sky.moon.lower_limb`.
+Every method accepts a target of the sky (`sky.saturn`, `sky[vega]`) or a deep-sky object directly. `crossings` and `culminations` also accept a point of a Solar System body: `sky.moon.center`, `sky.moon.upper_limb` or `sky.moon.lower_limb`. Every method raises `Astronoby::UnsupportedEventError` for `sky.earth` and `sky.earth.center`, since the observer stands on Earth.
 
 [Sky page]: sky.md
 [Observer page]: observer.md

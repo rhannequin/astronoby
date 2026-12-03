@@ -123,6 +123,10 @@ _If you are upgrading: please see [UPGRADING.md]._
   instead of its `to_s`, a memory address that could be reused by another
   object after garbage collection, and computes positions at the rounded
   instant whether the cache is enabled or not ([#377])
+* `AltitudeCrossingCalculator` and `RiseTransitSetCalculator` raise
+  `IncompatibleArgumentsError` for Earth, on which the observer stands. The
+  crossing search never returned, and the rise, transit and set times were
+  those of the geocentre, about 90° below the horizon ([#382])
 
 ### Features
 
@@ -345,6 +349,7 @@ will be removed in 0.14.0 ([#350]):
 [#377]: https://github.com/rhannequin/astronoby/pull/377
 [#378]: https://github.com/rhannequin/astronoby/pull/378
 [#379]: https://github.com/rhannequin/astronoby/pull/379
+[#382]: https://github.com/rhannequin/astronoby/pull/382
 
 ## 0.12.0 - 2026-11-24
 

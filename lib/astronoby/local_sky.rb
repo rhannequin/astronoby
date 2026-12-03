@@ -37,6 +37,8 @@ module Astronoby
     #   a limb is given
     # @param altitude [Astronoby::Altitude] the altitude to cross
     # @return [Astronoby::Events::Series] of Astronoby::AltitudeCrossing
+    # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
+    #   observer stands
     def crossings(target, altitude)
       body, reference = body_and_reference(target)
       calculator = AltitudeCrossingCalculator.new(
@@ -66,6 +68,8 @@ module Astronoby
     #   refraction, which is held at its value at -1° below that altitude, so
     #   a refracted altitude far below the horizon has no physical meaning
     # @return [Astronoby::Events::Series] of Astronoby::AltitudeExtreme
+    # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
+    #   observer stands
     def culminations(target, refraction: false)
       body, reference = body_and_reference(target)
       calculator = AltitudeCrossingCalculator.new(
@@ -88,6 +92,8 @@ module Astronoby
     #
     # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
     # @return [Astronoby::Events::Series] of Astronoby::Pass
+    # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
+    #   observer stands
     def passes(target)
       calculator, altitude = horizon_search(horizon_body(target))
 
@@ -113,6 +119,8 @@ module Astronoby
     #
     # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
     # @return [Astronoby::Events::Series] of Astronoby::RiseTransitSetCrossing
+    # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
+    #   observer stands
     def rise_transit_set(target)
       body = horizon_body(target)
       calculator, altitude = horizon_search(body)
@@ -147,18 +155,24 @@ module Astronoby
 
     # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
     # @return [Astronoby::Events::Series] of Astronoby::Instant
+    # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
+    #   observer stands
     def risings(target)
       horizon_events(target, :rising)
     end
 
     # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
     # @return [Astronoby::Events::Series] of Astronoby::Instant
+    # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
+    #   observer stands
     def transits(target)
       horizon_events(target, :transit)
     end
 
     # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
     # @return [Astronoby::Events::Series] of Astronoby::Instant
+    # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
+    #   observer stands
     def settings(target)
       horizon_events(target, :setting)
     end
@@ -198,7 +212,7 @@ module Astronoby
     private
 
     def body_and_reference(target)
-      case target
+      body, reference = case target
       when Sky::TargetPoint then [target.target.body, target.reference]
       when Sky::Target then [target.body, :center]
       when DeepSkyObject then [target, :center]
@@ -207,6 +221,13 @@ module Astronoby
           "Expected a target of the sky or a deep-sky object, " \
           "got #{target.inspect}"
       end
+
+      if body == Earth
+        raise UnsupportedEventError,
+          "The observer stands on Earth and cannot observe it"
+      end
+
+      [body, reference]
     end
 
     def horizon_body(target)

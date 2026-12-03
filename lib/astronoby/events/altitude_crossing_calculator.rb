@@ -75,6 +75,11 @@ module Astronoby
           "got #{reference}"
       end
 
+      if body == Earth
+        raise IncompatibleArgumentsError,
+          "The observer stands on Earth and cannot observe it"
+      end
+
       unless body.respond_to?(:at)
         raise IncompatibleArgumentsError,
           "The body must respond to #at(instant, ephem:), got #{body}"

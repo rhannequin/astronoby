@@ -40,14 +40,16 @@ module Astronoby
 
       # @return [Astronoby::Sky::TargetPoint] the top edge of the target's
       #   disk, using its semi-diameter as seen by the observer
-      # @raise [ArgumentError] for a deep-sky object, which has no known size
+      # @raise [ArgumentError] for a deep-sky object, which has no known size,
+      #   and for Earth
       def upper_limb
         limb(:upper_limb)
       end
 
       # @return [Astronoby::Sky::TargetPoint] the bottom edge of the target's
       #   disk, using its semi-diameter as seen by the observer
-      # @raise [ArgumentError] for a deep-sky object, which has no known size
+      # @raise [ArgumentError] for a deep-sky object, which has no known size,
+      #   and for Earth
       def lower_limb
         limb(:lower_limb)
       end
@@ -315,6 +317,10 @@ module Astronoby
       end
 
       def limb(reference)
+        if @body == Earth
+          raise ArgumentError, "Earth has no limb for an observer standing on it"
+        end
+
         if @body.is_a?(DeepSkyObject)
           raise ArgumentError, "A deep-sky object has no limb"
         end
