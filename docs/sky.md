@@ -88,7 +88,7 @@ You can learn more about deep-sky objects on the [Deep-sky Bodies page].
 
 ## Local sky
 
-`sky.over(observer)` gives the sky as seen by an observer, with passes, risings, transits, settings, altitude crossings and twilights. You can learn more on the [Local sky page].
+`sky.over(observer)` gives the sky as seen by an observer, with passes, the risings, transits and settings of a day, altitude crossings and twilights. You can learn more on the [Local sky page].
 
 ## Events of a body
 

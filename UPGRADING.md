@@ -37,9 +37,9 @@ local_sky = sky.over(observer)
 | `Astronoby::Mars.new(ephem: ephem, instant: instant)` | `sky.mars.at(instant)` |
 | `Astronoby::Moon.new(ephem: ephem, instant: instant, orientation: orientation)` | `sky.moon.at(instant)` |
 | `vega.at(instant, ephem: ephem)` | `sky[vega].at(instant)` |
-| `Astronoby::Mars.rise_transit_set_events(observer:, ephem:, date:)` | `local_sky.passes(sky.mars).on(date)` |
-| `Astronoby::Mars.rise_transit_set_events(observer:, ephem:, start_time:, end_time:)` | `local_sky.passes(sky.mars).between(start_time, end_time)` |
-| `RiseTransitSetCalculator#event_on`, `#events_on`, `#events_between` | `local_sky.passes(target)`, or `risings`, `transits` and `settings` |
+| `Astronoby::Mars.rise_transit_set_events(observer:, ephem:, date:)` | `local_sky.rise_transit_set(sky.mars).on(date)` |
+| `Astronoby::Mars.rise_transit_set_events(observer:, ephem:, start_time:, end_time:)` | `local_sky.rise_transit_set(sky.mars).between(start_time, end_time)` |
+| `RiseTransitSetCalculator#event_on`, `#events_on`, `#events_between` | `local_sky.rise_transit_set(target)` for the events of a day, `local_sky.passes(target)` for whole passages, or `risings`, `transits` and `settings` |
 | `Astronoby::Sun.twilight_events(observer:, ephem:, date:)` | `local_sky.twilights.on(date)` |
 | `TwilightCalculator#event_on`, `#events_between` | `local_sky.twilights` |
 | `TwilightCalculator#time_for_zenith_angle(date:, period_of_the_day:, zenith_angle:)` | `local_sky.crossings(sky.sun, Astronoby::Altitude.true(degrees: 90 - zenith_angle.degrees)).on(date).find { _1.direction == :rising }`, or `:setting` for `:evening` |
