@@ -6,7 +6,7 @@ You only need to run this once, it will download and store an ephemeris on your
 file system.
 
 ```rb
-Ephem::IO::Download.call(name: "de421.bsp", target: "tmp/de421.bsp")
+Astronoby::Ephem.download(name: "de421.bsp", target: "tmp/de421.bsp")
 ```
 
 Ephemerides can be large files, but Astronoby provides a tool to drastically
