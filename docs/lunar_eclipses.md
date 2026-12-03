@@ -55,11 +55,11 @@ An eclipse exposes its phases as `Astronoby::LunarEclipsePhase` objects, each wi
 eclipse.penumbral.starting_instant.to_time # => 2025-03-14 03:57:28 UTC (P1)
 eclipse.partial.starting_instant.to_time   # => 2025-03-14 05:09:36 UTC (U1)
 eclipse.total.starting_instant.to_time     # => 2025-03-14 06:26:02 UTC (U2)
-eclipse.total.ending_instant.to_time       # => 2025-03-14 07:31:29 UTC (U3)
+eclipse.total.ending_instant.to_time       # => 2025-03-14 07:31:30 UTC (U3)
 eclipse.partial.ending_instant.to_time     # => 2025-03-14 08:47:55 UTC (U4)
 eclipse.penumbral.ending_instant.to_time   # => 2025-03-14 10:00:08 UTC (P4)
 
-eclipse.total.duration.seconds # => 3927.11 (seconds of totality)
+eclipse.total.duration.seconds # => 3928.32 (seconds of totality)
 ```
 
 For a penumbral eclipse, `#partial` and `#total` are `nil`. For a partial eclipse, `#total` is `nil`.

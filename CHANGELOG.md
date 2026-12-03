@@ -129,7 +129,7 @@ _If you are upgrading: please see [UPGRADING.md]._
 * With the cache enabled, a geometric position read from the cache carries
   the instant it was asked for, not the instant of the call that filled the
   cache. Two frames asked for at the same instant could otherwise be refused
-  by `#separation` as being at different instants ([#377])
+  by `#separation_from` as being at different instants ([#377])
 * The cache of `RiseTransitSetCalculator` follows the `:rise_transit_set`
   precision, which had no effect, and its default is now 9 instead of 5, the
   precision it was actually used with. It keys deep-sky objects on the object

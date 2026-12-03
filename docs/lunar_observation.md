@@ -28,15 +28,15 @@ By default this is the analytic optical plus physical libration from Meeus's ser
 For the libration and the position angle of the axis, you can reach the accuracy of JPL Horizons, Skyfield and IMCCE by also loading a binary PCK lunar orientation kernel, such as `moon_pa_de440_200625.bpc`, which carries the integrated DE440 orientation of the Moon. Load it with the sky, which gives it to the Moon.
 
 ```rb
-sky = Astronoby::Sky.load(
+oriented_sky = Astronoby::Sky.load(
   "tmp/de440.bsp",
   orientation: "tmp/moon_pa_de440_200625.bpc"
 )
 
-moon = sky.moon.at(instant)
+oriented_moon = oriented_sky.moon.at(instant)
 
-moon.libration.latitude.str(:dms)     # => "+0° 27′ 27.7258″"
-moon.position_angle_of_axis.str(:dms) # => "-21° 48′ 32.9625″"
+oriented_moon.libration.latitude.str(:dms)     # => "+0° 27′ 27.7225″"
+oriented_moon.position_angle_of_axis.str(:dms) # => "-21° 48′ 32.9635″"
 ```
 
 The libration is then computed as the selenographic longitude and latitude of the sub-Earth point in the Moon's mean-Earth body-fixed frame, and matches JPL Horizons to better than an arcsecond. Without an orientation kernel the Moon keeps using the analytic method, so this is an opt-in refinement, not a requirement. The `bright_limb_position_angle` and `parallactic_angle` are unaffected and do not need a kernel.
