@@ -61,18 +61,37 @@ pass.setting.to_time.round
 
 Risings and settings follow each body's standard horizon, as on the [Rise, transit and setting times page]: the upper limb of the Sun and the Moon, refraction included.
 
+Use `passes` to follow a target through the whole passage, such as Saturn from its rising in the evening to its setting the next morning. To list what happens on a calendar day, use `rise_transit_set` below: a pass dated on a day can rise the day before, and a rising on that day can belong to the next pass.
+
+## Rise, transit and set of a day
+
+`rise_transit_set` returns the risings, transits and settings of a target as `Astronoby::RiseTransitSetCrossing` objects with an `instant` and a `kind`, sorted by time. Unlike passes, each crossing is dated by its own instant, so `on(date)` gives what happens on that day, as an almanac does, whichever passage it belongs to:
+
+```rb
+local_sky
+  .rise_transit_set(sky.moon)
+  .on(Date.new(2025, 12, 6))
+  .map { |crossing| [crossing.kind, crossing.instant.to_time.round] }
+# => [[:transit, 2025-12-06 00:47:12 UTC],
+#     [:setting, 2025-12-06 09:39:17 UTC],
+#     [:rising, 2025-12-06 17:05:09 UTC]]
+```
+
+`passes(sky.moon).on(Date.new(2025, 12, 6))` gives something else: a single pass, the one that transits at 00:47, with its rising on the 5th. The rising at 17:05 is not in it, because it belongs to the pass that transits on the 7th. `rising?`, `transit?` and `setting?` tell the crossings apart.
+
 ## Risings, transits and settings
 
 `risings`, `transits` and `settings` return the instants of one kind of event:
 
 ```rb
-local_sky.settings(sky.sun)
+local_sky
+  .settings(sky.sun)
   .on(Date.new(2025, 10, 1), utc_offset: "+02:00")
   .map { |instant| instant.to_time.round }
 # => [2025-10-01 17:29:15 UTC]
 ```
 
-Each of them runs its own search. When you need the three, `passes` finds them in one search.
+Each of them runs its own search. When you need more than one kind, `rise_transit_set` finds the three in one search.
 
 ## Crossings
 
