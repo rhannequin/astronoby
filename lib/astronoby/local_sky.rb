@@ -33,8 +33,8 @@ module Astronoby
     end
 
     # @param target [Astronoby::Sky::Target, Astronoby::Sky::TargetPoint,
-    #   Astronoby::DeepSkyObject] what crosses the altitude, its centre unless
-    #   a limb is given
+    #   Astronoby::DeepSkyObject, Class] what crosses the altitude, its centre
+    #   unless a limb is given
     # @param altitude [Astronoby::Altitude] the altitude to cross
     # @return [Astronoby::Events::Series] of Astronoby::AltitudeCrossing
     # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
@@ -62,8 +62,8 @@ module Astronoby
     # points as it crosses the meridian, with its altitude at each.
     #
     # @param target [Astronoby::Sky::Target, Astronoby::Sky::TargetPoint,
-    #   Astronoby::DeepSkyObject] whose altitude is given, its centre unless a
-    #   limb is given
+    #   Astronoby::DeepSkyObject, Class] whose altitude is given, its centre
+    #   unless a limb is given
     # @param refraction [Boolean] whether the altitude includes atmospheric
     #   refraction, which is held at its value at -1° below that altitude, so
     #   a refracted altitude far below the horizon has no physical meaning
@@ -90,7 +90,8 @@ module Astronoby
     # limb, refraction included. For the events of a calendar day, each dated
     # by its own instant, see {#rise_transit_set}.
     #
-    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
+    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject,
+    #   Class]
     # @return [Astronoby::Events::Series] of Astronoby::Pass
     # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
     #   observer stands
@@ -117,7 +118,8 @@ module Astronoby
     # whichever passage they belong to. Rising and setting follow each body's
     # standard horizon, as in {#passes}.
     #
-    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
+    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject,
+    #   Class]
     # @return [Astronoby::Events::Series] of Astronoby::RiseTransitSetCrossing
     # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
     #   observer stands
@@ -153,7 +155,8 @@ module Astronoby
       end
     end
 
-    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
+    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject,
+    #   Class]
     # @return [Astronoby::Events::Series] of Astronoby::Instant
     # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
     #   observer stands
@@ -161,7 +164,8 @@ module Astronoby
       horizon_events(target, :rising)
     end
 
-    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
+    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject,
+    #   Class]
     # @return [Astronoby::Events::Series] of Astronoby::Instant
     # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
     #   observer stands
@@ -169,7 +173,8 @@ module Astronoby
       horizon_events(target, :transit)
     end
 
-    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject]
+    # @param target [Astronoby::Sky::Target, Astronoby::DeepSkyObject,
+    #   Class]
     # @return [Astronoby::Events::Series] of Astronoby::Instant
     # @raise [Astronoby::UnsupportedEventError] for Earth, on which the
     #   observer stands
@@ -212,14 +217,16 @@ module Astronoby
     private
 
     def body_and_reference(target)
+      target = @sky[target] if target.is_a?(Class)
+
       body, reference = case target
       when Sky::TargetPoint then [target.target.body, target.reference]
       when Sky::Target then [target.body, :center]
       when DeepSkyObject then [target, :center]
       else
         raise ArgumentError,
-          "Expected a target of the sky or a deep-sky object, " \
-          "got #{target.inspect}"
+          "Expected a target of the sky, a Solar System body class or a " \
+          "deep-sky object, got #{target.inspect}"
       end
 
       if body == Earth

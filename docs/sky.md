@@ -36,7 +36,7 @@ Loading a kernel reads its segments into memory on first use, so load a sky once
 
 ## Solar System bodies
 
-`sky.sun`, `sky.mercury`, `sky.venus`, `sky.earth`, `sky.moon`, `sky.mars`, `sky.jupiter`, `sky.saturn`, `sky.uranus` and `sky.neptune` return a `Sky::Target`. A target has no instant: `at` gives the body at an instant.
+`sky.sun`, `sky.mercury`, `sky.venus`, `sky.earth`, `sky.moon`, `sky.mars`, `sky.jupiter`, `sky.saturn`, `sky.uranus` and `sky.neptune` return a `Sky::Target`. `sky[Astronoby::Mars]` returns the same target as `sky.mars`, for when the body comes as a class. A target has no instant: `at` gives the body at an instant.
 
 ```rb
 instant = Astronoby::Instant.from_time(Time.utc(2025, 10, 1, 21))
