@@ -72,6 +72,56 @@ RSpec.describe Astronoby::Events::Series do
       expect(found).to eq(events[1..2])
     end
 
+    it "searches only the part of the range the ephemeris covers" do
+      start = instant_at(Time.utc(2025, 10, 1))
+      searched = []
+      series = described_class.new(
+        window: 1,
+        horizon: 10,
+        time_of: :itself.to_proc,
+        coverage: [start.tt + 1, start.tt + 2]
+      ) do |window_start, window_end|
+        searched << [window_start.tt, window_end.tt]
+        []
+      end
+
+      series.between(start, Time.utc(2025, 10, 5))
+
+      expect(searched).to eq([[start.tt + 1, start.tt + 2]])
+    end
+
+    it "raises for a range that ends before the ephemeris starts" do
+      start = instant_at(Time.utc(2025, 10, 1))
+      finish = instant_at(Time.utc(2025, 10, 5))
+      series = described_class.new(
+        window: 1,
+        horizon: 10,
+        time_of: :itself.to_proc,
+        coverage: [finish.tt + 1, finish.tt + 10]
+      ) { [] }
+
+      expect { series.between(start, finish) }
+        .to raise_error(::Ephem::OutOfRangeError, /starts after 2025-10-05/) { |error|
+          expect(error.out_of_range_times).to eq([start.tt, finish.tt])
+        }
+    end
+
+    it "raises for a range that starts after the ephemeris ends" do
+      start = instant_at(Time.utc(2025, 10, 1))
+      finish = instant_at(Time.utc(2025, 10, 5))
+      series = described_class.new(
+        window: 1,
+        horizon: 10,
+        time_of: :itself.to_proc,
+        coverage: [start.tt - 10, start.tt - 1]
+      ) { [] }
+
+      expect { series.between(start, finish) }
+        .to raise_error(::Ephem::OutOfRangeError, /ends before 2025-10-01/) { |error|
+          expect(error.out_of_range_times).to eq([start.tt, finish.tt])
+        }
+    end
+
     it "raises for an end that is neither an Instant, a Time nor a Date" do
       series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) { [] }
 
@@ -108,6 +158,19 @@ RSpec.describe Astronoby::Events::Series do
       found = series.on(Date.new(2025, 10, 1), utc_offset: "+02:00")
 
       expect(found).to eq(events[1..2])
+    end
+
+    it "raises for a day the ephemeris does not cover" do
+      midnight = instant_at(Time.utc(2025, 10, 1))
+      series = described_class.new(
+        window: 1,
+        horizon: 10,
+        time_of: :itself.to_proc,
+        coverage: [midnight.tt - 10, midnight.tt - 1]
+      ) { [] }
+
+      expect { series.on(Date.new(2025, 10, 1)) }
+        .to raise_error(::Ephem::OutOfRangeError, /ends before 2025-10-01/)
     end
 
     it "raises for a day that is not a Date" do

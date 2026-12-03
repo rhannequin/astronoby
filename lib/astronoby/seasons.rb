@@ -33,6 +33,7 @@ module Astronoby
 
     # @api private
     def initialize(ephem:)
+      @coverage = ephem.coverage
       @series = Events::Series.new(
         window: WINDOW_IN_DAYS,
         horizon: HORIZON_IN_DAYS,
@@ -47,9 +48,17 @@ module Astronoby
 
     # @param year [Integer]
     # @return [Astronoby::Seasons::Year] the equinoxes and solstices of the
-    #   year, in UTC
+    #   year, in UTC, nil for those the ephemeris does not cover
     def in(year)
-      starts = between(Time.utc(year), Time.utc(year + 1))
+      first_tt, last_tt = @coverage
+      start_tt = [Instant.from_time(Time.utc(year)).tt, first_tt].max
+      end_tt = [Instant.from_time(Time.utc(year + 1)).tt, last_tt].min
+      return Year.new if start_tt > end_tt
+
+      starts = between(
+        Instant.from_terrestrial_time(start_tt),
+        Instant.from_terrestrial_time(end_tt)
+      )
       Year.new(**starts.to_h { |start| [start.kind, start] })
     end
 

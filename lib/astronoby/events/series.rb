@@ -29,6 +29,8 @@ module Astronoby
       # A date stands for its whole civil day: a start date for its midnight,
       # an end date up to the next midnight.
       #
+      # The part of the range the ephemeris does not cover is left out.
+      #
       # @param start_time [Astronoby::Instant, Time, Date] start of the range
       # @param end_time [Astronoby::Instant, Time, Date] end of the range,
       #   included
@@ -38,21 +40,21 @@ module Astronoby
       # @return [Array] the events in the range, sorted by time
       # @raise [Astronoby::UnsupportedFormatError] if a time is neither an
       #   Instant, a Time nor a Date
+      # @raise [::Ephem::OutOfRangeError] if the ephemeris covers no part of
+      #   the range
       def between(start_time, end_time, utc_offset: 0)
         start_instant = instant_from(start_time, utc_offset)
-        if civil_day?(end_time)
-          events_in(
-            start_instant,
-            midnight(end_time.next_day, utc_offset),
-            include_end: false
-          )
+        include_end = !civil_day?(end_time)
+        end_instant = if include_end
+          instant_from(end_time, utc_offset)
         else
-          events_in(
-            start_instant,
-            instant_from(end_time, utc_offset),
-            include_end: true
-          )
+          midnight(end_time.next_day, utc_offset)
         end
+
+        events_in(
+          *covered(start_instant, end_instant),
+          include_end: include_end
+        )
       end
 
       # @param date [Date] the civil day
@@ -61,6 +63,8 @@ module Astronoby
       # @return [Array] the events from midnight to the next midnight, sorted
       #   by time
       # @raise [Astronoby::UnsupportedFormatError] if date is not a Date
+      # @raise [::Ephem::OutOfRangeError] if the ephemeris covers no part of
+      #   the day
       def on(date, utc_offset: 0)
         unless civil_day?(date)
           raise UnsupportedFormatError, "Expected a Date, got #{date.inspect}"
@@ -137,6 +141,34 @@ module Astronoby
       end
 
       private
+
+      def covered(start_instant, end_instant)
+        if @first_tt && end_instant.tt < @first_tt
+          raise ::Ephem::OutOfRangeError.new(
+            "The ephemeris starts after #{end_instant.to_time}",
+            [start_instant.tt, end_instant.tt]
+          )
+        end
+
+        if @last_tt && start_instant.tt > @last_tt
+          raise ::Ephem::OutOfRangeError.new(
+            "The ephemeris ends before #{start_instant.to_time}",
+            [start_instant.tt, end_instant.tt]
+          )
+        end
+
+        [
+          clamped(start_instant, :max, @first_tt),
+          clamped(end_instant, :min, @last_tt)
+        ]
+      end
+
+      def clamped(instant, bound, limit_tt)
+        return instant unless limit_tt
+
+        tt = [instant.tt, limit_tt].public_send(bound)
+        (tt == instant.tt) ? instant : Instant.from_terrestrial_time(tt)
+      end
 
       def events_in(start_instant, end_instant, include_end:, tolerance: 0)
         first_tt = start_instant.tt - tolerance

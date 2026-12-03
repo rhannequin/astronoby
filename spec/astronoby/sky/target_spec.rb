@@ -420,6 +420,13 @@ RSpec.describe Astronoby::Sky::Target do
       #           2025-01-21T20:30:47.46Z, 2025-01-29T12:35:58.90Z
     end
 
+    it "raises for a range the ephemeris does not cover" do
+      sky = Astronoby::Sky.new(test_ephem)
+
+      expect { sky.moon.phases.between(Time.utc(2030, 1, 1), Time.utc(2030, 2, 1)) }
+        .to raise_error(::Ephem::OutOfRangeError, /ends before 2030-01-01/)
+    end
+
     it "finds them with geometric positions rounded by the cache" do
       Astronoby.configuration.cache_enabled = true
       Astronoby.configuration.cache_precision(:geometric, 5)
