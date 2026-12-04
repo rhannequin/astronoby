@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "astronoby/nutation/iau2006a"
 require "astronoby/nutation/iau2000b"
 require "astronoby/nutation/interpolation"
 
@@ -10,6 +9,8 @@ module Astronoby
   # both the nutation matrix and the individual nutation angles (in
   # longitude and obliquity).
   class Nutation
+    autoload :IAU2006A, "astronoby/nutation/iau2006a"
+
     MODELS = %i[iau2000b iau2006a].freeze
 
     MEMO_MAXIMUM_SIZE = 8_192
@@ -21,6 +22,17 @@ module Astronoby
       # @return [Matrix] The nutation matrix
       def matrix_for(instant)
         new(instant: instant).matrix
+      end
+
+      # Forgets the angles computed and the interpolation nodes. With IAU
+      # 2006/2000A, whether a date is interpolated depends on the dates read
+      # before it in the process, which moves its angles by up to about
+      # 0.05 microarcseconds. Tests comparing exact values can call this first.
+      #
+      # @return [void]
+      def reset
+        @memos.each_value(&:clear)
+        Interpolation.reset
       end
 
       # The nutation angles of a model, kept for each date read so that the

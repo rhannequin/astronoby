@@ -13,7 +13,7 @@ module Accuracy
     Entry = Data.define(:body, :observer, :date, :position)
 
     def self.path_for(layer)
-      File.join(DIRECTORY, "#{layer.name}.csv")
+      File.join(DIRECTORY, "#{layer.fixture}.csv")
     end
 
     def self.fetch(layer, opale: Opale.new, out: $stdout)

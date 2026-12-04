@@ -39,6 +39,9 @@ module Accuracy
   # for single bodies, whose known differences are an order of magnitude
   # apart. `excluded` lists, by body, the dates of samples left out of the
   # statistics, where a documented difference would otherwise hide the rest.
+  #
+  # `nutation_model` is the Astronoby nutation model the layer is computed
+  # with, and `fixture` the name of the fixture it reads, its own by default.
   Layer = Data.define(
     :name,
     :description,
@@ -52,8 +55,18 @@ module Accuracy
     :tolerance,
     :tolerances,
     :excluded,
-    :position
+    :position,
+    :nutation_model,
+    :fixture
   ) do
+    def initialize(nutation_model: :iau2000b, fixture: nil, **fields)
+      super(
+        nutation_model: nutation_model,
+        fixture: fixture || fields.fetch(:name),
+        **fields
+      )
+    end
+
     def topocentric?
       !observers.nil?
     end
@@ -240,6 +253,30 @@ module Accuracy
       },
       excluded: BEHIND_THE_SUN,
       position: HORIZONTAL_ENU
+    )
+  ].freeze
+
+  # The apparent and topocentric layers again, with the IAU 2006/2000A
+  # nutation, against the same fixtures.
+  IAU2006A_LAYERS = [
+    Layer.new(
+      **LAYERS.find { _1.name == "apparent" }.to_h,
+      name: "apparent_iau2006a",
+      description: "Precession and IAU 2006/2000A nutation",
+      nutation_model: :iau2006a,
+      fixture: "apparent",
+      tolerance: {angle_mas: 6.6, range_m: 0.03}
+    ),
+    Layer.new(
+      **LAYERS.find { _1.name == "topocentric" }.to_h,
+      name: "topocentric_iau2006a",
+      description: "Parallax and UTC, IAU 2006/2000A nutation",
+      nutation_model: :iau2006a,
+      fixture: "topocentric",
+      tolerance: {angle_mas: 0.7, range_m: 20},
+      tolerances: {
+        "Moon" => {angle_mas: 11, range_m: 25}
+      }
     )
   ].freeze
 end

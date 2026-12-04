@@ -23,7 +23,7 @@ module Accuracy
     __dir__
   )
 
-  CHECKS = [*LAYERS, ILLUMINATION, *EVENT_SETS].freeze
+  CHECKS = [*LAYERS, *IAU2006A_LAYERS, ILLUMINATION, *EVENT_SETS].freeze
 
   def self.checks(names = nil)
     return CHECKS if names.nil? || names.empty?
@@ -37,7 +37,7 @@ module Accuracy
 
   def self.fetch(check)
     case check
-    when Layer then Fixture.fetch(check)
+    when Layer then Fixture.fetch(check) if check.fixture == check.name
     when IlluminationCheck then IlluminationFixture.fetch(check)
     when EventSet then EventFixture.fetch(check)
     end
@@ -46,7 +46,9 @@ module Accuracy
   def self.compare(check, sky:)
     case check
     when Layer
-      results = Comparison.new(check, sky: sky).results
+      results = with_nutation_model(check.nutation_model) do
+        Comparison.new(check, sky: sky).results
+      end
       Report.new(check, results).print
     when IlluminationCheck
       results = IlluminationComparison.new(check, sky: sky).results
@@ -56,5 +58,13 @@ module Accuracy
       EventReport.new(check, results).print
     end
     results.all?(&:within_tolerance?)
+  end
+
+  def self.with_nutation_model(model)
+    previous = Astronoby.configuration.nutation_model
+    Astronoby.configuration.nutation_model = model
+    yield
+  ensure
+    Astronoby.configuration.nutation_model = previous
   end
 end

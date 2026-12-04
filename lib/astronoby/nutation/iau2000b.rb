@@ -3,8 +3,9 @@
 module Astronoby
   class Nutation
     # The IAU 2000B nutation: the 77 largest lunisolar terms of IAU 2000A and
-    # a fixed offset for the planetary terms, as in SOFA iau_NUT00B. It stays
-    # within 1 milliarcsecond of IAU 2000A between 1995 and 2050.
+    # a fixed offset for the planetary terms, as in SOFA iau_NUT00B. Between
+    # 1900 and 2100, its nutation in longitude stays within 2.8
+    # milliarcseconds of IAU 2000A and its nutation in obliquity within 1.2.
     #
     # Source:
     #  McCarthy & Luzum (2003), Celestial Mechanics and Dynamical Astronomy

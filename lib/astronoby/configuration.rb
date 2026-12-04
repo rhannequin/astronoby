@@ -20,10 +20,13 @@ module Astronoby
     end
 
     # Choose the nutation model: +:iau2000b+, the default, or +:iau2006a+,
-    # within 0.001 milliarcseconds of ERFA. IAU 2000B is within
-    # 2.3 milliarcseconds of IAU 2006/2000A between 1973 and 2026, and a
-    # position at an isolated instant takes two to three times as long with
-    # IAU 2006/2000A.
+    # within 0.001 milliarcseconds of ERFA. Between 1900 and 2100, IAU 2000B
+    # is within 2.8 milliarcseconds of IAU 2006/2000A in longitude and 1.2 in
+    # obliquity, and a position at an isolated instant takes up to about three
+    # times as long with IAU 2006/2000A.
+    #
+    # Changing the model empties the cache. Objects already computed, such as
+    # positions, keep the values of the model they were computed with.
     #
     # @param model [Symbol] +:iau2000b+ or +:iau2006a+
     # @return [Symbol] the model
@@ -35,6 +38,7 @@ module Astronoby
           "#{Nutation::MODELS.map(&:inspect).join(", ")}"
       end
 
+      Cache.instance.clear unless model == @nutation_model
       @nutation_model = model
     end
 

@@ -13,7 +13,9 @@ module Astronoby
     # together, as in a search or a time series, are interpolated.
     #
     # The nodes and the counts of dates read are kept in Hashes shared by the
-    # process, each emptied when it holds 8,192 entries.
+    # process, each emptied when it holds 8,192 entries. A date can then give
+    # slightly different angles from one process to another, depending on the
+    # dates read before it, see {Nutation.reset}.
     module Interpolation
       SPACING = 0.5
 
@@ -44,6 +46,12 @@ module Astronoby
           else
             IAU2006A.angles(julian_date)
           end
+        end
+
+        # @return [void]
+        def reset
+          @nodes.clear
+          @reads.clear
         end
 
         private

@@ -49,7 +49,7 @@ UT1 values for past dates get revised, so the UTC layers can move slightly from 
 
 ## Results
 
-Fixtures retrieved on 2026-11-27, from Opale API 2026.11.09 and library 2026.10.3, compared with ephem 0.6.0, iers 0.4.0 and horologium 0.1.1. Maximum differences:
+Fixtures retrieved on 2026-11-27, from Opale API 2026.11.09 and library 2026.10.3, compared with ephem 0.6.0, iers 0.4.0 and horologium 0.2.0. Maximum differences:
 
 | Layer | Sun | Moon | Planets |
 |---|---|---|---|
@@ -72,9 +72,9 @@ The light time is subtracted from that split TDB, and not from a single Float Ju
 
 ### Nutation and precession
 
-Astronoby uses the IAU 2000B nutation by default, the 77 largest terms of IAU 2000A. It is within 2.3 mas of IAU 2006/2000A between 1973 and 2026 and within 7 mas between 1900 and 2100. That is the 2.4 mas of the topocentric layer.
+Astronoby uses the IAU 2000B nutation by default, the 77 largest terms of IAU 2000A. Between 1900 and 2100, its nutation in longitude is within 2.8 mas of IAU 2006/2000A and its nutation in obliquity within 1.2 mas. With the precession below, that makes the 2.4 mas of the topocentric layer.
 
-With `config.nutation_model = :iau2006a`, Astronoby uses the full IAU 2000A nutation adjusted for the IAU 2006 precession, and its precession and nutation matrix is within 0.001 mas of ERFA's `pnm06a`. The apparent layer then goes down to 6.5 mas, the topocentric layer to 0.65 mas for the Sun and the planets and 10.5 mas for the Moon, and the horizontal layer stays at 2.7 mas and 12.5 mas.
+With `config.nutation_model = :iau2006a`, Astronoby uses the full IAU 2000A nutation adjusted for the IAU 2006 precession, and its precession and nutation matrix is within 0.001 mas of ERFA's `pnm06a`. The apparent layer then goes down to 6.5 mas, the topocentric layer to 0.65 mas for the Sun and the planets and 10.5 mas for the Moon, and the horizontal layer stays at 2.7 mas and 12.5 mas. The `apparent_iau2006a` and `topocentric_iau2006a` layers check these figures against the fixtures of the apparent and topocentric layers.
 
 What remains in the apparent and topocentric layers is the precession. Opale's true equator and equinox of date follows the IAU 2000 precession, as ERFA's `pnm00a`, and Astronoby the IAU 2006 precession, the current IAU model. The two frames are within 0.01 mas at J2000 and move apart away from it: 0.3 mas in 1973, 0.56 mas in 2025, 5.1 mas in 1900 and 6.4 mas in 2100.
 
@@ -133,7 +133,7 @@ The reference data lives in `accuracy/fixtures`, one CSV file per set, with the 
 
 ### Results
 
-Compared with ephem 0.6.0, iers 0.4.0 and horologium 0.1.1:
+Compared with ephem 0.6.0, iers 0.4.0 and horologium 0.2.0:
 
 | Set | Events | Maximum | Root mean square |
 |---|---|---|---|

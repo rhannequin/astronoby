@@ -40,6 +40,33 @@ RSpec.describe Astronoby::Configuration do
       expect(configuration.nutation_model).to eq(:iau2006a)
     end
 
+    it "empties the cache when the model changes" do
+      Astronoby.configuration.cache_enabled = true
+      Astronoby.cache[:key] = :value
+
+      Astronoby.configuration.nutation_model = :iau2006a
+
+      expect(Astronoby.cache[:key]).to be_nil
+    end
+
+    it "keeps the cache when the model is set to the same one" do
+      Astronoby.configuration.cache_enabled = true
+      Astronoby.cache[:key] = :value
+
+      Astronoby.configuration.nutation_model = :iau2000b
+
+      expect(Astronoby.cache[:key]).to eq(:value)
+    end
+
+    it "gives an instant the sidereal time of the current model" do
+      instant = Astronoby::Instant.from_time(Time.utc(2025, 8, 1))
+      iau2000b = instant.gast
+
+      Astronoby.configuration.nutation_model = :iau2006a
+
+      expect(instant.gast).not_to eq(iau2000b)
+    end
+
     it "raises an error for an unsupported model" do
       configuration = described_class.new
 

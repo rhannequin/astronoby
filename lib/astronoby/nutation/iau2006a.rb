@@ -16,9 +16,6 @@ module Astronoby
       RADIANS_PER_UNIT = RADIANS_PER_ARCSECOND / 1e7
       TAU = 2 * Math::PI
 
-      LUNISOLAR = LUNISOLAR_TERMS.map { |term| term.map(&:to_f).freeze }.freeze
-      PLANETARY = PLANETARY_TERMS.map { |term| term.map(&:to_f).freeze }.freeze
-
       class << self
         # @param julian_date [Float] the Julian Date in TT, in days
         # @return [Array(Float, Float)] the nutation in longitude and in
@@ -53,9 +50,9 @@ module Astronoby
 
           dpsi = 0.0
           deps = 0.0
-          i = LUNISOLAR.size - 1
+          i = LUNISOLAR_TERMS.size - 1
           while i >= 0
-            term = LUNISOLAR[i]
+            term = LUNISOLAR_TERMS[i]
             argument = term[0] * l + term[1] * lp + term[2] * f +
               term[3] * d + term[4] * om
             sine = Math.sin(argument)
@@ -84,9 +81,9 @@ module Astronoby
 
           dpsi = 0.0
           deps = 0.0
-          i = PLANETARY.size - 1
+          i = PLANETARY_TERMS.size - 1
           while i >= 0
-            term = PLANETARY[i]
+            term = PLANETARY_TERMS[i]
             argument = term[0] * l + term[1] * f + term[2] * d +
               term[3] * om + term[4] * mercury + term[5] * venus +
               term[6] * earth + term[7] * mars + term[8] * jupiter +

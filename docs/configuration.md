@@ -113,8 +113,8 @@ Astronoby.cache.max_size
 ## Nutation model
 
 Astronoby uses the IAU 2000B nutation by default, the 77 largest terms of the
-IAU 2000A series. It is within 2.3 mas of IAU 2006/2000A between 1973 and 2026
-and within 7 mas between 1900 and 2100.
+IAU 2000A series. Between 1900 and 2100, its nutation in longitude is within
+2.8 mas of IAU 2006/2000A and its nutation in obliquity within 1.2 mas.
 
 For the full IAU 2000A series, adjusted for the IAU 2006 precession as in
 ERFA's `eraNut06a`:
@@ -123,10 +123,17 @@ ERFA's `eraNut06a`:
 Astronoby.configuration.nutation_model = :iau2006a
 ```
 
-Its 1,365 terms make apparent and horizontal positions two to three times
+Its 1,365 terms make apparent and horizontal positions up to about three times
 slower for instants read hours apart or more. Instants read close together, as
 in a search, are interpolated between nodes half a day apart, within
-0.1 microarcseconds of the full series. The [accuracy documentation](accuracy.md)
+0.1 microarcseconds of the full series. Whether an instant is interpolated
+depends on the instants read before it in the process, so its angles can
+differ by up to about 0.05 microarcseconds from one process to another. Tests
+that compare exact values can call `Astronoby::Nutation.reset` first.
+
+Set the model before computing anything: changing it empties the cache, but
+positions and other objects already computed keep the values of the model
+they were computed with. The [accuracy documentation](accuracy.md)
 gives the figures with both models.
 
 
