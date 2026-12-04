@@ -114,4 +114,73 @@ RSpec.describe Astronoby::Nutation do
       end
     end
   end
+
+  describe "::angles" do
+    it "matches ERFA nut06a with IAU 2006/2000A" do
+      # ERFA 2.0.1: nut06a
+      expected = {
+        2451545.0 => [-6.754425598969513e-05, -2.7970831192374137e-05],
+        2460887.5 => [1.8774042560899927e-05, 4.330759478768409e-05],
+        2415020.5 => [8.452092340677671e-05, -1.1102991495414476e-05],
+        2488069.5 => [1.5942613711149338e-05, 4.152098077602092e-05]
+      }
+
+      expected.each do |julian_date, (dpsi, deps)|
+        angles = described_class.angles(julian_date, :iau2006a)
+
+        expect(angles[0]).to be_within(1e-15).of(dpsi)
+        expect(angles[1]).to be_within(1e-15).of(deps)
+      end
+    end
+
+    it "matches ERFA nut00b with IAU 2000B" do
+      # ERFA 2.0.1: nut00b
+      expected = {
+        2451545.0 => [-6.754261253992235e-05, -2.7970923310985653e-05],
+        2460887.5 => [1.8773822447324618e-05, 4.330764098842728e-05],
+        2415020.5 => [8.451870269689317e-05, -1.1103153586825114e-05],
+        2488069.5 => [1.594957642398022e-05, 4.151855368104876e-05]
+      }
+
+      expected.each do |julian_date, (dpsi, deps)|
+        angles = described_class.angles(julian_date, :iau2000b)
+
+        expect(angles[0]).to be_within(1e-15).of(dpsi)
+        expect(angles[1]).to be_within(1e-15).of(deps)
+      end
+    end
+
+    it "interpolates dates read close together within 0.1 microarcseconds" do
+      julian_dates = Array.new(48) { |hour| 2460887.5 + hour / 24.0 }
+      tolerance = Astronoby::Angle.from_degree_arcseconds(1e-7).radians
+
+      julian_dates.each do |julian_date|
+        angles = described_class.angles(julian_date, :iau2006a)
+        series = described_class::IAU2006A.angles(julian_date)
+
+        expect(angles[0]).to be_within(tolerance).of(series[0])
+        expect(angles[1]).to be_within(tolerance).of(series[1])
+      end
+      expect(
+        described_class::Interpolation.instance_variable_get(:@nodes)
+      ).not_to be_empty
+    end
+  end
+
+  context "with the IAU 2006/2000A model" do
+    it "returns the IAU 2006/2000A angles" do
+      Astronoby.configuration.nutation_model = :iau2006a
+      instant = Astronoby::Instant.from_time(Time.utc(2025, 8, 1))
+      nutation = described_class.new(instant: instant)
+
+      aggregate_failures do
+        expect(nutation.nutation_in_longitude.str(:dms))
+          .to eq("+0° 0′ 3.8213″")
+        # Skyfield: +0° 0′ 3.8213″
+        expect(nutation.nutation_in_obliquity.str(:dms))
+          .to eq("+0° 0′ 8.9108″")
+        # Skyfield: +0° 0′ 8.9108″
+      end
+    end
+  end
 end

@@ -110,6 +110,26 @@ Astronoby.cache.max_size
 # => 1000000
 ```
 
+## Nutation model
+
+Astronoby uses the IAU 2000B nutation by default, the 77 largest terms of the
+IAU 2000A series. It is within 2.3 mas of IAU 2006/2000A between 1973 and 2026
+and within 7 mas between 1900 and 2100.
+
+For the full IAU 2000A series, adjusted for the IAU 2006 precession as in
+ERFA's `eraNut06a`:
+
+```rb
+Astronoby.configuration.nutation_model = :iau2006a
+```
+
+Its 1,365 terms make apparent and horizontal positions two to three times
+slower for instants read hours apart or more. Instants read close together, as
+in a search, are interpolated between nodes half a day apart, within
+0.1 microarcseconds of the full series. The [accuracy documentation](accuracy.md)
+gives the figures with both models.
+
+
 [Geometric positions]: reference_frames.md#geometric
 [Topocentric positions]: reference_frames.md#topocentric
 [Moon phases]: moon_phases.md

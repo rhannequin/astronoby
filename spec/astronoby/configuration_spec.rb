@@ -26,4 +26,25 @@ RSpec.describe Astronoby::Configuration do
       expect(key1[1]).not_to eq(key2[1])
     end
   end
+
+  describe "#nutation_model" do
+    it "is IAU 2000B by default" do
+      expect(described_class.new.nutation_model).to eq(:iau2000b)
+    end
+
+    it "can be set to IAU 2006/2000A" do
+      configuration = described_class.new
+
+      configuration.nutation_model = :iau2006a
+
+      expect(configuration.nutation_model).to eq(:iau2006a)
+    end
+
+    it "raises an error for an unsupported model" do
+      configuration = described_class.new
+
+      expect { configuration.nutation_model = :iau1980 }
+        .to raise_error(Astronoby::UnsupportedFormatError, /iau1980/)
+    end
+  end
 end

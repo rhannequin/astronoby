@@ -76,7 +76,7 @@ module Astronoby
     end
 
     # Converts TEME to GCRS using the pragmatic approach: reuse existing
-    # IAU 2006/2000B precession and nutation matrices transposed.
+    # IAU 2006 precession and nutation matrices transposed.
     #
     # The transformation chain is: r_GCRS = PBᵀ * Nᵀ * R₃(EoE) * r_TEME
     #

@@ -70,9 +70,13 @@ Astronoby reads the ephemeris at TDB, as Opale does, with the Julian date split 
 
 The light time is subtracted from that split TDB, and not from a single Float Julian date, which resolves about 40 µs. In that time the Moon moves about 1.2 m around the barycentre, 0.65 mas seen from the Earth, and a retarded instant rounded to a Float put the astrometric Moon up to 1.3 mas away from Opale.
 
-### Nutation
+### Nutation and precession
 
-Astronoby uses the IAU 2000B nutation (77 terms), Opale the IAU 2000A. The difference stays below 2.3 mas between 1973 and 2026 and grows away from J2000, up to 7 mas in 1900 and 2100. IAU 2000B is specified to 1 mas between 1995 and 2050. It is the 2.4 mas of the topocentric layer.
+Astronoby uses the IAU 2000B nutation by default, the 77 largest terms of IAU 2000A. It is within 2.3 mas of IAU 2006/2000A between 1973 and 2026 and within 7 mas between 1900 and 2100. That is the 2.4 mas of the topocentric layer.
+
+With `config.nutation_model = :iau2006a`, Astronoby uses the full IAU 2000A nutation adjusted for the IAU 2006 precession, and its precession and nutation matrix is within 0.001 mas of ERFA's `pnm06a`. The apparent layer then goes down to 6.5 mas, the topocentric layer to 0.65 mas for the Sun and the planets and 10.5 mas for the Moon, and the horizontal layer stays at 2.7 mas and 12.5 mas.
+
+What remains in the apparent and topocentric layers is the precession. Opale's true equator and equinox of date follows the IAU 2000 precession, as ERFA's `pnm00a`, and Astronoby the IAU 2006 precession, the current IAU model. The two frames are within 0.01 mas at J2000 and move apart away from it: 0.3 mas in 1973, 0.56 mas in 2025, 5.1 mas in 1900 and 6.4 mas in 2100.
 
 ### Polar motion of the observer
 

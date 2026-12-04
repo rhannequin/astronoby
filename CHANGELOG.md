@@ -227,6 +227,15 @@ _If you are upgrading: please see [UPGRADING.md]._
 
 ### Improvements
 
+* Add the IAU 2006/2000A nutation, with
+  `Astronoby.configuration.nutation_model = :iau2006a`. The precession and
+  nutation matrix is then within 0.001 mas of ERFA's `pnm06a`, and
+  topocentric positions of the Sun and the planets are within 0.65 mas of
+  Opale between 1973 and 2026, instead of 2.4 mas. IAU 2000B stays the default
+* Compute nutation once per instant, instead of once for each angle and each
+  caller. Apparent positions are about 27% faster, horizontal positions 40%,
+  and searches for seasons, Moon phases, oppositions and rise, transit and set
+  times 23 to 38%, without the cache
 * Share Earth's and the Sun's positions, precession and nutation between bodies
   at the same instant. Elongation, phase angle and magnitude are about 30%
   faster, conjunction and opposition searches 25% and lunar eclipse searches
@@ -295,6 +304,9 @@ category when `Warning[:deprecated]` is on ([#384]):
 
 ### Backward-incompatible changes
 
+* `Nutation::NUTATION_TERMS`, `Nutation::IAU2000B_DPSI_CORRECTION` and
+  `Nutation::IAU2000B_DEPS_CORRECTION` move to `Nutation::IAU2000B::TERMS`,
+  `PLANETARY_DPSI` and `PLANETARY_DEPS`, in 0.1 microarcseconds as before
 * Raise the minimum `iers` version from 0.3.1 to 0.4.0, which reads Earth
   orientation for past dates from the IERS EOP 20 C04 series instead of
   finals2000A. From 1973, UT1 moves by tens of microseconds since 1994, by up
