@@ -160,9 +160,9 @@ _If you are upgrading: please see [UPGRADING.md]._
   8% slower. Reading only geometric positions takes about 4 µs more per
   instant, up to 41% slower, greatest elongations 18%, and seasons without
   the cache 35%. The light time converges to 1e-10 s instead of 1e-12 s,
-  5 µm for Mercury, which saves an iteration
+  5 µm for Mercury, which saves an iteration ([#388])
 * End `Ephem#coverage` 2 ms before the kernels, so that the TDB of its last
-  TT date is still covered
+  TT date is still covered ([#388])
 
 ### Features
 
@@ -393,6 +393,7 @@ category when `Warning[:deprecated]` is on ([#384]):
 [#382]: https://github.com/rhannequin/astronoby/pull/382
 [#384]: https://github.com/rhannequin/astronoby/pull/384
 [#386]: https://github.com/rhannequin/astronoby/pull/386
+[#388]: https://github.com/rhannequin/astronoby/pull/388
 
 ## 0.12.0 - 2026-11-24
 

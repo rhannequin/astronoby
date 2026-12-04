@@ -247,7 +247,10 @@ module Astronoby
     # evaluates, with its slow part interpolated by horologium, within a
     # nanosecond of the full series. It is about 50 times faster for instants
     # read close together, and costs about as much as the full series for an
-    # instant read alone.
+    # instant read alone. Whether a date is interpolated depends on the dates
+    # read before it in the process, so the same instant can differ by up to
+    # 0.3 nanoseconds from one process to another, which moves positions by
+    # micrometres at most.
     #
     # @api private
     # @return [Array<Float>] the whole Julian Date and its fraction of a day

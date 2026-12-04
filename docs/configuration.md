@@ -87,6 +87,12 @@ end
 All geometric positions of the same celestial body within 0.86 seconds will be
 rounded and cached.
 
+With the default precision of `9`, geometric positions within 86 microseconds
+share an entry. That includes the iterations of the light-time correction, so
+astrometric and later positions with the cache enabled can differ from those
+without it by up to about 1 m for Mercury, 0.003 mas. The figures
+of the [accuracy documentation](accuracy.md) are without the cache.
+
 ## Cache size
 
 Cache has limited and configurable capacity, set by default to 10,000 stored
