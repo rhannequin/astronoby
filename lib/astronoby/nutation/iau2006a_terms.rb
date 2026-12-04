@@ -3,8 +3,10 @@
 module Astronoby
   class Nutation
     module IAU2006A
-      # The series of the IAU 2000A nutation, from the IERS Conventions (2010),
-      # tables 5.3a and 5.3b, in the order and units of SOFA iau_NUT00A.
+      # The IAU 2000A nutation series of Mathews, Herring & Buffett (2002),
+      # Journal of Geophysical Research 107, B4, 2068, given in the IERS
+      # Conventions (2010), tables 5.3a and 5.3b. The terms are in the order and
+      # units of SOFA iau_NUT00A, as it tabulates them.
       #
       # Each lunisolar term holds the multipliers of l, l', F, D and Ω, then
       # the coefficients of sin and t sin and cos in longitude, and of cos and
@@ -690,6 +692,9 @@ module Astronoby
         [2, 0, 2, 4, 1, -3, 0, 0, 2, 0, 0]
       ].map { |term| term.map(&:to_f).freeze }.freeze
 
+      # The planetary terms of the same series and tables, in the order and
+      # units of SOFA iau_NUT00A.
+      #
       # Each planetary term holds the multipliers of l, F, D, Ω, the mean
       # longitudes of Mercury to Neptune and the general precession in
       # longitude, then the coefficients of sin and cos in longitude and of sin

@@ -15,10 +15,14 @@ module Astronoby
       RADIANS_PER_UNIT = RADIANS_PER_ARCSECOND / 1e7
       ARCSECONDS_PER_TURN = 1_296_000.0
 
-      # In 0.1 microarcseconds.
+      # The offsets standing for the planetary terms, from McCarthy & Luzum
+      # (2003), in 0.1 microarcseconds.
       PLANETARY_DPSI = -0.000135e7
       PLANETARY_DEPS = 0.000388e7
 
+      # The 77 terms of McCarthy & Luzum (2003), as SOFA iau_NUT00B tabulates
+      # them.
+      #
       # Each term holds the multipliers of l, l', F, D and Ω, then the
       # coefficients of sin, t sin and cos in longitude, and of cos, t cos and
       # sin in obliquity, in 0.1 microarcseconds.
@@ -137,6 +141,8 @@ module Astronoby
 
         private
 
+        # The Delaunay arguments, linear in t, from Simon et al. (1994), as in
+        # SOFA iau_NUT00B
         def fundamental_argument(c0, c1, t)
           ((c0 + c1 * t) % ARCSECONDS_PER_TURN) * RADIANS_PER_ARCSECOND
         end

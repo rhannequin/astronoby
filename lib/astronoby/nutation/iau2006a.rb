@@ -26,6 +26,8 @@ module Astronoby
           dpsi, deps = lunisolar(t)
           planetary_dpsi, planetary_deps = planetary(t)
 
+          # Wallace & Capitaine (2006), Astronomy & Astrophysics 459, 981,
+          # as in SOFA iau_NUT06A
           factor = -2.7774e-6 * t
           [
             (dpsi + planetary_dpsi) * RADIANS_PER_UNIT *
@@ -36,6 +38,9 @@ module Astronoby
 
         private
 
+        # The Delaunay arguments, in arcseconds, from Simon et al. (1994),
+        # Astronomy & Astrophysics 282, 663, as in the IERS Conventions (2010),
+        # equation 5.43, and SOFA iau_FAL03 to iau_FAOM03.
         def lunisolar(t)
           l = fundamental_argument(t, 485868.249036, 1717915923.2178,
             31.8792, 0.051635, -0.00024470)
@@ -64,6 +69,10 @@ module Astronoby
           [dpsi, deps]
         end
 
+        # The arguments of the planetary terms, in radians, as SOFA iau_NUT00A
+        # computes them: l, F, D, Ω and Neptune from Mathews, Herring &
+        # Buffett (2002), and Mercury to Uranus and the general precession
+        # in longitude from the IERS Conventions (2010), equation 5.44.
         def planetary(t)
           l = (2.35555598 + 8328.6914269554 * t) % TAU
           f = (1.627905234 + 8433.466158131 * t) % TAU

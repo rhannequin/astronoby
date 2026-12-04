@@ -131,10 +131,11 @@ depends on the instants read before it in the process, so its angles can
 differ by up to about 0.05 microarcseconds from one process to another. Tests
 that compare exact values can call `Astronoby::Nutation.reset` first.
 
-Set the model before computing anything: changing it empties the cache, but
-positions and other objects already computed keep the values of the model
-they were computed with. The [accuracy documentation](accuracy.md)
-gives the figures with both models.
+Changing the model empties the cache, so everything computed after the change
+uses the new model. Objects you already hold, such as a position computed
+before the change, keep the values they were computed with: compute them again,
+or set the model before computing anything. The
+[accuracy documentation](accuracy.md) gives the figures with both models.
 
 
 [Geometric positions]: reference_frames.md#geometric
