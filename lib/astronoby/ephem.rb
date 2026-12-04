@@ -8,6 +8,7 @@ module Astronoby
   # another.
   class Ephem
     LIGHT_TIME_MARGIN_IN_DAYS = 0.25
+    TDB_MARGIN_IN_DAYS = 0.002 / 86_400
     SUPPORTED_TYPES = [::Ephem::SPK::INPOP, ::Ephem::SPK::JPL_DE].freeze
     private_constant :SUPPORTED_TYPES
 
@@ -94,7 +95,7 @@ module Astronoby
             "The kernels have no dates at which they cover every body they hold"
         end
 
-        [first + LIGHT_TIME_MARGIN_IN_DAYS, last]
+        [first + LIGHT_TIME_MARGIN_IN_DAYS, last - TDB_MARGIN_IN_DAYS]
       end
     end
 

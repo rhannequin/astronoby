@@ -36,5 +36,27 @@ RSpec.describe Astronoby::Orientation do
         Astronoby::OrientationOutOfRangeError, /Orientation kernel covers/
       )
     end
+
+    it "raises when the kernel covers the TT of the instant but not its TDB" do
+      pck = test_orientation.instance_variable_get(:@pck)
+      start_jd = pck.segments.map(&:start_jd).min
+      end_jd = pck.segments.map(&:end_jd).max
+      tdb_minus_tt_at_end =
+        Astronoby::Instant.from_terrestrial_time(end_jd).tdb_parts.sum - end_jd
+      instant = if tdb_minus_tt_at_end.positive?
+        Astronoby::Instant.from_terrestrial_time(end_jd - tdb_minus_tt_at_end / 2)
+      else
+        tdb_minus_tt_at_start =
+          Astronoby::Instant.from_terrestrial_time(start_jd).tdb_parts.sum -
+          start_jd
+        Astronoby::Instant.from_terrestrial_time(
+          start_jd - tdb_minus_tt_at_start / 2
+        )
+      end
+
+      expect { test_orientation.rotation_for(instant) }.to raise_error(
+        Astronoby::OrientationOutOfRangeError, /Orientation kernel covers/
+      )
+    end
   end
 end

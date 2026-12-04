@@ -70,7 +70,7 @@ RSpec.describe Astronoby::Neptune do
       # Skyfield: +0° 24′ 59.8″
 
       expect(geometric.distance.au)
-        .to eq(29.88455020171833)
+        .to eq(29.88455020171849)
       # IMCCE:    29.884551127591
       # Skyfield: 29.88455020171849
     end
@@ -138,7 +138,7 @@ RSpec.describe Astronoby::Neptune do
       # Skyfield: +1° 58′ 46.1″
 
       expect(astrometric.distance.au)
-        .to eq(29.266429802896017)
+        .to eq(29.266429803007743)
       # IMCCE:    29.26643067546
       # Skyfield: 29.266429803007693
     end
@@ -152,7 +152,7 @@ RSpec.describe Astronoby::Neptune do
       astrometric = planet.astrometric
 
       expect(astrometric.velocity.to_a.map(&:mps).map { _1.round(5) })
-        .to eq([-22823.14626, -11920.06868, -5288.91522])
+        .to eq([-22823.14626, -11920.06867, -5288.91522])
       # IMCCE:    -22823.14506 -11920.06984 -5288.91559
       # Skyfield: -22823.14626 -11920.06867 -5288.9152
     end
@@ -205,7 +205,7 @@ RSpec.describe Astronoby::Neptune do
       # Note: mean of date distance doesn't really make sense
       # Prefer astrometric.distance
       expect(mean_of_date.distance.au)
-        .to eq(29.266441130958686)
+        .to eq(29.266441131070412)
       # IMCCE: 29.266442003616
     end
 
@@ -218,7 +218,7 @@ RSpec.describe Astronoby::Neptune do
       mean_of_date = planet.mean_of_date
 
       expect(mean_of_date.velocity.to_a.map(&:mps).map { _1.round(5) })
-        .to eq([-22741.46555, -12050.39796, -5345.5358])
+        .to eq([-22741.46556, -12050.39795, -5345.53579])
       # IMCCE:  -22741.46431  -12050.39917  -5345.53618
     end
   end
@@ -274,7 +274,7 @@ RSpec.describe Astronoby::Neptune do
       # Note: apparent distance doesn't really make sense
       # Prefer astrometric.distance
       expect(apparent.distance.au)
-        .to eq(29.266429802896017)
+        .to eq(29.266429803007743)
       # IMCCE:    29.26643067546
       # Skyfield: 29.26642980300769
     end

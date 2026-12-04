@@ -70,7 +70,7 @@ RSpec.describe Astronoby::Mars do
       # Skyfield: +149° 27′ 17.0″
 
       expect(geometric.distance.au)
-        .to eq(1.6665243269538184)
+        .to eq(1.666524326957651)
       # IMCCE:    1.666524219608
       # Skyfield: 1.66652432695766
     end
@@ -138,7 +138,7 @@ RSpec.describe Astronoby::Mars do
       # Skyfield: +113° 35′ 57.8″
 
       expect(astrometric.distance.au)
-        .to eq(1.1389892519139493)
+        .to eq(1.1389892520920513)
       # IMCCE:    1.138989267589
       # Skyfield: 1.138989252092628
     end
@@ -205,7 +205,7 @@ RSpec.describe Astronoby::Mars do
       # Note: mean of date distance doesn't really make sense
       # Prefer astrometric.distance
       expect(mean_of_date.distance.au)
-        .to eq(1.1389410538292528)
+        .to eq(1.1389410540059868)
       # IMCCE: 1.1389410695
     end
 
@@ -218,7 +218,7 @@ RSpec.describe Astronoby::Mars do
       mean_of_date = planet.mean_of_date
 
       expect(mean_of_date.velocity.to_a.map(&:mps).map { _1.round(5) })
-        .to eq([-16853.58793, 9675.16305, 4072.69976])
+        .to eq([-16853.58794, 9675.16305, 4072.69976])
       # IMCCE:  -16853.58852  9675.16272  4072.69963
     end
   end
@@ -274,7 +274,7 @@ RSpec.describe Astronoby::Mars do
       # Note: apparent distance doesn't really make sense
       # Prefer astrometric.distance
       expect(apparent.distance.au)
-        .to be_within(10e-16).of(1.138989251913949)
+        .to be_within(10e-16).of(1.138989252092051)
       # IMCCE:    1.138989267589
       # Skyfield: 1.1389892520926244
     end

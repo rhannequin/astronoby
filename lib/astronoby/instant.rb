@@ -238,6 +238,51 @@ module Astronoby
         .as(:julian_date, scale: :tdb, as: :rational)
     end
 
+    # Get TDB as a Julian Date split in two Floats, the time argument
+    # ephemeris kernels expect
+    #
+    # A single Float Julian Date resolves about 40 microseconds, in which
+    # Mercury moves about 2 metres. The whole day and its fraction, each a
+    # Float, keep that precision. TDB - TT comes from the series {#tdb}
+    # evaluates, with its slow part interpolated by horologium, within a
+    # nanosecond of the full series. It is about 13 times faster for instants
+    # read close together, and costs about as much as the full series for an
+    # instant read alone.
+    #
+    # @api private
+    # @return [Array<Float>] the whole Julian Date and its fraction of a day
+    def tdb_parts
+      @memo[:tdb_parts] ||= begin
+        whole = @terrestrial_time.floor
+        fraction = (@terrestrial_time - whole).to_f +
+          Horologium::Data::BarycentricModel.tdb_minus_tt(
+            @terrestrial_time.to_f,
+            interpolated: true
+          ) / SECONDS_PER_DAY
+        [whole.to_f, fraction].freeze
+      end
+    end
+
+    # Get the instant a given time earlier, such as when light left a body
+    #
+    # Light time is an interval of coordinate time, so it is taken from TDB
+    # directly: the retarded instant reads the ephemeris at TDB minus the
+    # delay, with the precision of {#tdb_parts}, without converting a new
+    # instant from TT. Its Terrestrial Time is a Float, which resolves about
+    # 40 microseconds: only {#tdb_parts} keeps the full precision, so read
+    # the ephemeris and other precise times of the retarded instant from it.
+    #
+    # @api private
+    # @param seconds [Numeric] the delay in seconds
+    # @return [Astronoby::Instant] the retarded instant
+    def retarded_by(seconds)
+      days = seconds.to_f / SECONDS_PER_DAY
+      whole, fraction = tdb_parts
+      self.class.from_terrestrial_time(@terrestrial_time - days).tap do |retarded|
+        retarded.preset_tdb_parts([whole, fraction - days].freeze)
+      end
+    end
+
     # Get the offset between TT and UTC for this instant
     #
     # Before 1961, when UTC did not run yet, this is ΔT, TT - UT1.
@@ -296,6 +341,12 @@ module Astronoby
       @terrestrial_time <=> other.terrestrial_time
     end
     alias_method :eql?, :==
+
+    protected
+
+    def preset_tdb_parts(parts)
+      @memo[:tdb_parts] = parts
+    end
 
     private
 

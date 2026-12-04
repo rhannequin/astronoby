@@ -177,6 +177,38 @@ RSpec.describe Astronoby::Instant do
     end
   end
 
+  describe "#tdb_parts" do
+    it "splits TDB in a whole Julian Date and a fraction, within a nanosecond" do
+      instant = described_class.from_time(Time.utc(2025, 5, 1, 13, 27, 41))
+
+      whole, fraction = instant.tdb_parts
+      difference = (whole.to_r + fraction.to_r - instant.tdb) *
+        Astronoby::Constants::SECONDS_PER_DAY.to_i
+
+      expect(whole).to eq(whole.floor)
+      expect(difference.abs).to be < 1e-9
+    end
+  end
+
+  describe "#retarded_by" do
+    it "reads the ephemeris the given seconds earlier in TDB" do
+      instant = described_class.from_time(Time.utc(2025, 5, 1, 13, 27, 41))
+
+      retarded = instant.retarded_by(1.25)
+      difference = (
+        instant.tdb_parts.sum(&:to_r) - retarded.tdb_parts.sum(&:to_r)
+      ) * Astronoby::Constants::SECONDS_PER_DAY.to_i
+
+      expect(difference).to be_within(1e-9).of(1.25)
+    end
+
+    it "keeps the instant unchanged for no delay" do
+      instant = described_class.from_time(Time.utc(2025, 5, 1))
+
+      expect(instant.retarded_by(0.0).tdb_parts).to eq(instant.tdb_parts)
+    end
+  end
+
   describe "#utc_offset" do
     it "returns the difference between the instance and the UTC time" do
       instant = described_class.from_time(Time.utc(2025, 1, 1))

@@ -65,12 +65,12 @@ RSpec.describe Astronoby::Venus do
       # Skyfield: +1° 25′ 54.4″
 
       expect(geometric.ecliptic.longitude.str(:dms))
-        .to eq("+101° 35′ 6.7726″")
+        .to eq("+101° 35′ 6.7727″")
       # IMCCE:    +101° 35′ 6.733″
       # Skyfield: +101° 56′ 10.0″
 
       expect(geometric.distance.au)
-        .to eq(0.7152904566386904)
+        .to eq(0.7152904566396288)
       # IMCCE:    0.715290459923
       # Skyfield: 0.7152904566396294
     end
@@ -84,7 +84,7 @@ RSpec.describe Astronoby::Venus do
       geometric = planet.geometric
 
       expect(geometric.velocity.to_a.map(&:mps).map { _1.round(5) })
-        .to eq([-34474.04409, -7108.07031, -1016.67602])
+        .to eq([-34474.04409, -7108.07032, -1016.67602])
       # IMCCE:    -34474.044 -7108.07077 -1016.67618
       # Skyfield: -34474.04409 -7108.07032 -1016.67602
     end
@@ -138,7 +138,7 @@ RSpec.describe Astronoby::Venus do
       # Skyfield: +357° 26′ 52.6″
 
       expect(astrometric.distance.au)
-        .to eq(0.5226080447593098)
+        .to eq(0.5226080446995698)
       # IMCCE:    0.522608040526
       # Skyfield: 0.5226080446993883
     end
@@ -205,7 +205,7 @@ RSpec.describe Astronoby::Venus do
       # Note: mean of date distance doesn't really make sense
       # Prefer astrometric.distance
       expect(mean_of_date.distance.au)
-        .to eq(0.5225487824882614)
+        .to eq(0.5225487824253267)
       # IMCCE: 0.522548778247
     end
 
@@ -218,7 +218,7 @@ RSpec.describe Astronoby::Venus do
       mean_of_date = planet.mean_of_date
 
       expect(mean_of_date.velocity.to_a.map(&:mps).map { _1.round(5) })
-        .to eq([-11949.91623, 11240.40762, 6938.40242])
+        .to eq([-11949.91624, 11240.40761, 6938.40242])
       # IMCCE:  -11949.91633  11240.4073   6938.40229
     end
   end
@@ -274,7 +274,7 @@ RSpec.describe Astronoby::Venus do
       # Note: apparent distance doesn't really make sense
       # Prefer astrometric.distance
       expect(apparent.distance.au)
-        .to eq(0.5226080447593098)
+        .to eq(0.5226080446995698)
       # IMCCE:    0.522608040526
       # Skyfield: 0.522608044699388
     end

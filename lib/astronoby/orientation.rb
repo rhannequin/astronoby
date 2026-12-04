@@ -82,15 +82,17 @@ module Astronoby
     end
 
     # Inertial -> principal-axis rotation from the binary kernel's Euler angles.
+    # The kernel is read at TDB, so its coverage is checked at TDB too.
     def principal_axis_rotation(instant)
-      terrestrial_time = instant.terrestrial_time
-      unless terrestrial_time.between?(@start_jd, @end_jd)
+      tdb_parts = instant.tdb_parts
+      tdb = tdb_parts.sum
+      unless tdb.between?(@start_jd, @end_jd)
         raise OrientationOutOfRangeError,
           "Orientation kernel covers #{date(@start_jd)} to #{date(@end_jd)}; " \
-          "requested #{date(terrestrial_time)}"
+          "requested #{date(tdb)}"
       end
 
-      Matrix[*@source.matrix_at(terrestrial_time)]
+      Matrix[*@source.matrix_at(*tdb_parts)]
     end
 
     # Principal-axis -> mean-Earth rotation (constant), about the x, y, z axes.

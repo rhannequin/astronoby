@@ -34,11 +34,6 @@ module Accuracy
     bodies: [MOON, *PLANETS],
     samplings: TT_SAMPLINGS,
     tolerance: {phase_angle_mas: 0.02, illuminated_fraction: FRACTION_TOLERANCE},
-    tolerances: {
-      "Moon" => {phase_angle_mas: 1.5, illuminated_fraction: FRACTION_TOLERANCE},
-      "Mercury" => {phase_angle_mas: 0.6, illuminated_fraction: FRACTION_TOLERANCE},
-      "Venus" => {phase_angle_mas: 0.15, illuminated_fraction: FRACTION_TOLERANCE},
-      "Mars" => {phase_angle_mas: 0.07, illuminated_fraction: FRACTION_TOLERANCE}
-    }
+    tolerances: {}
   )
 end

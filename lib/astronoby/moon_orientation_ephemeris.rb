@@ -40,15 +40,11 @@ module Astronoby
     end
 
     def retarded_instant
-      Instant.from_terrestrial_time(
-        @instant.terrestrial_time - light_time_in_days
-      )
+      @instant.retarded_by(light_time_in_seconds)
     end
 
-    def light_time_in_days
-      @moon.astrometric.distance.km /
-        Velocity.light_speed.kmps /
-        Constants::SECONDS_PER_DAY
+    def light_time_in_seconds
+      @moon.astrometric.distance.km / Velocity.light_speed.kmps
     end
 
     def moon_to_earth

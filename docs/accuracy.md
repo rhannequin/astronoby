@@ -53,22 +53,22 @@ Fixtures retrieved on 2026-11-27, from Opale API 2026.11.09 and library 2026.10.
 
 | Layer | Sun | Moon | Planets |
 |---|---|---|---|
-| `geometric` | 0.04 mas, 0.02 m | 0.07 mas, 2.6 m | 0.43 mas, 18 m |
-| `astrometric` | 0.07 mas, 0.9 m | 1.3 mas, 0.7 m | 0.14 mas, 81 m |
-| `apparent_gcrs` | 0.07 mas, 0.9 m | 1.3 mas, 0.7 m | 0.14 mas, 81 m |
-| `apparent` | 7.0 mas, 0.9 m | 7.0 mas, 0.7 m | 7.1 mas, 81 m |
-| `topocentric` | 2.4 mas, 15 m | 10 mas, 19 m | 2.4 mas, 85 m |
-| `horizontal` | 2.8 mas, 15 m | 12 mas, 19 m | 2.8 mas, 85 m |
+| `geometric` | < 0.001 mas, < 0.001 m | < 0.001 mas, 0.002 m | < 0.001 mas, 0.004 m |
+| `astrometric` | < 0.001 mas, < 0.001 m | 0.010 mas, 0.018 m | 0.004 mas, 0.020 m |
+| `apparent_gcrs` | < 0.001 mas, < 0.001 m | 0.011 mas, 0.018 m | 0.010 mas, 0.020 m |
+| `apparent` | 7.0 mas, < 0.001 m | 7.0 mas, 0.018 m | 7.1 mas, 0.020 m |
+| `topocentric` | 2.4 mas, 15 m | 11 mas, 20 m | 2.4 mas, 16 m |
+| `horizontal` | 2.7 mas, 15 m | 13 mas, 20 m | 2.7 mas, 16 m |
 
 Two planet samples behind the solar disk are left out of the topocentric and horizontal statistics and printed on their own, see below. The full tables are printed by `rake accuracy:compare`.
 
 ## Known differences
 
-### Ephemeris read at TT
+### Time argument of the ephemeris
 
-Astronoby reads the ephemeris at TT, Opale at TDB, as the ephemeris expects. The two differ by up to 1.7 ms, in which Mercury moves up to 18 m around the barycentre, and the distance between the Earth and a planet changes by up to 81 m. Reading the ephemeris at TDB, with the Julian date split in two Floats, brings the geometric layer below 0.001 mas and 0.05 m, and the astrometric planet ranges to about 2 m. Read at TDB as a single Float, 0.2 m remain for Mercury in the geometric layer.
+Astronoby reads the ephemeris at TDB, as Opale does, with the Julian date split in two Floats. TDB differs from TT by up to 1.7 ms, in which Mercury moves up to 18 m around the barycentre, so reading at TT put the planets up to 81 m away from Opale.
 
-The astrometric Moon differs by up to 1.3 mas. Reading at TDB brings it to 0.65 mas, and the rest is not explained yet.
+The light time is subtracted from that split TDB, and not from a single Float Julian date, which resolves about 40 µs. In that time the Moon moves about 1.2 m around the barycentre, 0.65 mas seen from the Earth, and a retarded instant rounded to a Float put the astrometric Moon up to 1.3 mas away from Opale.
 
 ### Nutation
 
@@ -80,7 +80,7 @@ Astronoby applies polar motion when it places the observer in the celestial fram
 
 ### UT1
 
-Opale and Astronoby both read UT1 for past dates from the IERS EOP 20 C04 series, Astronoby through iers 0.4. The horizontal layer comes within 0.4 mas of the topocentric one at its maximum for the Sun and the planets (2.8 mas against 2.4 mas) and within 1.8 mas for the Moon (12.3 mas against 10.5 mas). Its root mean square is about twice as large, 1.35 mas against 0.63 mas for the Sun, and where that comes from is not explained yet. With `IERS.configure { |config| config.eop_source = :finals }`, UT1 comes from finals2000A, which differs from C04 by up to about 4.7 ms in the 1970s and 1980s and by tens of microseconds since 1994, and the horizontal layer goes up to 69 mas.
+Opale and Astronoby both read UT1 for past dates from the IERS EOP 20 C04 series, Astronoby through iers 0.4. The horizontal layer comes within 0.3 mas of the topocentric one at its maximum for the Sun and the planets (2.7 mas against 2.4 mas) and within 1.9 mas for the Moon (12.6 mas against 10.7 mas). Its root mean square is about twice as large, 1.35 mas against 0.63 mas for the Sun, and where that comes from is not explained yet. With `IERS.configure { |config| config.eop_source = :finals }`, UT1 comes from finals2000A, which differs from C04 by up to about 4.7 ms in the 1970s and 1980s and by tens of microseconds since 1994, and the horizontal layer goes up to 69 mas.
 
 ### Behind the solar disk
 
@@ -98,13 +98,11 @@ Maximum differences:
 
 | Body | Phase angle | Illuminated fraction |
 |---|---|---|
-| Moon | 1.2 mas | 0.00050 |
-| Mercury | 0.46 mas | 0.00050 |
-| Venus | 0.12 mas | 0.00050 |
-| Mars | 0.06 mas | 0.00050 |
-| Jupiter to Neptune | 0.014 mas | 0.00050 |
+| Moon | 0.011 mas | 0.00050 |
+| Mercury | 0.010 mas | 0.00050 |
+| Venus to Neptune | 0.006 mas | 0.00050 |
 
-Opale gives the illuminated fraction to three decimals, so differences up to 0.0005 come from that rounding alone. The phase angle, given to 10⁻¹¹°, is where the comparison can tell the two apart. Its differences are of the size of those of the Moon and Mercury in the geometric and astrometric layers.
+Opale gives the illuminated fraction to three decimals, so differences up to 0.0005 come from that rounding alone. The phase angle, given to 10⁻¹¹°, is where the comparison can tell the two apart. Its differences are of the size of those of the Moon and Mercury in the astrometric and `apparent_gcrs` layers.
 
 ## Events
 

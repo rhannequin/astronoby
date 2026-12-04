@@ -65,12 +65,12 @@ RSpec.describe Astronoby::Mercury do
       # Skyfield: +3° 0′ 48.5″
 
       expect(geometric.ecliptic.longitude.str(:dms))
-        .to eq("+202° 58′ 41.461″")
+        .to eq("+202° 58′ 41.4609″")
       # IMCCE:    +202° 58′ 41.473″
       # Skyfield: +202° 58′ 39.5″
 
       expect(geometric.distance.au)
-        .to eq(0.42749454518053087)
+        .to eq(0.42749454517483704)
       # IMCCE:    0.427494398892
       # Skyfield: 0.4274945451749377
     end
@@ -138,7 +138,7 @@ RSpec.describe Astronoby::Mercury do
       # Skyfield: +259° 52′ 31.4″
 
       expect(astrometric.distance.au)
-        .to eq(1.1479012250223506)
+        .to eq(1.1479012250013052)
       # IMCCE:    1.147901225109
       # Skyfield: 1.1479012250016813
     end
@@ -152,7 +152,7 @@ RSpec.describe Astronoby::Mercury do
       astrometric = planet.astrometric
 
       expect(astrometric.velocity.to_a.map(&:mps).map { _1.round(5) })
-        .to eq([38473.18755, -32529.64572, -18788.09165])
+        .to eq([38473.18754, -32529.64572, -18788.09165])
       # IMCCE:    38473.18746 -32529.6458 -18788.09171
       # Skyfield: 38473.18754 -32529.64572 -18788.09165
     end
@@ -205,7 +205,7 @@ RSpec.describe Astronoby::Mercury do
       # Note: mean of date distance doesn't really make sense
       # Prefer astrometric.distance
       expect(mean_of_date.distance.au)
-        .to eq(1.1480561605816997)
+        .to eq(1.148056160561788)
       # IMCCE: 1.148056160668
     end
 
@@ -218,7 +218,7 @@ RSpec.describe Astronoby::Mercury do
       mean_of_date = planet.mean_of_date
 
       expect(mean_of_date.velocity.to_a.map(&:mps).map { _1.round(5) })
-        .to eq([38717.6479, -32306.62739, -18692.31378])
+        .to eq([38717.64789, -32306.62739, -18692.31378])
       # IMCCE:  38717.64791  -32306.62736  -18692.31383
     end
   end
@@ -267,14 +267,14 @@ RSpec.describe Astronoby::Mercury do
       # Skyfield: +1° 6′ 48.6″
 
       expect(apparent.ecliptic.longitude.str(:dms))
-        .to eq("+259° 52′ 11.9311″")
+        .to eq("+259° 52′ 11.931″")
       # IMCCE:    +259° 52′ 11.930″
       # Skyfield: +259° 52′ 11.9″
 
       # Note: apparent distance doesn't really make sense
       # Prefer astrometric.distance
       expect(apparent.distance.au)
-        .to eq(1.1479012250223508)
+        .to eq(1.1479012250013054)
       # IMCCE:    1.147901225109
       # Skyfield: 1.1479012250016805
     end
