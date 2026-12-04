@@ -156,11 +156,11 @@ _If you are upgrading: please see [UPGRADING.md]._
   and topocentric ranges of the planets from 85 m to 16 m. The orientation
   kernel of the Moon is read at TDB too. TDB - TT comes from the
   interpolated Fairhead and Bretagnon series of horologium 0.2, within a
-  nanosecond of the full series. Most positions and event searches are 1 to
-  7% slower. Reading only geometric positions takes about 9 µs more per
-  instant, up to 80% slower, the Moon's libration 18%, greatest elongations
-  16%, and seasons without the cache 29%. The light time converges to
-  1e-10 s instead of 1e-12 s, 5 µm for Mercury, which saves an iteration
+  nanosecond of the full series. Most positions and event searches are 0 to
+  8% slower. Reading only geometric positions takes about 4 µs more per
+  instant, up to 41% slower, greatest elongations 18%, and seasons without
+  the cache 35%. The light time converges to 1e-10 s instead of 1e-12 s,
+  5 µm for Mercury, which saves an iteration
 * End `Ephem#coverage` 2 ms before the kernels, so that the TDB of its last
   TT date is still covered
 

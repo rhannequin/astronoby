@@ -245,7 +245,7 @@ module Astronoby
     # Mercury moves about 2 metres. The whole day and its fraction, each a
     # Float, keep that precision. TDB - TT comes from the series {#tdb}
     # evaluates, with its slow part interpolated by horologium, within a
-    # nanosecond of the full series. It is about 13 times faster for instants
+    # nanosecond of the full series. It is about 50 times faster for instants
     # read close together, and costs about as much as the full series for an
     # instant read alone.
     #
