@@ -66,7 +66,7 @@ You can learn more about reference frames and positions on the
 
 ```rb
 topocentric.horizontal.azimuth.str(:dms)
-# => "+175° 34′ 32.4967″"
+# => "+175° 34′ 32.4959″"
 
 topocentric.horizontal.altitude.str(:dms)
 # => "+64° 22′ 58.1963″"
@@ -170,16 +170,16 @@ instant = Astronoby::Instant.from_time(Time.utc(2025, 3, 1))
 moon = sky.moon.at(instant)
 
 moon.libration.longitude.str(:dms)
-# => "-2° 5′ 4.4195″"
+# => "-2° 5′ 4.4186″"
 
 moon.libration.latitude.str(:dms)
-# => "+0° 28′ 45.9577″"
+# => "+0° 28′ 45.9576″"
 
 moon.position_angle_of_axis.str(:dms)
 # => "-21° 48′ 46.658″"
 
 moon.bright_limb_position_angle.str(:dms)
-# => "+248° 1′ 57.9314″"
+# => "+248° 1′ 57.931″"
 ```
 
 You can learn more about libration, axis and limb angles on the

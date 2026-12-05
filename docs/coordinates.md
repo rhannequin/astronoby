@@ -65,7 +65,7 @@ time. By convention, the hour angle is usually displayed in hours.
 longitude = Astronoby::Angle.from_degrees(2)
 
 equatorial.compute_hour_angle(longitude: longitude, time: time).str(:hms)
-# => "23h 27m 54.1919s"
+# => "23h 27m 54.192s"
 ```
 
 ## Ecliptic
@@ -144,7 +144,7 @@ saturn = sky.saturn.at(instant)
 horizontal = saturn.observed_by(observer).horizontal
 
 horizontal.altitude.str(:dms)
-# => "+28° 46′ 38.3155″"
+# => "+28° 46′ 38.3158″"
 ```
 
 ### Azimuth
@@ -154,7 +154,7 @@ eastward.
 
 ```rb
 horizontal.azimuth.str(:dms)
-# => "+171° 19′ 37.9797″"
+# => "+171° 19′ 37.9819″"
 ```
 
 ### Refraction
