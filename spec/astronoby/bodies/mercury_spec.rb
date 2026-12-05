@@ -382,7 +382,7 @@ RSpec.describe Astronoby::Mercury do
         # Skyfield:   -21° 56′ 32.7″
 
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+44° 8′ 52.7722″")
+          .to eq("+44° 8′ 52.7723″")
         # IMCCE:      +44° 8′ 52.800″
         # Horizons:   +44° 8′ 53.2819″
         # Stellarium: +44° 8′ 51.3″

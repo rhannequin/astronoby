@@ -201,7 +201,9 @@ output and provides its own conversion methods.
 
 TEME shares the true equator with the apparent frame but uses the mean equinox
 (tracked by GMST) instead of the true equinox (tracked by GAST). The
-difference between the two is the equation of the equinoxes.
+difference between the two is the equation of the equinoxes, the same one as
+in the apparent sidereal time, so that `#to_gcrs` and `#observed_by` agree
+with `#to_ecef`.
 
 ### Conversions
 

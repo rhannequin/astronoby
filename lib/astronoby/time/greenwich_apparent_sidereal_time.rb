@@ -2,7 +2,7 @@
 
 module Astronoby
   # Greenwich Apparent Sidereal Time (GAST). Derived from GMST by applying
-  # the equation of the equinoxes (nutation correction).
+  # the equation of the equinoxes, see {EquationOfTheEquinoxes}.
   class GreenwichApparentSiderealTime < GreenwichSiderealTime
     # Creates GAST from UTC by computing GMST and applying the equation
     # of the equinoxes.
@@ -12,13 +12,9 @@ module Astronoby
     def self.from_utc(utc)
       Astronoby.cache.fetch(CacheKey.generate_for_utc(:gast, utc)) do
         gmst = GreenwichMeanSiderealTime.from_utc(utc)
-        instant = Instant.from_time(utc)
-        nutation = Nutation.new(instant: instant)
-        mean_obliquity = MeanObliquity.at(instant)
-
-        equation_of_equinoxes = nutation.nutation_in_longitude.hours *
-          mean_obliquity.cos
-        gast_time = normalize_time(gmst.time + equation_of_equinoxes)
+        equation_of_the_equinoxes =
+          EquationOfTheEquinoxes.at(Instant.from_time(utc))
+        gast_time = normalize_time(gmst.time + equation_of_the_equinoxes.hours)
 
         new(date: gmst.date, time: gast_time)
       end

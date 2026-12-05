@@ -389,7 +389,7 @@ RSpec.describe Astronoby::Sun do
         # Skyfield:   +93° 44′ 20.2″
 
         expect(topocentric.horizontal.altitude.str(:dms))
-          .to eq("+16° 16′ 19.7089″")
+          .to eq("+16° 16′ 19.7082″")
         # IMCCE:      +16° 16′ 18.120″
         # Horizons:   +16° 16′ 18.804″
         # Stellarium: +16° 16′ 18.3″
@@ -420,7 +420,7 @@ RSpec.describe Astronoby::Sun do
           # Skyfield:   +93° 44′ 20.2″
 
           expect(horizontal.altitude.str(:dms))
-            .to eq("+16° 19′ 40.4838″")
+            .to eq("+16° 19′ 40.4832″")
           # Horizons:   +16° 19′ 42.1874″
           # Stellarium: +16° 19′ 39.8″
           # Skyfield:   +16° 19′ 39.3″

@@ -232,7 +232,7 @@ A Cartesian coordinate system that rotates with the Earth. Equivalent to ITRS. I
 
 ### **Equation of the Equinoxes**
 
-The difference between Greenwich Apparent Sidereal Time (GAST) and Greenwich Mean Sidereal Time (GMST), equal to the nutation in longitude projected onto the equator (Δψ cos ε₀). It defines the angular offset between the mean and true equinoxes.
+The difference between Greenwich Apparent Sidereal Time (GAST) and Greenwich Mean Sidereal Time (GMST), equal to the nutation in longitude projected onto the equator (Δψ cos εA) plus the complementary terms, a series that reaches 2.65 mas (IERS Conventions 2010, equation 5.30). It defines the angular offset between the mean and true equinoxes.
 
 ### **GAST (Greenwich Apparent Sidereal Time)**
 
