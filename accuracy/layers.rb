@@ -230,7 +230,7 @@ module Accuracy
       samplings: UTC_SAMPLINGS,
       tolerance: {angle_mas: 3, range_m: 20},
       tolerances: {
-        "Moon" => {angle_mas: 12, range_m: 25}
+        "Moon" => {angle_mas: 10, range_m: 20}
       },
       excluded: BEHIND_THE_SUN,
       position: ->(body, observer) {
@@ -249,7 +249,7 @@ module Accuracy
       samplings: UTC_SAMPLINGS,
       tolerance: {angle_mas: 1, range_m: 20},
       tolerances: {
-        "Moon" => {angle_mas: 11, range_m: 25}
+        "Moon" => {angle_mas: 10, range_m: 20}
       },
       excluded: BEHIND_THE_SUN,
       position: HORIZONTAL_ENU
@@ -275,7 +275,7 @@ module Accuracy
       fixture: "topocentric",
       tolerance: {angle_mas: 0.7, range_m: 20},
       tolerances: {
-        "Moon" => {angle_mas: 11, range_m: 25}
+        "Moon" => {angle_mas: 10, range_m: 20}
       }
     ),
     Layer.new(
@@ -286,7 +286,7 @@ module Accuracy
       fixture: "horizontal",
       tolerance: {angle_mas: 0.3, range_m: 20},
       tolerances: {
-        "Moon" => {angle_mas: 11, range_m: 25}
+        "Moon" => {angle_mas: 10, range_m: 20}
       }
     )
   ].freeze

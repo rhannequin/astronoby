@@ -50,7 +50,7 @@ geometric = moon.geometric
 # => #<Astronoby::Geometric:0x000000011e7ffd40
 
 geometric.distance.au
-# => 1.0095091268183067
+# => 1.0095091268223848
 
 geometric.equatorial.right_ascension.str(:hms, precision: 0)
 # => "20h 13m 53s"
