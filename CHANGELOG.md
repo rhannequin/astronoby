@@ -179,7 +179,7 @@ _If you are upgrading: please see [UPGRADING.md]._
   6 m, 3.5 mas, along the Earth's orbital velocity. Against Opale, the
   topocentric Moon goes from 10.7 mas to 9.6 mas. Without polar motion, which
   Opale does not apply, it is as close as the Sun: 2.4 mas, and 0.63 mas with
-  the IAU 2006/2000A nutation
+  the IAU 2006/2000A nutation ([#391])
 
 ### Features
 
@@ -430,6 +430,7 @@ category when `Warning[:deprecated]` is on ([#384]):
 [#388]: https://github.com/rhannequin/astronoby/pull/388
 [#389]: https://github.com/rhannequin/astronoby/pull/389
 [#390]: https://github.com/rhannequin/astronoby/pull/390
+[#391]: https://github.com/rhannequin/astronoby/pull/391
 
 ## 0.12.0 - 2026-11-24
 
