@@ -45,6 +45,21 @@ RSpec.describe Astronoby::Seasons do
       expect(year.to_a.map(&:kind)).to eq(Astronoby::SeasonStart::KINDS)
     end
 
+    it "matches Skyfield within a millisecond with IAU 2006/2000A" do
+      Astronoby.configuration.nutation_model = :iau2006a
+      sky = Astronoby::Sky.new(test_ephem)
+
+      year = sky.seasons.in(2025)
+
+      # Skyfield 1.54, apparent ecliptic longitude solved to 1 µs
+      expect(year.to_a.map { |season| season.instant.to_time }).to match([
+        be_within(0.001).of(Time.utc(2025, 3, 20, 9, 1, 28.9344)),
+        be_within(0.001).of(Time.utc(2025, 6, 21, 2, 42, 15.6807)),
+        be_within(0.001).of(Time.utc(2025, 9, 22, 18, 19, 20.5029)),
+        be_within(0.001).of(Time.utc(2025, 12, 21, 15, 3, 5.1525))
+      ])
+    end
+
     it "finds them with geometric positions rounded by the cache" do
       Astronoby.configuration.cache_enabled = true
       Astronoby.configuration.cache_precision(:geometric, 5)

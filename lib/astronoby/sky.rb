@@ -105,7 +105,10 @@ module Astronoby
     # @api private
     def snapshot_at(instant)
       sky, snapshot = Thread.current[:astronoby_sky_snapshot]
-      return snapshot if sky.equal?(self) && snapshot.instant == instant
+      if sky.equal?(self) && snapshot.instant == instant &&
+          snapshot.nutation_model == Astronoby.configuration.nutation_model
+        return snapshot
+      end
 
       snapshot =
         Snapshot.new(ephem: @ephem, instant: instant, orientation: @orientation)

@@ -195,7 +195,9 @@ module Astronoby
     #
     # @return [Numeric] the sidereal time in hours
     def gast
-      @memo[:gast] ||= GreenwichApparentSiderealTime.from_utc(to_time).time
+      model = Astronoby.configuration.nutation_model
+      (@memo[:gast] ||= {})[model] ||=
+        GreenwichApparentSiderealTime.from_utc(to_time).time
     end
 
     # Get the Local Mean Sidereal Time

@@ -10,12 +10,36 @@ module Astronoby
     }.freeze
 
     attr_accessor :cache_enabled
-    attr_reader :cache_precisions
+    attr_reader :cache_precisions, :nutation_model
 
     def initialize
       @cache_enabled = false
       @cache_precisions = DEFAULT_PRECISIONS.dup
       @cache_instance = nil
+      @nutation_model = :iau2000b
+    end
+
+    # Choose the nutation model: +:iau2000b+, the default, or +:iau2006a+,
+    # within 0.001 milliarcseconds of ERFA. Between 1900 and 2100, IAU 2000B
+    # is within 2.8 milliarcseconds of IAU 2006/2000A in longitude and 1.2 in
+    # obliquity, and a position at an isolated instant takes up to about three
+    # times as long with IAU 2006/2000A.
+    #
+    # Changing the model empties the cache. Objects already computed, such as
+    # positions, keep the values of the model they were computed with.
+    #
+    # @param model [Symbol] +:iau2000b+ or +:iau2006a+
+    # @return [Symbol] the model
+    # @raise [Astronoby::UnsupportedFormatError] for another model
+    def nutation_model=(model)
+      unless Nutation::MODELS.include?(model)
+        raise UnsupportedFormatError,
+          "Unsupported nutation model: #{model.inspect}, expected one of " \
+          "#{Nutation::MODELS.map(&:inspect).join(", ")}"
+      end
+
+      Cache.instance.clear unless model == @nutation_model
+      @nutation_model = model
     end
 
     # Configure cache precision for specific calculation types

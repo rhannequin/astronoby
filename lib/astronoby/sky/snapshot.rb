@@ -4,12 +4,13 @@ module Astronoby
   class Sky
     # @api private
     class Snapshot
-      attr_reader :instant
+      attr_reader :instant, :nutation_model
 
       def initialize(ephem:, instant:, orientation: nil)
         @ephem = ephem
         @instant = instant
         @orientation = orientation
+        @nutation_model = Astronoby.configuration.nutation_model
       end
 
       def geometric(body_class)

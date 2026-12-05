@@ -1,0 +1,11 @@
+# frozen_string_literal: true
+
+# Nutation keeps the angles it has computed, and interpolates between nodes
+# once dates are read close together, for the whole process. Resetting it
+# before each example makes its results independent of the examples run
+# before it.
+RSpec.configure do |config|
+  config.before do
+    Astronoby::Nutation.reset
+  end
+end

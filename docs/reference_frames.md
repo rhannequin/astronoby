@@ -113,7 +113,8 @@ Earth. The following corrections are applied to the astrometric position:
 - **Aberration**: relativistic stellar aberration due to Earth's velocity
   (Explanatory Supplement, Ch. 7.2.3)
 - **Precession**: IAU 2006 Fukushima-Williams precession-bias matrix
-- **Nutation**: IAU 2000B 77-term nutation model
+- **Nutation**: IAU 2000B 77-term nutation model, or IAU 2006/2000A with
+  `config.nutation_model = :iau2006a`
 
 The combined N \* PB matrix rotates the aberration-corrected GCRS position into
 the true equator and equinox frame of the date.
@@ -286,7 +287,9 @@ reference systems and lists the corrections applied at each step.
   ICRS frame bias (IERS Conventions 2010, Section 5.6.4; ERFA `eraPfw06` /
   `eraFw2m`)
 - **Nutation**: IAU 2000B, 77-term truncation of the IAU 2000A model (IERS
-  Conventions 2010, Section 5.5.2)
+  Conventions 2010, Section 5.5.2). With `config.nutation_model = :iau2006a`,
+  IAU 2000A, 678 lunisolar and 687 planetary terms, adjusted for the IAU 2006
+  precession (IERS Conventions 2010, Section 5.6.2; ERFA `eraNut06a`)
 - **Light deflection**: Gravitational deflection by the Sun (Explanatory
   Supplement to the Astronomical Almanac, Ch. 7.2.2)
 - **Aberration**: Relativistic stellar aberration (Explanatory Supplement to the
