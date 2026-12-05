@@ -62,17 +62,18 @@ module Astronoby
       else
         target_velocity + earth_velocity
       end
+      relative_position = target_position - observer_position
       distance = target_position.r
       light_time_change = if distance.zero?
         0.0
       else
-        target_position.inner_product(observer_position) /
-          (distance * LIGHT_SPEED)
+        (2 * target_position.inner_product(observer_position) -
+          observer_position.inner_product(observer_position)) /
+          ((distance + relative_position.r) * LIGHT_SPEED)
       end
 
       position = Distance.vector_from_meters(
-        target_position - observer_position +
-          barycentric_velocity * light_time_change
+        relative_position + barycentric_velocity * light_time_change
       )
 
       if earth_geometric && sun_geometric &&

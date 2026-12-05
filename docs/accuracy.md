@@ -57,8 +57,8 @@ Fixtures retrieved on 2026-11-27, from Opale API 2026.11.09 and library 2026.10.
 | `astrometric` | < 0.001 mas, < 0.001 m | 0.010 mas, 0.018 m | 0.004 mas, 0.020 m |
 | `apparent_gcrs` | < 0.001 mas, < 0.001 m | 0.011 mas, 0.018 m | 0.010 mas, 0.020 m |
 | `apparent` | 7.0 mas, < 0.001 m | 7.0 mas, 0.018 m | 7.1 mas, 0.020 m |
-| `topocentric` | 2.4 mas, 15 m | 11 mas, 20 m | 2.4 mas, 16 m |
-| `horizontal` | 0.77 mas, 15 m | 10 mas, 20 m | 0.86 mas, 16 m |
+| `topocentric` | 2.4 mas, 15 m | 9.6 mas, 15 m | 2.4 mas, 16 m |
+| `horizontal` | 0.77 mas, 15 m | 9.3 mas, 15 m | 0.86 mas, 16 m |
 
 Two planet samples behind the solar disk are left out of the topocentric and horizontal statistics and printed on their own, see below. The full tables are printed by `rake accuracy:compare`.
 
@@ -74,13 +74,13 @@ The light time is subtracted from that split TDB, and not from a single Float Ju
 
 Astronoby uses the IAU 2000B nutation by default, the 77 largest terms of IAU 2000A. Between 1900 and 2100, its nutation in longitude is within 2.8 mas of IAU 2006/2000A and its nutation in obliquity within 1.2 mas. With the precession below, that makes the 2.4 mas of the topocentric layer.
 
-With `config.nutation_model = :iau2006a`, Astronoby uses the full IAU 2000A nutation adjusted for the IAU 2006 precession, and its precession and nutation matrix is within 0.001 mas of ERFA's `pnm06a`. The apparent layer then goes down to 6.5 mas, the topocentric layer to 0.65 mas for the Sun and the planets and 10.5 mas for the Moon, and the horizontal layer to 0.26 mas and 10.4 mas. The `apparent_iau2006a`, `topocentric_iau2006a` and `horizontal_iau2006a` layers check these figures against the fixtures of the apparent, topocentric and horizontal layers.
+With `config.nutation_model = :iau2006a`, Astronoby uses the full IAU 2000A nutation adjusted for the IAU 2006 precession, and its precession and nutation matrix is within 0.001 mas of ERFA's `pnm06a`. The apparent layer then goes down to 6.5 mas, the topocentric layer to 0.65 mas for the Sun and the planets and 9.4 mas for the Moon, and the horizontal layer to 0.26 mas and 9.3 mas. The `apparent_iau2006a`, `topocentric_iau2006a` and `horizontal_iau2006a` layers check these figures against the fixtures of the apparent, topocentric and horizontal layers.
 
 What remains in the apparent and topocentric layers is the precession. Opale's true equator and equinox of date follows the IAU 2000 precession, as ERFA's `pnm00a`, and Astronoby the IAU 2006 precession, the current IAU model. The two frames are within 0.01 mas at J2000 and move apart away from it: 0.3 mas in 1973, 0.56 mas in 2025, 5.1 mas in 1900 and 6.4 mas in 2100.
 
 ### Polar motion of the observer
 
-Astronoby applies polar motion when it places the observer in the celestial frame, as the IERS Conventions do. Opale does not. The observer moves by about 12 m, which changes the topocentric range by up to 14 m and moves the Moon by up to 5 mas. Without polar motion, the topocentric Moon would be within 5.1 mas and the Sun's range within 2 m.
+Astronoby applies polar motion when it places the observer in the celestial frame, as the IERS Conventions do. Opale does not. The observer moves by about 12 m, which changes the topocentric range by up to 16 m and moves the Moon by up to 9 mas. Without polar motion, every range would be within 0.2 m, and with the IAU 2006/2000A nutation the topocentric Moon would be within 0.63 mas, as close as the Sun.
 
 ### Sidereal time
 

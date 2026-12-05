@@ -173,6 +173,13 @@ _If you are upgrading: please see [UPGRADING.md]._
   12.5 mas to 10.4 mas. `Teme` uses the same equation of the equinoxes, so
   that `#observed_by` places the satellite and the observer with the same
   Earth rotation ([#390])
+* Correct the light time of a topocentric position with the exact difference
+  between the distances from the geocentre and from the observer. The first
+  order alone left out up to 0.19 ms for the Moon, which moved it by up to
+  6 m, 3.5 mas, along the Earth's orbital velocity. Against Opale, the
+  topocentric Moon goes from 10.7 mas to 9.6 mas. Without polar motion, which
+  Opale does not apply, it is as close as the Sun: 2.4 mas, and 0.63 mas with
+  the IAU 2006/2000A nutation
 
 ### Features
 
