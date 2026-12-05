@@ -79,16 +79,17 @@ described in the [UPGRADING] document.
 
 Given the same ephemeris, positions of the Sun, the Moon and the planets agree
 with [Opale], the ephemeris service of the Paris Observatory (LTE, formerly
-IMCCE), to a few milliarcseconds at every step of the reduction: within 1.5 mas
-for geometric and astrometric positions, 7 mas for apparent positions between
-1900 and 2100, and 3 mas for horizontal coordinates of the Sun and the planets
-between 1973 and 2026 (12 mas for the Moon). Seasons, greatest elongations,
-oppositions, lunar perigees and apogees, and rise, transit, set and twilight
-times agree with Opale's phenomena to well under a second. Phase angles of the
-Moon and the planets agree within 1.3 mas, and illuminated fractions to
-Opale's three decimals. The [accuracy documentation](docs/accuracy.md) gives
-the figures and explains each remaining difference, including on Moon phases
-and lunar eclipses.
+IMCCE), to a few milliarcseconds at every step of the reduction: within
+0.02 mas and 2 cm for geometric and astrometric positions, 7 mas for apparent
+positions between 1900 and 2100, and 3 mas for horizontal coordinates of the
+Sun and the planets between 1973 and 2026 (13 mas for the Moon). Seasons,
+greatest elongations, oppositions, lunar perigees and apogees, and rise,
+transit, set and twilight times agree with Opale's phenomena to well under a
+second. Phase angles of the Moon and the planets agree within 0.02 mas, and
+illuminated fractions to Opale's three decimals. The
+[accuracy documentation](docs/accuracy.md) gives the figures and explains each
+remaining difference, including on Moon phases and lunar eclipses. These
+figures are without the cache, see [configuration](docs/configuration.md).
 
 The specs also compare results with [IMCCE], [JPL Horizons], [Stellarium] and
 the [Skyfield] library.

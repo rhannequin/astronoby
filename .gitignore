@@ -13,3 +13,7 @@
 # Code editor and IDE files
 /.idea/
 /.vscode/
+
+# Kernels downloaded for local runs
+/*.bpc
+/*.bsp

@@ -148,20 +148,32 @@ RSpec.describe Astronoby::Ephem do
   end
 
   describe "#coverage" do
+    let(:tdb_margin) { Astronoby::Ephem::TDB_MARGIN_IN_DAYS }
+
     it "returns the dates every pair covers, after the light time" do
       ephem = described_class.new(test_ephem)
 
       first, last = ephem.coverage
 
       expect(first).to eq(2460676.75)
-      expect(last).to eq(2461044.5)
+      expect(last).to eq(2461044.5 - tdb_margin)
+    end
+
+    it "ends at a TT date whose TDB the kernels still cover" do
+      ephem = described_class.new(test_ephem)
+
+      _, last = ephem.coverage
+      tdb = Astronoby::Instant.from_terrestrial_time(last).tdb
+
+      expect(tdb).to be <= 2461044.5
+      expect((2461044.5 - last) * 86_400).to be < 0.0021
     end
 
     it "ignores the pairs no body reads" do
       kernel = kernel_with(segment(0, 10, 0.0, 300.0), segment(4, 499, 0.0, 100.0))
       ephem = described_class.new(kernel)
 
-      expect(ephem.coverage).to eq([0.25, 300.0])
+      expect(ephem.coverage).to eq([0.25, 300.0 - tdb_margin])
     end
 
     it "joins the kernels that cover a pair one after the other" do
@@ -170,7 +182,7 @@ RSpec.describe Astronoby::Ephem do
         kernel_with(segment(0, 10, 100.0, 300.0))
       )
 
-      expect(ephem.coverage).to eq([0.25, 300.0])
+      expect(ephem.coverage).to eq([0.25, 300.0 - tdb_margin])
     end
 
     it "keeps the longest span when the kernels leave a gap" do
@@ -179,7 +191,7 @@ RSpec.describe Astronoby::Ephem do
         kernel_with(segment(0, 10, 200.0, 500.0))
       )
 
-      expect(ephem.coverage).to eq([200.25, 500.0])
+      expect(ephem.coverage).to eq([200.25, 500.0 - tdb_margin])
     end
 
     it "keeps the dates every pair read covers" do
@@ -187,7 +199,7 @@ RSpec.describe Astronoby::Ephem do
         kernel_with(segment(0, 10, 0.0, 300.0), segment(0, 4, 50.0, 200.0))
       )
 
-      expect(ephem.coverage).to eq([50.25, 200.0])
+      expect(ephem.coverage).to eq([50.25, 200.0 - tdb_margin])
     end
 
     it "raises when the pairs have no dates in common" do

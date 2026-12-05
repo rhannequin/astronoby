@@ -86,10 +86,10 @@ module Astronoby
       )
 
       geometric = Astronoby.cache.fetch(cache_key) do
-        state1 = ephem[*segment1].state_at(instant.tt)
+        state1 = ephem[*segment1].state_at(*instant.tdb_parts)
 
         if segment2
-          state2 = ephem[*segment2].state_at(instant.tt)
+          state2 = ephem[*segment2].state_at(*instant.tdb_parts)
           position = state1.position + state2.position
           velocity = state1.velocity + state2.velocity
         else

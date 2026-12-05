@@ -70,7 +70,7 @@ RSpec.describe Astronoby::Jupiter do
       # Skyfield: +88° 24′ 55.4″
 
       expect(geometric.distance.au)
-        .to eq(5.11801031134686)
+        .to eq(5.1180103113528395)
       # IMCCE:    5.11801034937
       # Skyfield: 5.118010311352852
     end
@@ -138,7 +138,7 @@ RSpec.describe Astronoby::Jupiter do
       # Skyfield: +81° 22′ 26.1″
 
       expect(astrometric.distance.au)
-        .to eq(5.847693005504718)
+        .to eq(5.8476930056835865)
       # IMCCE:    5.847693029715
       # Skyfield: 5.847693005684235
     end
@@ -152,7 +152,7 @@ RSpec.describe Astronoby::Jupiter do
       astrometric = planet.astrometric
 
       expect(astrometric.velocity.to_a.map(&:mps).map { _1.round(5) })
-        .to eq([-32111.86909, 21668.91369, 9711.3546])
+        .to eq([-32111.8691, 21668.91368, 9711.35459])
       # IMCCE:    -32111.86992 21668.91306 9711.35422
       # Skyfield: -32111.8691  21668.91368 9711.35459
     end
@@ -205,7 +205,7 @@ RSpec.describe Astronoby::Jupiter do
       # Note: mean of date distance doesn't really make sense
       # Prefer astrometric.distance
       expect(mean_of_date.distance.au)
-        .to eq(5.84767173582943)
+        .to eq(5.847671736008272)
       # IMCCE: 5.847671760041
     end
 
@@ -218,7 +218,7 @@ RSpec.describe Astronoby::Jupiter do
       mean_of_date = planet.mean_of_date
 
       expect(mean_of_date.velocity.to_a.map(&:mps).map { _1.round(5) })
-        .to eq([-32257.90692, 21486.00566, 9631.88911])
+        .to eq([-32257.90693, 21486.00565, 9631.88911])
       # IMCCE:  -32257.90781  21486.0049  9631.88872
     end
   end
@@ -274,7 +274,7 @@ RSpec.describe Astronoby::Jupiter do
       # Note: apparent distance doesn't really make sense
       # Prefer astrometric.distance
       expect(apparent.distance.au)
-        .to eq(5.8476930055047225)
+        .to eq(5.847693005683593)
       # IMCCE:    5.847693029715
       # Skyfield: 5.847693005684232
     end

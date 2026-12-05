@@ -70,7 +70,7 @@ RSpec.describe Astronoby::Uranus do
       # Skyfield: +57° 48′ 29.4″
 
       expect(geometric.distance.au)
-        .to eq(19.515391973733433)
+        .to eq(19.51539197373322)
       # IMCCE:    19.51539553769
       # Skyfield: 19.51539197373322
     end
@@ -138,7 +138,7 @@ RSpec.describe Astronoby::Uranus do
       # Skyfield: +59° 42′ 42.6″
 
       expect(astrometric.distance.au)
-        .to eq(20.293374053544127)
+        .to eq(20.2933740535302)
       # IMCCE:    20.293377161363
       # Skyfield: 20.293374053529913
     end
@@ -205,7 +205,7 @@ RSpec.describe Astronoby::Uranus do
       # Note: mean of date distance doesn't really make sense
       # Prefer astrometric.distance
       expect(mean_of_date.distance.au)
-        .to eq(20.29336913854862)
+        .to eq(20.293369138534686)
       # IMCCE: 20.293372246358
     end
 
@@ -274,7 +274,7 @@ RSpec.describe Astronoby::Uranus do
       # Note: apparent distance doesn't really make sense
       # Prefer astrometric.distance
       expect(apparent.distance.au)
-        .to eq(20.29337405354415)
+        .to eq(20.293374053530222)
       # IMCCE:    20.293377161363
       # Skyfield: 20.29337405352995
     end

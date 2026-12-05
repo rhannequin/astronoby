@@ -70,7 +70,7 @@ RSpec.describe Astronoby::Saturn do
       # Skyfield: +354° 44′ 7.3″
 
       expect(geometric.distance.au)
-        .to eq(9.580357829247028)
+        .to eq(9.58035782924392)
       # IMCCE:    9.580357970998
       # Skyfield: 9.580357829243903
     end
@@ -138,7 +138,7 @@ RSpec.describe Astronoby::Saturn do
       # Skyfield: +0° 29′ 16.2″
 
       expect(astrometric.distance.au)
-        .to eq(9.878564617430335)
+        .to eq(9.878564617269395)
       # IMCCE:    9.878564573683
       # Skyfield: 9.878564617268683
     end
@@ -205,7 +205,7 @@ RSpec.describe Astronoby::Saturn do
       # Note: mean of date distance doesn't really make sense
       # Prefer astrometric.distance
       expect(mean_of_date.distance.au)
-        .to eq(9.878579101805823)
+        .to eq(9.87857910164491)
       # IMCCE: 9.878579058059
     end
 
@@ -218,7 +218,7 @@ RSpec.describe Astronoby::Saturn do
       mean_of_date = planet.mean_of_date
 
       expect(mean_of_date.velocity.to_a.map(&:mps).map { _1.round(5) })
-        .to eq([-27315.85339, 17976.7107, 7592.94996])
+        .to eq([-27315.8534, 17976.7107, 7592.94995])
       # IMCCE:  -27315.85388  17976.70941 7592.94947
     end
   end
@@ -274,7 +274,7 @@ RSpec.describe Astronoby::Saturn do
       # Note: apparent distance doesn't really make sense
       # Prefer astrometric.distance
       expect(apparent.distance.au)
-        .to eq(9.878564617430339)
+        .to eq(9.878564617269399)
       # IMCCE:    9.878564573683
       # Skyfield: 9.878564617268687
     end

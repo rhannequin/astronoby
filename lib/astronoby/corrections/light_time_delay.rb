@@ -4,7 +4,7 @@ module Astronoby
   module Correction
     class LightTimeDelay
       LIGHT_SPEED_CORRECTION_MAXIMUM_ITERATIONS = 10
-      LIGHT_SPEED_CORRECTION_PRECISION = 1e-12
+      LIGHT_SPEED_CORRECTION_PRECISION = 1e-10
 
       def self.compute(center:, target:, ephem:)
         new(center: center, target: target, ephem: ephem).compute
@@ -38,9 +38,7 @@ module Astronoby
           @delay = initial_delta_in_seconds
 
           LIGHT_SPEED_CORRECTION_MAXIMUM_ITERATIONS.times do
-            new_instant = Instant.from_terrestrial_time(
-              instant.tt - @delay / Constants::SECONDS_PER_DAY
-            )
+            new_instant = instant.retarded_by(@delay)
             corrected = @target
               .target_body
               .geometric(ephem: @ephem, instant: new_instant)

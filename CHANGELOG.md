@@ -147,6 +147,22 @@ _If you are upgrading: please see [UPGRADING.md]._
   oppositions and twilights raised, and twilights raised for a range only
   partly covered. `sky.seasons.in(year)` still gives `nil` for the seasons
   outside the ephemeris ([#386])
+* Read the ephemeris at TDB, the time argument it expects, instead of TT, with
+  the Julian date split in two Floats, and subtract the light time from that
+  TDB instead of rounding the retarded instant to a single Float. TDB differs
+  from TT by up to 1.7 ms and a Float Julian date resolves about 40 µs.
+  Against Opale, geometric and astrometric positions go from 0.43 mas and
+  81 m to 0.01 mas and 2 cm, the astrometric Moon from 1.3 mas to 0.01 mas,
+  and topocentric ranges of the planets from 85 m to 16 m. The orientation
+  kernel of the Moon is read at TDB too. TDB - TT comes from the
+  interpolated Fairhead and Bretagnon series of horologium 0.2, within a
+  nanosecond of the full series. Most positions and event searches are 0 to
+  8% slower. Reading only geometric positions takes about 4 µs more per
+  instant, up to 41% slower, greatest elongations 18%, and seasons without
+  the cache 35%. The light time converges to 1e-10 s instead of 1e-12 s,
+  5 µm for Mercury, which saves an iteration ([#388])
+* End `Ephem#coverage` 2 ms before the kernels, so that the TDB of its last
+  TT date is still covered ([#388])
 
 ### Features
 
@@ -377,6 +393,7 @@ category when `Warning[:deprecated]` is on ([#384]):
 [#382]: https://github.com/rhannequin/astronoby/pull/382
 [#384]: https://github.com/rhannequin/astronoby/pull/384
 [#386]: https://github.com/rhannequin/astronoby/pull/386
+[#388]: https://github.com/rhannequin/astronoby/pull/388
 
 ## 0.12.0 - 2026-11-24
 

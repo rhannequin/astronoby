@@ -155,13 +155,8 @@ module Accuracy
       bodies: [SUN, MOON, EARTH, *PLANETS],
       observers: nil,
       samplings: TT_SAMPLINGS,
-      tolerance: {angle_mas: 0.15, range_m: 5},
-      tolerances: {
-        "Sun" => {angle_mas: 0.1, range_m: 0.1},
-        "Moon" => {angle_mas: 0.1, range_m: 3},
-        "Earth" => {angle_mas: 0.1, range_m: 1.5},
-        "Mercury" => {angle_mas: 0.5, range_m: 20}
-      },
+      tolerance: {angle_mas: 0.01, range_m: 0.01},
+      tolerances: {},
       excluded: {},
       position: ->(body, _observer) { body.geometric.position }
     ),
@@ -175,11 +170,8 @@ module Accuracy
       bodies: OBSERVED_BODIES,
       observers: nil,
       samplings: TT_SAMPLINGS,
-      tolerance: {angle_mas: 0.2, range_m: 100},
-      tolerances: {
-        "Sun" => {angle_mas: 0.1, range_m: 1},
-        "Moon" => {angle_mas: 1.5, range_m: 1}
-      },
+      tolerance: {angle_mas: 0.02, range_m: 0.03},
+      tolerances: {},
       excluded: {},
       position: ->(body, _observer) { body.astrometric.position }
     ),
@@ -193,11 +185,8 @@ module Accuracy
       bodies: OBSERVED_BODIES,
       observers: nil,
       samplings: TT_SAMPLINGS,
-      tolerance: {angle_mas: 0.2, range_m: 100},
-      tolerances: {
-        "Sun" => {angle_mas: 0.1, range_m: 1},
-        "Moon" => {angle_mas: 1.5, range_m: 1}
-      },
+      tolerance: {angle_mas: 0.02, range_m: 0.03},
+      tolerances: {},
       excluded: {},
       position: APPARENT_GCRS
     ),
@@ -211,11 +200,8 @@ module Accuracy
       bodies: OBSERVED_BODIES,
       observers: nil,
       samplings: TT_SAMPLINGS,
-      tolerance: {angle_mas: 8, range_m: 100},
-      tolerances: {
-        "Sun" => {angle_mas: 8, range_m: 1},
-        "Moon" => {angle_mas: 8, range_m: 1}
-      },
+      tolerance: {angle_mas: 8, range_m: 0.03},
+      tolerances: {},
       excluded: {},
       position: ->(body, _observer) { body.apparent.position }
     ),
@@ -229,9 +215,8 @@ module Accuracy
       bodies: OBSERVED_BODIES,
       observers: OBSERVERS,
       samplings: UTC_SAMPLINGS,
-      tolerance: {angle_mas: 3, range_m: 100},
+      tolerance: {angle_mas: 3, range_m: 20},
       tolerances: {
-        "Sun" => {angle_mas: 3, range_m: 20},
         "Moon" => {angle_mas: 12, range_m: 25}
       },
       excluded: BEHIND_THE_SUN,
@@ -249,9 +234,8 @@ module Accuracy
       bodies: OBSERVED_BODIES,
       observers: OBSERVERS,
       samplings: UTC_SAMPLINGS,
-      tolerance: {angle_mas: 3.5, range_m: 100},
+      tolerance: {angle_mas: 3.5, range_m: 20},
       tolerances: {
-        "Sun" => {angle_mas: 3.5, range_m: 20},
         "Moon" => {angle_mas: 14, range_m: 25}
       },
       excluded: BEHIND_THE_SUN,
