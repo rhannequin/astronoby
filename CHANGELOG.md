@@ -163,6 +163,16 @@ _If you are upgrading: please see [UPGRADING.md]._
   5 µm for Mercury, which saves an iteration ([#388])
 * End `Ephem#coverage` 2 ms before the kernels, so that the TDB of its last
   TT date is still covered ([#388])
+* Add the complementary terms of the equation of the equinoxes to Greenwich
+  apparent sidereal time, as in the IERS Conventions (2010). They reach
+  2.65 mas, and the apparent sidereal time is now within 0.01 mas of ERFA's
+  `gst06a` with the IAU 2006/2000A nutation. Against Opale, horizontal
+  positions of the Sun and the planets go from 2.7 mas to 0.86 mas, and to
+  0.26 mas with the IAU 2006/2000A nutation, which the new
+  `horizontal_iau2006a` accuracy layer checks. The horizontal Moon goes from
+  12.5 mas to 10.4 mas. `Teme` uses the same equation of the equinoxes, so
+  that `#observed_by` places the satellite and the observer with the same
+  Earth rotation ([#390])
 
 ### Features
 
@@ -412,6 +422,7 @@ category when `Warning[:deprecated]` is on ([#384]):
 [#386]: https://github.com/rhannequin/astronoby/pull/386
 [#388]: https://github.com/rhannequin/astronoby/pull/388
 [#389]: https://github.com/rhannequin/astronoby/pull/389
+[#390]: https://github.com/rhannequin/astronoby/pull/390
 
 ## 0.12.0 - 2026-11-24
 

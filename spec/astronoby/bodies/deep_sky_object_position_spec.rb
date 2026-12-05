@@ -470,13 +470,13 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       # Astropy:  +38° 48′ 41.6272″
 
       expect(topocentric.horizontal.altitude.str(:dms))
-        .to eq("+26° 30′ 4.2866″")
+        .to eq("+26° 30′ 4.287″")
       # Skyfield:   +26° 30′ 4.2″
       # Astropy:    +26° 30′ 4.1613″
       # Stellarium: +26° 30′ 4.1″
 
       expect(topocentric.horizontal.azimuth.str(:dms))
-        .to eq("+299° 35′ 16.4902″")
+        .to eq("+299° 35′ 16.4898″")
       # Skyfield:   +299° 35′ 16.6″
       # Astropy:    +299° 35′ 16.1035″
       # Stellarium: +299° 35′ 18.7″
@@ -509,9 +509,9 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
         expect(topocentric.equatorial.declination.str(:dms))
           .to eq("+38° 48′ 34.2424″")
         expect(topocentric.horizontal.altitude.str(:dms))
-          .to eq("+26° 29′ 55.5864″")
+          .to eq("+26° 29′ 55.5867″")
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+299° 35′ 14.2404″")
+          .to eq("+299° 35′ 14.24″")
       end
     end
 
@@ -540,11 +540,11 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
         expect(topocentric.equatorial.declination.str(:dms))
           .to eq("+38° 48′ 16.1861″")
         expect(topocentric.horizontal.altitude.str(:dms))
-          .to eq("+26° 29′ 43.4168″")
+          .to eq("+26° 29′ 43.4172″")
         # ERFA: +26° 29′ 43.4173″ (c2t06a and ab with the observer's
         #   velocity, polar motion ignored)
         expect(topocentric.horizontal.azimuth.str(:dms))
-          .to eq("+299° 34′ 59.3351″")
+          .to eq("+299° 34′ 59.3347″")
         # ERFA: +299° 34′ 59.3347″ (c2t06a and ab with the observer's
         #   velocity, polar motion ignored)
       end

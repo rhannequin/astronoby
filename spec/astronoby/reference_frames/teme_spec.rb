@@ -185,7 +185,7 @@ RSpec.describe Astronoby::Teme do
       expect(gcrs).to be_a(Astronoby::Astrometric)
       expect(gcrs.center).to eq(Astronoby::Center.geocentric)
       gcrs.position.map(&:km).to_a.zip(
-        [4145.733618591242, 744.2994297219021, -5337.75241312663]
+        [4145.733619856306, 744.2994226547697, -5337.752413129523]
       ).each do |actual, expected|
         expect(actual).to be_within(10e-13).of(expected)
       end
@@ -207,7 +207,7 @@ RSpec.describe Astronoby::Teme do
       gcrs = teme.to_gcrs
 
       gcrs.velocity.map(&:kmps).to_a.zip(
-        [-1.108614769140707, 7.567585344685242, 0.19525036846393642]
+        [-1.108614756281454, 7.567585346569884, 0.19525036843201538]
       ).each do |actual, expected|
         expect(actual).to be_within(10e-16).of(expected)
       end

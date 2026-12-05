@@ -29,7 +29,7 @@ module Astronoby
     end
 
     # Computes R₃(GAST), the apparent Earth rotation matrix.
-    # GAST = GMST + equation of the equinoxes (Δψ cos ε₀).
+    # GAST = GMST + equation of the equinoxes.
     #
     # @return [Matrix] 3x3 rotation matrix
     def matrix
@@ -50,11 +50,8 @@ module Astronoby
     end
 
     def gast
-      nutation = Nutation.new(instant: @instant)
-      dpsi = nutation.nutation_in_longitude
-      mean_obliquity = MeanObliquity.at(@instant)
       Angle.from_radians(
-        gmst.radians + dpsi.radians * mean_obliquity.cos
+        gmst.radians + EquationOfTheEquinoxes.at(@instant).radians
       )
     end
 

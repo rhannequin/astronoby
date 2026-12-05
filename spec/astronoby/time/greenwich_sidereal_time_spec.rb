@@ -84,7 +84,7 @@ RSpec.describe Astronoby::GreenwichSiderealTime do
 
         expect(gast.time.to_i).to eq(13)
         expect(minute.to_i).to eq(10)
-        expect(second.ceil(4)).to eq(45.847)
+        expect(second.ceil(4)).to eq(45.8471)
         expect(gast.type).to eq(:apparent)
         # Skyfield: 13h 10m 45.8470s
       end
@@ -98,9 +98,26 @@ RSpec.describe Astronoby::GreenwichSiderealTime do
 
         expect(gast.time.to_i).to eq(8)
         expect(minute.to_i).to eq(36)
-        expect(second.ceil(4)).to eq(46.3935)
+        expect(second.ceil(4)).to eq(46.3934)
         expect(gast.type).to eq(:apparent)
         # Skyfield: 8h 36m 46.3933s
+      end
+
+      # ERFA gst06a, with UT1 from the same IERS series
+      {
+        Time.utc(1980, 3, 1, 6) => 16.613273959008186,
+        Time.utc(2025, 6, 15, 12) => 5.601658541772879
+      }.each do |utc, expected|
+        it "matches ERFA with the IAU 2006/2000A nutation on #{utc}" do
+          Astronoby.configuration.nutation_model = :iau2006a
+          tolerance = Astronoby::Angle.from_degree_arcseconds(0.00001).hours
+
+          gast = described_class.from_utc(utc, type: :apparent)
+
+          expect(gast.time).to be_within(tolerance).of(expected)
+        ensure
+          Astronoby.configuration.nutation_model = :iau2000b
+        end
       end
     end
 

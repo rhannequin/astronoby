@@ -140,12 +140,12 @@ module Astronoby
       end
     end
 
+    # The same equation of the equinoxes as the apparent sidereal time, so
+    # that the satellite and the observer share one Earth rotation, as
+    # through to_ecef.
     def equation_of_equinoxes_matrix
       @equation_of_equinoxes_matrix ||= begin
-        nutation = Nutation.new(instant: @instant)
-        dpsi = nutation.nutation_in_longitude
-        mean_obliquity = MeanObliquity.at(@instant)
-        eoe = dpsi.radians * mean_obliquity.cos
+        eoe = EquationOfTheEquinoxes.at(@instant).radians
 
         c, s = Math.cos(eoe), Math.sin(eoe)
         Matrix[

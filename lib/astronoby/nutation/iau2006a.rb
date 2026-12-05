@@ -11,7 +11,6 @@ module Astronoby
     #  IERS Conventions (2010), section 5.6.2
     #  https://www.iers.org/IERS/EN/Publications/TechnicalNotes/tn36.html
     module IAU2006A
-      ARCSECONDS_PER_TURN = 1_296_000.0
       RADIANS_PER_ARCSECOND = Math::PI / 648_000
       RADIANS_PER_UNIT = RADIANS_PER_ARCSECOND / 1e7
       TAU = 2 * Math::PI
@@ -38,20 +37,12 @@ module Astronoby
 
         private
 
-        # The Delaunay arguments, in arcseconds, from Simon et al. (1994),
-        # Astronomy & Astrophysics 282, 663, as in the IERS Conventions (2010),
-        # equation 5.43, and SOFA iau_FAL03 to iau_FAOM03.
+        # The Delaunay arguments, see {FundamentalArguments.delaunay}. SOFA
+        # iau_NUT00A rounds l' and D to their MHB2000 values, 1287104.79305″
+        # and 1072260.70369″, which changes the nutation by less than
+        # 0.0001 microarcseconds.
         def lunisolar(t)
-          l = fundamental_argument(t, 485868.249036, 1717915923.2178,
-            31.8792, 0.051635, -0.00024470)
-          lp = fundamental_argument(t, 1287104.79305, 129596581.0481,
-            -0.5532, 0.000136, -0.00001149)
-          f = fundamental_argument(t, 335779.526232, 1739527262.8478,
-            -12.7512, -0.001037, 0.00000417)
-          d = fundamental_argument(t, 1072260.70369, 1602961601.2090,
-            -6.3706, 0.006593, -0.00003169)
-          om = fundamental_argument(t, 450160.398036, -6962890.5431,
-            7.4722, 0.007702, -0.00005939)
+          l, lp, f, d, om = FundamentalArguments.delaunay(t)
 
           dpsi = 0.0
           deps = 0.0
@@ -79,14 +70,14 @@ module Astronoby
           d = (5.198466741 + 7771.3771468121 * t) % TAU
           om = (2.18243920 - 33.757045 * t) % TAU
           mercury = (4.402608842 + 2608.7903141574 * t) % TAU
-          venus = (3.176146697 + 1021.3285546211 * t) % TAU
-          earth = (1.753470314 + 628.3075849991 * t) % TAU
+          venus = FundamentalArguments.venus(t)
+          earth = FundamentalArguments.earth(t)
           mars = (6.203480913 + 334.0612426700 * t) % TAU
           jupiter = (0.599546497 + 52.9690962641 * t) % TAU
           saturn = (0.874016757 + 21.3299104960 * t) % TAU
           uranus = (5.481293872 + 7.4781598567 * t) % TAU
           neptune = (5.321159000 + 3.8127774000 * t) % TAU
-          precession = (0.024381750 + 0.00000538691 * t) * t
+          precession = FundamentalArguments.general_precession(t)
 
           dpsi = 0.0
           deps = 0.0
@@ -105,11 +96,6 @@ module Astronoby
             i -= 1
           end
           [dpsi, deps]
-        end
-
-        def fundamental_argument(t, c0, c1, c2, c3, c4)
-          arcseconds = c0 + t * (c1 + t * (c2 + t * (c3 + t * c4)))
-          (arcseconds % ARCSECONDS_PER_TURN) * RADIANS_PER_ARCSECOND
         end
       end
     end

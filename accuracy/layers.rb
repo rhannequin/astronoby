@@ -247,17 +247,17 @@ module Accuracy
       bodies: OBSERVED_BODIES,
       observers: OBSERVERS,
       samplings: UTC_SAMPLINGS,
-      tolerance: {angle_mas: 3.5, range_m: 20},
+      tolerance: {angle_mas: 1, range_m: 20},
       tolerances: {
-        "Moon" => {angle_mas: 14, range_m: 25}
+        "Moon" => {angle_mas: 11, range_m: 25}
       },
       excluded: BEHIND_THE_SUN,
       position: HORIZONTAL_ENU
     )
   ].freeze
 
-  # The apparent and topocentric layers again, with the IAU 2006/2000A
-  # nutation, against the same fixtures.
+  # The apparent, topocentric and horizontal layers again, with the IAU
+  # 2006/2000A nutation, against the same fixtures.
   IAU2006A_LAYERS = [
     Layer.new(
       **LAYERS.find { _1.name == "apparent" }.to_h,
@@ -274,6 +274,17 @@ module Accuracy
       nutation_model: :iau2006a,
       fixture: "topocentric",
       tolerance: {angle_mas: 0.7, range_m: 20},
+      tolerances: {
+        "Moon" => {angle_mas: 11, range_m: 25}
+      }
+    ),
+    Layer.new(
+      **LAYERS.find { _1.name == "horizontal" }.to_h,
+      name: "horizontal_iau2006a",
+      description: "Earth rotation, IAU 2006/2000A nutation",
+      nutation_model: :iau2006a,
+      fixture: "horizontal",
+      tolerance: {angle_mas: 0.3, range_m: 20},
       tolerances: {
         "Moon" => {angle_mas: 11, range_m: 25}
       }

@@ -245,7 +245,7 @@ RSpec.describe Astronoby::Instant do
     it "returns the Greenwich Apparent Sidereal Time" do
       instant = described_class.from_time(Time.utc(2025, 1, 1))
 
-      expect(instant.gast).to eq(6.726653112932205)
+      expect(instant.gast).to eq(6.726653114097855)
       # Skyfield: 6.726653092855316
     end
   end
@@ -264,7 +264,7 @@ RSpec.describe Astronoby::Instant do
       instant = described_class.from_time(Time.utc(2025, 1, 1))
       longitude = Astronoby::Angle.from_degrees(-74.0060)
 
-      expect(instant.last(longitude: longitude)).to eq(1.7929197795988712)
+      expect(instant.last(longitude: longitude)).to eq(1.7929197807645219)
       # Skyfield: 1.792919759521983
     end
   end
