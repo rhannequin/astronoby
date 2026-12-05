@@ -88,6 +88,12 @@ Greenwich apparent sidereal time is Greenwich mean sidereal time plus the equati
 
 In horizontal coordinates, the hour angle is the apparent sidereal time minus the right ascension, so the motion of the equinox along the equator cancels out. The position of the true pole, set by the precession and the nutation, remains, which is why the horizontal layer is 0.86 mas with IAU 2000B and 0.26 mas with IAU 2006/2000A. That 0.26 mas grows away from J2000, 0.07 mas around 2000 and 0.26 mas in the 1970s, as the gap between the IAU 2000 and IAU 2006 precessions does.
 
+### Sidereal time
+
+Greenwich apparent sidereal time is Greenwich mean sidereal time plus the equation of the equinoxes: the nutation in longitude projected on the equator, Δψ cos εA, and the complementary terms of the IERS Conventions (2010), which reach 2.65 mas. With the IAU 2006/2000A nutation, it is within 0.01 mas of ERFA's `gst06a` between 1973 and 2026.
+
+In horizontal coordinates, the hour angle is the apparent sidereal time minus the right ascension, so the motion of the equinox along the equator cancels out. The position of the true pole, set by the precession and the nutation, remains, which is why the horizontal layer is 0.86 mas with IAU 2000B and 0.26 mas with IAU 2006/2000A. That 0.26 mas grows away from J2000, 0.07 mas around 2000 and 0.26 mas in the 1970s, as the gap between the IAU 2000 and IAU 2006 precessions does.
+
 ### UT1
 
 Opale and Astronoby both read UT1 for past dates from the IERS EOP 20 C04 series, Astronoby through iers 0.4. With `IERS.configure { |config| config.eop_source = :finals }`, UT1 comes from finals2000A, which differs from C04 by up to about 4.7 ms in the 1970s and 1980s and by tens of microseconds since 1994, and the horizontal layer goes up to 69 mas.
