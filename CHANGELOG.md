@@ -172,7 +172,7 @@ _If you are upgrading: please see [UPGRADING.md]._
   `horizontal_iau2006a` accuracy layer checks. The horizontal Moon goes from
   12.5 mas to 10.4 mas. `Teme` uses the same equation of the equinoxes, so
   that `#observed_by` places the satellite and the observer with the same
-  Earth rotation
+  Earth rotation ([#390])
 
 ### Features
 
@@ -422,6 +422,7 @@ category when `Warning[:deprecated]` is on ([#384]):
 [#386]: https://github.com/rhannequin/astronoby/pull/386
 [#388]: https://github.com/rhannequin/astronoby/pull/388
 [#389]: https://github.com/rhannequin/astronoby/pull/389
+[#390]: https://github.com/rhannequin/astronoby/pull/390
 
 ## 0.12.0 - 2026-11-24
 
