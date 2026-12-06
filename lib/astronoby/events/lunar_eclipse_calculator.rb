@@ -210,8 +210,6 @@ module Astronoby
 
     private
 
-    # Full moons in the range, padded by a day so an eclipse near a boundary is
-    # not missed. Seeded analytically (Meeus, chapter 49) at no ephemeris cost.
     def full_moon_seeds(start_instant, end_instant)
       padded_start = start_instant.tt - 1
       padded_end = end_instant.tt + 1
@@ -246,7 +244,6 @@ module Astronoby
       seed_jd - reach >= first && seed_jd + reach <= last
     end
 
-    # Resolves the eclipse for one full-moon seed, if any.
     def eclipse_near(seed_jd)
       if geometry_at(seed_jd).axis_distance > MAX_ECLIPSE_GAMMA * EARTH_RADIUS_KM
         return nil
@@ -258,10 +255,6 @@ module Astronoby
       @geometry_cache.clear
     end
 
-    # Greatest eclipse: the least angular distance of the Moon's centre from
-    # the shadow axis, as seen from Earth's centre, as IMCCE dates it. The
-    # least distance in kilometres differs by up to 12 s, as the Moon's
-    # distance changes during the eclipse.
     def greatest_eclipse_jd(seed_jd)
       ExtremumFinder
         .new(
@@ -310,12 +303,6 @@ module Astronoby
       end
     end
 
-    # Builds a phase from a contact function. The phase occurs only when the
-    # Moon is inside the boundary at greatest eclipse (contact value negative);
-    # each contact is then the single crossing between greatest eclipse and the
-    # corresponding edge of the window, found by bisection. This is robust to
-    # arbitrarily short phases (a barely-total or grazing eclipse), unlike a
-    # fixed-resolution scan that can step over a brief crossing.
     def phase_for(greatest_jd, tangency, &contact_value)
       value_at = ->(jd) { contact_value.call(geometry_at(jd)) }
       return nil unless value_at.call(greatest_jd).negative?
@@ -344,11 +331,6 @@ module Astronoby
       )
     end
 
-    # Bisects for the single contact between +outside_jd+ (value positive, the
-    # Moon outside the boundary) and +inside_jd+ (value negative, at greatest
-    # eclipse). Returns the contact date, taken as the midpoint of the final
-    # bracket, and the geometry already computed at that bracket's inner end, at
-    # most 2 ms away. Returns nil if the boundary is not crossed in the window.
     def bisect_contact(value_at, outside_jd, inside_jd)
       return nil unless value_at.call(outside_jd).positive?
 
@@ -363,9 +345,6 @@ module Astronoby
       [(outside_jd + inside_jd) / 2.0, geometry_at(inside_jd)]
     end
 
-    # Builds the geometry at a Julian Date (TT) from the apparent geocentric
-    # positions of the Sun and Moon. Memoised so repeated evaluations during the
-    # searches reuse the same computation.
     def geometry_at(jd)
       @geometry_cache[jd] ||= begin
         instant = Instant.from_terrestrial_time(jd)

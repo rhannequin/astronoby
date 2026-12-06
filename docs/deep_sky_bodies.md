@@ -5,7 +5,7 @@ System, like stars, nebulae, clusters, galaxies. They are not affected by any
 body of the Solar System.
 
 Because we know billions of there objects, it is impossible for Astronoby to
-store a comprehensive catalogue. Therefore, it is up to the developer to build
+store a full catalogue. Therefore, it is up to the developer to build
 the object they need, based on equatorial coordinates from official catalogues
 at J2000 epoch. The [SIMBAD Astronomical Database] is an example of database
 where such coordinates can be found.

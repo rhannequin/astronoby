@@ -241,6 +241,21 @@ eclipse does not change. The kind of eclipse follows the magnitudes, so it
 changes only for an eclipse that grazes the edge of the umbra or the penumbra
 by less than 350 metres, and such an eclipse can also appear or disappear.
 
+### Angles round their seconds when formatted
+
+`Angle#str(:dms)`, `Angle#str(:hms)`, `Dms#format` and `Hms#format` round the
+seconds to the precision instead of truncating them, so the last digit can go
+up by one. A rounding to 60 carries into the minutes and the degrees or hours,
+and a value rounding up to a full turn prints as `+360° 0′ 0.0″` or
+`24h 0m 0.0s`.
+
+### IAU 2000B nutation constants have moved
+
+`Nutation::NUTATION_TERMS`, `Nutation::IAU2000B_DPSI_CORRECTION` and
+`Nutation::IAU2000B_DEPS_CORRECTION` are now `Nutation::IAU2000B::TERMS`,
+`Nutation::IAU2000B::PLANETARY_DPSI` and `Nutation::IAU2000B::PLANETARY_DEPS`.
+The terms are Floats instead of Integers, still in 0.1 microarcseconds.
+
 ## Upgrading from 0.11.1 to 0.12.0
 
 ### Refraction has changed near the horizon
@@ -526,7 +541,7 @@ to ~0.001s, GMST error reduced by 600-2200x vs Skyfield). As a result,
 computed values for sidereal times, horizontal coordinates, and
 rise/transit/set times may differ slightly from previous versions.
 
-The `iers` gem ships with bundled data files that work out of the box. See
+The `iers` gem ships with bundled data files. See
 [IERS Data](docs/iers.md) for details on data coverage and updates.
 
 ### `SolarSystemBody` initialization is now lazy
@@ -540,7 +555,7 @@ will surface on first property access rather than during instantiation.
 
 `geometric` was previously exposed via `attr_reader` and eagerly computed in
 `initialize`. It is now a lazy memoized method. The public interface is
-unchanged — `body.geometric` still returns a `Geometric` object.
+unchanged: `body.geometric` still returns a `Geometric` object.
 
 ### `SolarSystemBody#ephem` is now publicly accessible
 
@@ -588,8 +603,8 @@ A `Duration` can be built with `from_seconds`, `from_minutes`, `from_hours`
 and `from_days`, and read back in any of those units. It is immutable,
 comparable, and supports `+` and `-`.
 
-Note that `EclipsePhase#duration`, also introduced in this release, returns
-an `Astronoby::Duration` as well.
+`EclipsePhase#duration`, also introduced in this release, returns an
+`Astronoby::Duration` as well.
 
 ## Upgrading from 0.8.0 to 0.9.0
 

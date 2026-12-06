@@ -129,12 +129,10 @@ module Astronoby
       latitude = @observer.latitude
       altitude = horizon_angle(position.distance)
 
-      # Calculate the unmodified ratio to check if the body rises/sets
       numerator = altitude.sin - latitude.sin * declination.sin
       denominator = latitude.cos * declination.cos
       ratio = numerator / denominator
 
-      # Determine if the body can rise/set and calculate the hour angle
       can_rise_set = ratio.abs <= 1.0
       angle = can_rise_set ? -Angle.acos(ratio.clamp(-1.0, 1.0)) : Angle.zero
 
@@ -144,23 +142,18 @@ module Astronoby
     def calculate_event_times(event_type, events)
       desired_hour_angles = events.map(&:hour_angle)
 
-      # Calculate differences between current and desired hour angles
       angle_differences = calculate_angle_differences(
         calculate_initial_hour_angles,
         desired_hour_angles
       )
 
-      # Find intervals where the body crosses the desired hour angle
       crossing_indexes = find_crossing_intervals(angle_differences)
 
-      # Skip if no relevant crossing points found
       return [] if crossing_indexes.empty?
 
       valid_crossings = if events.size == 1
-        # For transit (single event), all crossings are valid
         crossing_indexes.map { true }
       else
-        # For rise/set, check if each crossing corresponds to a valid event
         crossing_indexes.map { |i| events[i].can_occur }
       end
 
@@ -168,13 +161,11 @@ module Astronoby
         .values_at(*crossing_indexes)
       old_instants = sample_instants.values_at(*crossing_indexes)
 
-      # Initial estimate of event times using linear interpolation
       new_instants = interpolate_initial_times(
         crossing_indexes,
         angle_differences
       )
 
-      # Refine the estimates through iteration
       refined_times = refine_time_estimates(
         event_type,
         new_instants,
@@ -182,7 +173,6 @@ module Astronoby
         old_instants
       )
 
-      # Filter out times for bodies that never rise/set
       refined_times
         .zip(valid_crossings)
         .filter_map { |time, valid| time if valid }
@@ -232,7 +222,6 @@ module Astronoby
         c = sample_instants[index].tt
         d = sample_instants[index + 1].tt
 
-        # Linear interpolation formula
         tt = (b * c + a * d) / (a + b)
         Instant.from_terrestrial_time(tt)
       end
@@ -245,47 +234,38 @@ module Astronoby
       old_instants
     )
       REFINEMENT_ITERATIONS.times do |iteration|
-        # Calculate positions at current estimates
         apparent_positions = calculate_positions_at_instants(new_instants)
 
-        # Calculate current hour angles
         current_hour_angles = calculate_hour_angles(apparent_positions)
 
-        # Calculate desired hour angles based on current positions
         desired_hour_angles = calculate_desired_hour_angles(
           event_type,
           apparent_positions
         )
 
-        # Calculate hour angle adjustments
         hour_angle_adjustments = calculate_hour_angle_adjustments(
           current_hour_angles,
           desired_hour_angles
         )
 
-        # Calculate hour angle changes for rate determination
         hour_angle_changes = calculate_hour_angle_changes(
           current_hour_angles,
           old_hour_angles,
           iteration
         )
 
-        # Calculate time differences
         time_differences_in_days = new_instants.each_with_index.map do |instant, i|
           instant.tt - old_instants[i].tt
         end
 
-        # Calculate hour angle rate (radians per day)
         hour_angle_rates = hour_angle_changes.each_with_index.map do |angle, i|
           denominator = time_differences_in_days[i]
           angle.radians / denominator
         end
 
-        # Store current values for next iteration
         old_hour_angles = current_hour_angles
         old_instants = new_instants
 
-        # Calculate time adjustments
         time_adjustments = hour_angle_adjustments
           .each_with_index
           .map do |angle, i|
@@ -293,7 +273,6 @@ module Astronoby
             (ratio.nan? || ratio.infinite?) ? 0.0 : ratio
           end
 
-        # Apply time adjustments
         new_instants = new_instants.each_with_index.map do |instant, i|
           Instant.from_terrestrial_time(instant.tt + time_adjustments[i])
         end

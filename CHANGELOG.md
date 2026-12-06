@@ -6,391 +6,149 @@ _If you are upgrading: please see [UPGRADING.md]._
 
 ### Bug fixes
 
-* Convert between UTC and Terrestrial Time with the leap seconds, TT - UTC =
-  32.184 s + TAI - UTC. `Instant.from_time` and `Instant.from_utc_julian_date`
-  added ΔT = TT - UT1 instead, taking the UTC input for UT1, and
-  `Instant#to_time`, `#to_datetime` and `#to_date` subtracted it back. TT was
-  off by UT1 - UTC, up to 0.9 s, and instants built from Terrestrial Time gave
-  sidereal time and polar motion a UT1 time in place of UTC. Against IMCCE,
-  topocentric ranges of the planets were off by up to 24 km and are now within
-  1.5 km, and the topocentric Moon goes from 758 to 480 mas at most. Before
-  1961, when UTC did not run yet, ΔT is still used ([#333])
-* `Instant#utc_offset` returns TT - UTC, as documented, instead of ΔT ([#333])
-* Apply the Sun's gravitational light deflection to apparent positions of
-  solar system bodies and of deep-sky objects given an ephemeris. `Deflection`
-  existed but was never called, so apparent places were off by up to 1.6″ near
-  solar conjunction compared with IMCCE. Mars on 2026-01-01, 2.3° from the Sun,
-  goes from 122 mas to 0.3 mas off. The Sun and the Moon are not deflected
-  ([#334])
-* Fade the deflection to zero for a target hidden behind the solar disk,
-  where the formula grows without bound, and return the position unchanged
-  instead of raising `TypeError` for a target in line with the Sun ([#334])
-* Find greatest elongations where the elongation stops growing instead of
-  at its sampled maximum, which is too flat to locate. Their instants moved by
-  up to 17 s with the search range and no longer depend on it, and the search
-  is about 30% faster ([#349])
-* Find the Moon's apoapsides and periapsides where its radial velocity is
-  zero instead of at the sampled extremum of its distance. Their instants
-  moved by up to 0.7 s with the search range, no longer depend on it and match
-  IMCCE to the tenth of a second, and the search is about 23% faster ([#350])
-* Find the culminations of a body whose hour angle runs faster than the
-  sidereal rate, such as a retrograde planet, up to the end of the search
-  window. One in its last minutes was missed ([#350])
-* Find the risings and settings of `LocalSky` on the altitude crossing
-  search instead of `RiseTransitSetCalculator`. Near the polar circles, the
-  Moon that dips below the horizon for a few minutes, or rises from a lower
-  culmination just below it, lost these events, and a culmination below the
-  horizon could be taken for one. Over 2025 at 68°N, 19 Moon risings were
-  missed and 9 spurious ones returned, and `on`, `between` and `from` could
-  disagree. Risings and settings now match IMCCE's altitudes and are the same
-  whichever way they are read. A pass that dips ends with that setting and the
-  next one starts with that rising. The deprecated `RiseTransitSetCalculator`
-  keeps its behaviour ([#351])
-* Limbs in altitude crossings use the semidiameter seen by the observer
-  instead of from the centre of the Earth, which moves the Moon's limb by up
-  to 0.14″ ([#351])
-* Build topocentric positions from the astrometric position instead of
-  subtracting the observer from the apparent one. Aberration now includes the
-  observer's velocity from the Earth's rotation, up to 0.32″, and the
-  observer's position is taken before aberration, with the change in light
-  time it brings. Against IMCCE, the topocentric Moon goes from 0.43″ and
-  600 m off to 0.04″ and 17 m, the right ascensions and declinations of the
-  planets agree to a few milliarcseconds, and the Moon no longer rises and
-  sets 0.1 to 0.3 s early. Deep-sky objects without an ephemeris and
-  `HorizontalTransformation` get the diurnal aberration too ([#353])
-* The velocity of a deep-sky object with proper motion, parallax and radial
-  velocity was the Earth's velocity minus the star's, the reverse of Solar
-  System bodies, and the velocity of one with only coordinates ignored the
-  Earth's motion. Their astrometric, apparent and topocentric velocities, and
-  `StellarPropagation#velocity_vector` with an Earth frame, now are the
-  object's velocity minus the Earth's. Positions do not change ([#354])
-* `AngularVelocity#milliarcseconds_per_year` went through `Angle`, whose
-  normalisation loses precision on tiny negative values and wraps values
-  beyond a full turn, so a proper motion of -188.94 mas/yr came back as
-  -190.78 mas/yr. Stars with a negative proper motion were propagated with
-  that error, by up to 0.03″ over a few decades for Aldebaran and Arcturus
-  ([#355])
-* The space velocity of a star now applies the relativistic terms of ERFA's
-  `starpv` (Stumpff, 1985), and agrees with it to 1 mm/s. Its radial part
-  changes by v²/2c, 6 m/s for Aldebaran. Like `starpv`, a parallax below
-  1e-7″ is taken as 1e-7″, so a zero or negative parallax no longer gives an
-  infinite distance or a star on the opposite side of the sky, and a velocity
-  faster than half the speed of light is set to zero ([#355])
-* `Angle.from_radians` normalised negative angles with `Float#remainder`,
-  which rounds to the precision of 2π and could move any negative angle by up
-  to 8.9e-16 rad. `Angle.from_radians(-7.68e-16)` returned -8.88e-16 rad and
-  `Angle.from_degree_arcseconds(-0.005)` gave -5.0000000147 mas. Angles inside
-  a full turn now stay exact and larger ones are reduced exactly, which also
-  makes `Angle.from_radians` about twice as fast ([#356])
-* Propagate stars with the light-time term of ERFA's `starpm`, which moves
-  the star from where it was seen at the catalogue epoch to where it is seen
-  at the target instant instead of moving its geometric position. In 2040,
-  positions move by 1.6 mas for Arcturus and 0.15″ for Barnard's star, and
-  they now agree with `starpm` to better than a microarcsecond. Propagation
-  is about 1 µs slower ([#357])
-* Place the observer in the celestial frame with the transpose of the polar
-  motion matrix. `Observer#earth_fixed_rotation_matrix_for` multiplied the
-  Earth rotation by ERFA's `pom00` matrix, which goes from the terrestrial
-  intermediate frame to the ITRS, instead of its transpose, so polar motion
-  was applied backwards and the observer was off by twice the polar motion,
-  about 20 m in 2025. Its GCRS position now agrees with ERFA to 0.1 m. In 2025
-  the topocentric Moon moves by about 12 mas, the Sun and the planets by less
-  than 0.2 mas, and a satellite 500 km overhead seen through
-  `Teme#observed_by` by about 9″ ([#358])
-* `Angle#str(:dms)` and `Angle#str(:hms)` truncated the seconds to the
-  precision instead of rounding them, so 35.18939999…″ printed as 35.1893″.
-  They are now rounded, and a rounding to 60 carries into the minutes and
-  the degrees or hours ([#359])
-* `Ephem.load` closes the kernel when it rejects its type ([#360])
-* The `Ephem::OutOfRangeError` that event searches raise gives
-  `out_of_range_times` as an Array, like the errors ephem raises from 0.6
-  ([#360])
-* Include Saturn's rings in its magnitude, with the formula of Mallama and
-  Hilton for phase angles below 6.5° and the tilt of the rings seen from the
-  Earth and from the Sun. Saturn was given for its globe alone, up to 0.8 too
-  faint with the rings open, as in 2032, and up to 0.14 too bright with them
-  nearly edge-on, as in 2025. It now matches Opale within its rounding to
-  0.01. Beyond 6.5°, out of reach from the Earth, the globe's constant is
-  -8.94 instead of -8.888 ([#373])
-* Fix the third-order phase coefficient of Mercury's magnitude, 3.3644e-5
-  instead of 3.3634e-5, which made Mercury too bright by 0.01 at a phase
-  angle of 100° and 0.03 at 145°. It now matches IMCCE ([#373])
-* `Instant.from_time` and `Coordinates::Equatorial#compute_hour_angle`, and
-  so `#to_horizontal`, leave the Time they are given in its own UTC offset
-  instead of converting it to UTC in place, and accept a frozen Time instead
-  of raising `FrozenError` ([#374])
-* With the cache enabled, geometric positions and the positions of
-  `RiseTransitSetCalculator` are cached per ephemeris. They were shared by
-  every ephemeris at the same instant, so a second kernel loaded in the same
-  process returned the first one's positions, up to 22 km apart for Mars
-  between DE440s and INPOP19a, and a kernel that did not cover the instant
-  returned another kernel's position instead of raising
-  `Ephem::OutOfRangeError` ([#377])
-* With the cache enabled, a geometric position read from the cache carries
-  the instant it was asked for, not the instant of the call that filled the
-  cache. Two frames asked for at the same instant could otherwise be refused
-  by `#separation_from` as being at different instants ([#377])
-* The cache of `RiseTransitSetCalculator` follows the `:rise_transit_set`
-  precision, which had no effect, and its default is now 9 instead of 5, the
-  precision it was actually used with. It keys deep-sky objects on the object
-  instead of its `to_s`, a memory address that could be reused by another
-  object after garbage collection, and computes positions at the rounded
-  instant whether the cache is enabled or not ([#377])
-* `AltitudeCrossingCalculator` and `RiseTransitSetCalculator` raise
-  `IncompatibleArgumentsError` for Earth, on which the observer stands. The
-  crossing search never returned, and the rise, transit and set times were
-  those of the geocentre, about 90° below the horizon ([#382])
-* `between` and `on` of event series raise `Ephem::OutOfRangeError` naming
-  the dates when the ephemeris covers no part of the range, and search only
-  the part it covers otherwise. Moon phases, eclipses, seasons and risings
-  returned an empty list for a range outside the ephemeris, while
-  oppositions and twilights raised, and twilights raised for a range only
-  partly covered. `sky.seasons.in(year)` still gives `nil` for the seasons
-  outside the ephemeris ([#386])
-* Read the ephemeris at TDB, the time argument it expects, instead of TT, with
-  the Julian date split in two Floats, and subtract the light time from that
-  TDB instead of rounding the retarded instant to a single Float. TDB differs
-  from TT by up to 1.7 ms and a Float Julian date resolves about 40 µs.
-  Against Opale, geometric and astrometric positions go from 0.43 mas and
-  81 m to 0.01 mas and 2 cm, the astrometric Moon from 1.3 mas to 0.01 mas,
-  and topocentric ranges of the planets from 85 m to 16 m. The orientation
-  kernel of the Moon is read at TDB too. TDB - TT comes from the
-  interpolated Fairhead and Bretagnon series of horologium 0.2, within a
-  nanosecond of the full series. Most positions and event searches are 0 to
-  8% slower. Reading only geometric positions takes about 4 µs more per
-  instant, up to 41% slower, greatest elongations 18%, and seasons without
-  the cache 35%. The light time converges to 1e-10 s instead of 1e-12 s,
-  5 µm for Mercury, which saves an iteration ([#388])
-* End `Ephem#coverage` 2 ms before the kernels, so that the TDB of its last
-  TT date is still covered ([#388])
+* Convert between UTC and Terrestrial Time with the leap seconds instead of
+  ΔT, which put TT off by up to 0.9 s ([#333])
+* Return TT - UTC from `Instant#utc_offset`, as documented, instead of ΔT
+  ([#333])
+* Apply the Sun's light deflection to apparent positions, which were off by
+  up to 1.6″ near the Sun ([#334])
+* Fade the light deflection to zero for a target behind the solar disk, where
+  the formula grows without bound ([#334])
+* Return the position unchanged instead of raising `TypeError` for a target in
+  line with the Sun ([#334])
+* Find greatest elongations where the elongation stops growing, so that they
+  no longer depend on the search range ([#349])
+* Find lunar apsides where the Moon's radial velocity is zero, so that they no
+  longer depend on the search range ([#350])
+* Find culminations of a body whose hour angle runs faster than the sidereal
+  rate, such as a retrograde planet, up to the end of the search window
+  ([#350])
+* Use the semidiameter seen by the observer for limbs in altitude crossings
+  ([#351])
+* Build topocentric positions from the astrometric frame, which adds the
+  aberration from the observer's velocity ([#353])
+* Give deep-sky objects their velocity relative to the Earth ([#354])
+* Keep the precision of negative proper motions in
+  `AngularVelocity#milliarcseconds_per_year` ([#355])
+* Apply the relativistic terms of ERFA's `starpv` to star velocities ([#355])
+* Normalise negative angles exactly in `Angle.from_radians` ([#356])
+* Apply the `starpm` light-time term to stellar propagation ([#357])
+* Apply the polar motion matrix transposed to the observer, which was about
+  20 m off ([#358])
+* Round DMS and HMS seconds instead of truncating them ([#359])
+* Close the kernel when `Ephem.load` rejects its type ([#360])
+* Return `out_of_range_times` as an Array in the `Ephem::OutOfRangeError` of
+  event searches ([#360])
+* Include Saturn's rings in its magnitude ([#373])
+* Fix the third-order phase coefficient of Mercury's magnitude ([#373])
+* Leave the `Time` given to `Instant.from_time` and
+  `Equatorial#compute_hour_angle` unchanged, and accept a frozen one ([#374])
+* With the cache enabled, cache positions per ephemeris instead of sharing
+  them between kernels ([#377])
+* With the cache enabled, keep the requested instant on geometric positions
+  read from the cache ([#377])
+* Fix the keys of the `RiseTransitSetCalculator` cache and make it follow the
+  `:rise_transit_set` precision, whose default is now 9 instead of 5 ([#377])
+* Raise `IncompatibleArgumentsError` for Earth as the target of an observer on
+  Earth ([#382])
+* Read the ephemeris at TDB instead of TT ([#388])
+* End `Ephem#coverage` 2 ms before the kernels ([#388])
 * Add the complementary terms of the equation of the equinoxes to Greenwich
-  apparent sidereal time, as in the IERS Conventions (2010). They reach
-  2.65 mas, and the apparent sidereal time is now within 0.01 mas of ERFA's
-  `gst06a` with the IAU 2006/2000A nutation. Against Opale, horizontal
-  positions of the Sun and the planets go from 2.7 mas to 0.86 mas, and to
-  0.26 mas with the IAU 2006/2000A nutation, which the new
-  `horizontal_iau2006a` accuracy layer checks. The horizontal Moon goes from
-  12.5 mas to 10.4 mas. `Teme` uses the same equation of the equinoxes, so
-  that `#observed_by` places the satellite and the observer with the same
-  Earth rotation ([#390])
-* Correct the light time of a topocentric position with the exact difference
-  between the distances from the geocentre and from the observer. The first
-  order alone left out up to 0.19 ms for the Moon, which moved it by up to
-  6 m, 3.5 mas, along the Earth's orbital velocity. Against Opale, the
-  topocentric Moon goes from 10.7 mas to 9.6 mas. Without polar motion, which
-  Opale does not apply, it is as close as the Sun: 2.4 mas, and 0.63 mas with
-  the IAU 2006/2000A nutation ([#391])
+  apparent sidereal time ([#390])
+* Use the exact change in light time for topocentric positions ([#391])
 
 ### Features
 
-* `Astronoby::Sky` holds the ephemeris so that it is given once:
-  `Sky.load(*paths, orientation: nil)` or `Sky.new(*kernels, orientation: nil)`
-  reads one or several SPK kernels as a single ephemeris. `sky.sun` to
-  `sky.neptune` and `sky.planets` return `Sky::Target` objects, and
-  `sky.saturn.at(instant)` gives the body at an instant. `sky[deep_sky_object]`
-  observes a deep-sky object with Earth and the Sun from the sky's ephemeris.
-  Solar System bodies taken from a sky at the same instant share Earth's and
-  the Sun's positions, precession and nutation. `sky.close` closes the kernels.
-  The existing `ephem:` arguments keep working ([#346])
-* `DeepSkyObject#equatorial_coordinates` returns the J2000 coordinates the
-  object was built with ([#346])
-* `sky.over(observer)` returns an `Astronoby::LocalSky` with `passes`,
-  `risings`, `transits`, `settings`, `crossings` and `twilights`. Each returns
-  an `Astronoby::Events::Series`, read with `on(date)`, `between(start,
-  finish)` or `from(start)`, the last one searching a day at a time until the
-  end of the ephemeris or a year. Events carry unrounded instants. An
-  `Astronoby::Pass` holds the rising, transit and setting of one passage,
-  found from the transit so that it is complete across midnight.
-  `Astronoby::TwilightCrossing` is a crossing of the Sun with a `kind`,
-  `dawn?` and `dusk?`. Crossings take an `Astronoby::Altitude`, apparent or
-  true, and `sky.moon.upper_limb` and `sky.moon.lower_limb` follow a limb
-  ([#347])
-* Sky targets give event series seen from the centre of the Earth:
-  `sky.mars.oppositions`, `sky.mercury.conjunctions`,
-  `sky.venus.greatest_elongations`, `sky.moon.eclipses` and
-  `sky.moon.phases`. Moon phases are searched in the ephemeris, where the
-  Moon's and the Sun's apparent ecliptic longitudes differ by 0°, 90°, 180° or
-  270°, and carry an unrounded instant. `MoonPhase#instant` is added
-  ([#349])
-* `sky.seasons` gives the equinoxes and solstices, searched in the ephemeris,
-  as `Astronoby::SeasonStart` objects with a `kind`, `equinox?` and
-  `solstice?`. `sky.seasons.in(year)` returns the four of a year, and
-  `on`, `between` and `from` read them like any event series ([#349])
-* `sky.moon.apogees` and `sky.moon.perigees` give when the Moon is farthest
-  from and closest to Earth, as `Astronoby::ExtremumEvent` objects with the
-  geometric distance ([#350])
-* `sky.earth.perihelia` and `sky.earth.aphelia`, and the same for every
-  planet, give when the planet is closest to and farthest from the Sun, as
-  `Astronoby::ExtremumEvent` objects with the geometric distance from the
-  Sun's centre. They replace `ExtremumCalculator` with the Sun as
-  primary body, whose deprecation warning now names them.
-  `sky.earth.perigees` and `sky.moon.perihelia` raise a message naming the
-  right series ([#378])
-* `ExtremumEvent#distance` gives the extreme distance of an apsis ([#378])
-* `local_sky.culminations(target, refraction: false)` gives the upper and
-  lower culminations of a target with its altitude, as
-  `Astronoby::AltitudeExtreme` objects, and accepts a limb ([#350])
-* `Instant.from(time)` returns an instant as it is and converts a `Time`
-  ([#350])
-* `RiseTransitSetCalculator#events_between` and
-  `AltitudeCrossingCalculator#crossings_between` accept instants as well as
-  times ([#347]), and so do `ConjunctionOppositionCalculator`,
-  `GreatestElongationCalculator` and `LunarEclipseCalculator` ([#349])
-* `local_sky.rise_transit_set(target)` gives the risings, transits and
-  settings of a target in one search, as `Astronoby::RiseTransitSetCrossing`
-  objects with an `instant` and a `kind`, each dated by its own instant. A
-  day's three events take about two thirds of the time of `risings`,
-  `transits` and `settings` searched apart ([#379])
+* Add `Astronoby::Sky`, which holds the ephemeris and gives the Solar System
+  bodies and deep-sky objects of that ephemeris. The `ephem:` arguments keep
+  working ([#346])
+* Add `DeepSkyObject#equatorial_coordinates` ([#346])
+* Add `Astronoby::LocalSky`, from `sky.over(observer)`, with passes, risings,
+  transits, settings, crossings and twilights as event series. Event series
+  raise `Ephem::OutOfRangeError` for a range the ephemeris does not cover
+  ([#347], [#351], [#386])
+* Add oppositions, conjunctions, greatest elongations, lunar eclipses and Moon
+  phases to `Sky` targets ([#349])
+* Add `MoonPhase#instant` ([#349])
+* Add equinoxes and solstices with `sky.seasons` ([#349])
+* Add lunar apogees and perigees with `sky.moon.apogees` and
+  `sky.moon.perigees` ([#350])
+* Add `LocalSky#culminations` ([#350])
+* Add `Instant.from` ([#350])
+* Accept instants in `RiseTransitSetCalculator#events_between` and
+  `AltitudeCrossingCalculator#crossings_between` ([#347]), and in
+  `ConjunctionOppositionCalculator`, `GreatestElongationCalculator` and
+  `LunarEclipseCalculator` ([#349])
+* Add perihelia and aphelia of the Earth and the planets ([#378])
+* Add `ExtremumEvent#distance` ([#378])
+* Add `LocalSky#rise_transit_set` for the risings, transits and settings of a
+  day in one search ([#379])
+* Add the IAU 2006/2000A nutation as an option, with
+  `Astronoby.configuration.nutation_model = :iau2006a` ([#389])
+* Add `Nutation.reset` to forget the nutation angles already computed
+  ([#389])
+* Accept `precession_matrix:` and `nutation_matrix:` in
+  `Apparent.build_from_astrometric`, and `precession_matrix:` in
+  `MeanOfDate.build_from_geometric` ([#345])
 
 ### Improvements
 
-* Add the IAU 2006/2000A nutation, with
-  `Astronoby.configuration.nutation_model = :iau2006a`. The precession and
-  nutation matrix is then within 0.001 mas of ERFA's `pnm06a`, and
-  topocentric positions of the Sun and the planets are within 0.65 mas of
-  Opale between 1973 and 2026, instead of 2.4 mas, which the
-  `apparent_iau2006a` and `topocentric_iau2006a` accuracy layers check.
-  Changing the model empties the cache. `Nutation.reset` forgets the angles
-  computed, for tests comparing exact values. IAU 2000B stays the default
-  ([#389])
-* Compute nutation once per instant, instead of once for each angle and each
-  caller. Apparent positions are about 27% faster, horizontal positions 40%,
-  and searches for seasons, Moon phases, oppositions and rise, transit and set
-  times 23 to 38%, without the cache ([#389])
 * Share Earth's and the Sun's positions, precession and nutation between bodies
-  at the same instant. Elongation, phase angle and magnitude are about 30%
-  faster, conjunction and opposition searches 25% and lunar eclipse searches
-  28%. `Apparent.build_from_astrometric` accepts `precession_matrix:` and
-  `nutation_matrix:`, and `MeanOfDate.build_from_geometric` accepts
-  `precession_matrix:` ([#345])
-* Altitude crossings are about 35% faster and twilights 15%, as culminations
-  are searched in time order with the hour angle rate they measure. Passes
-  are about 20% faster and transits 12% ([#351])
-* Add a `CITATION.cff`, so that GitHub offers to cite the repository and
-  Zenodo can archive releases ([#361])
-* Keep the list of supported kernel types in Astronoby instead of reading
-  `Ephem::SPK::TYPES` ([#360])
-* Raise the minimum `ephem` version from 0.5.2 to 0.6.0. All its errors
-  inherit from `Ephem::Error`, and `Ephem::OutOfRangeError#out_of_range_times`
-  is always an Array of Julian Dates, as Astronoby already raises it ([#362])
-* Compare each step of the reduction with Opale, the ephemeris service of the
-  Paris Observatory, from the ephemeris to horizontal coordinates, with
-  `rake accuracy:compare`. It runs in CI and fails when a step goes over its
-  tolerance. `docs/accuracy.md` gives the results and explains every known
-  difference ([#365])
-* Compare events with Opale's phenomena too: seasons, Moon phases, greatest
-  elongations, oppositions, lunar perigees and apogees and lunar eclipse
-  contacts from 1973 to 2099, and rise, transit, set and twilight times on 120
-  dates from 1973 to 2026 ([#367])
-* Remove the accuracy benchmark in `benchmarks/`, which compared rise, transit
-  and set times of 2024 with IMCCE and SunCalc within 5 minutes. The Opale
-  comparison checks them to the second, at four observers. The Moon's
-  illuminated fraction, which it also compared, is left to the specs for now.
-  The `rubyzip` development dependency goes with it ([#369])
-* The performance benchmark times the event searches of `Sky` and `LocalSky`
-  instead of the deprecated calculators, with a fixed observer for each planet,
-  and prints the fastest run next to the mean ([#369])
-* Compare the phase angle and the illuminated fraction of the Moon and the
-  planets with Opale ([#370])
-* Compute aberration on plain numbers instead of value objects. Apparent
-  positions are about 15% faster and phase angles about 19% ([#371])
+  at the same instant ([#345])
+* Speed up altitude crossings, twilights, passes and transits ([#351])
+* Compute aberration on plain numbers instead of value objects ([#371])
+* Compute nutation once per instant ([#389])
+* Keep the list of supported kernel types in Astronoby ([#360])
+* Add a `CITATION.cff` ([#361])
+* Raise the minimum `ephem` version to 0.6.0 ([#362])
+* Compare each step of the reduction with Opale in CI, see `docs/accuracy.md`
+  ([#365])
+* Compare events with Opale's phenomena ([#367])
+* Replace the accuracy benchmark with the Opale comparison ([#369])
+* Time the event searches of `Sky` and `LocalSky` in the performance benchmark
+  ([#369])
+* Compare phase angles and illuminated fractions with Opale ([#370])
 
 ### Deprecations
 
-Each of these prints a warning naming its replacement, if any, once per
-process, and will be removed in 0.14.0 ([#350]), with the `:deprecated`
-category when `Warning[:deprecated]` is on ([#384]):
+These print a warning naming their replacement, if any, once per process, and
+will be removed in 0.14.0 ([#350], [#384]):
 
-* `ephem:` in `SolarSystemBody.at` and `.new`, `DeepSkyObject#at` and
-  `orientation:` in `Moon.at` and `.new`, replaced by `Astronoby::Sky`
-* `SolarSystemBody.rise_transit_set_events`, `.conjunction_events`,
-  `.opposition_events` and `.greatest_elongation_events`,
-  `Moon.apoapsis_events`, `.periapsis_events` and `.eclipse_events`,
-  `Sun.twilight_events`, and the equinox and solstice methods of `Sun` and
-  `EquinoxSolstice` and `EquinoxSolstice#time`, replaced by the event series
-  of `Astronoby::Sky` and `Astronoby::LocalSky`
-* The searches of `ConjunctionOppositionCalculator`,
-  `GreatestElongationCalculator`, `LunarEclipseCalculator` and
-  `ExtremumCalculator`, replaced by the event series of `Sky` targets
-* `RiseTransitSetCalculator#event_on`, `#events_on` and `#events_between`,
-  `TwilightCalculator`, and `AltitudeCrossingCalculator#crossings_between`,
-  `#multiple_crossings_between`, `#crossing_on` and `#extremes_between`,
-  replaced by `Astronoby::LocalSky`. `RiseTransitSetEvent`,
-  `RiseTransitSetEvents`, `TwilightEvent` and `TwilightEvents` leave with them
-* `Topocentric.build_from_apparent`, which leaves out the aberration from the
-  observer's velocity, replaced by `Topocentric.build_from_astrometric` or
-  `observed_by` ([#353])
-* `ExtremumEvent#value`, replaced by `ExtremumEvent#distance`, the name of the
-  quantity it holds, as other events name theirs ([#378])
+* `ephem:` and `orientation:` arguments, replaced by `Astronoby::Sky`
+* The event methods of `SolarSystemBody`, `Moon`, `Sun` and
+  `EquinoxSolstice`, replaced by the event series of `Sky` and `LocalSky`
+* `ConjunctionOppositionCalculator`, `GreatestElongationCalculator`,
+  `LunarEclipseCalculator` and `ExtremumCalculator` searches, replaced by the
+  event series of `Sky` targets
+* `RiseTransitSetCalculator`, `TwilightCalculator` and
+  `AltitudeCrossingCalculator` searches, replaced by `Astronoby::LocalSky`.
+  `RiseTransitSetEvent`, `RiseTransitSetEvents`, `TwilightEvent` and
+  `TwilightEvents` are removed with them
+* `Topocentric.build_from_apparent`, replaced by
+  `Topocentric.build_from_astrometric` or `observed_by` ([#353])
+* `ExtremumEvent#value`, replaced by `ExtremumEvent#distance` ([#378])
 
 ### Backward-incompatible changes
 
-* `Nutation::NUTATION_TERMS`, `Nutation::IAU2000B_DPSI_CORRECTION` and
-  `Nutation::IAU2000B_DEPS_CORRECTION` move to `Nutation::IAU2000B::TERMS`,
-  `PLANETARY_DPSI` and `PLANETARY_DEPS`. The terms are Floats instead of
-  Integers, still in 0.1 microarcseconds ([#389])
-* Raise the minimum `iers` version from 0.3.1 to 0.4.0, which reads Earth
-  orientation for past dates from the IERS EOP 20 C04 series instead of
-  finals2000A. From 1973, UT1 moves by tens of microseconds since 1994, by up
-  to about half a millisecond between 1990 and 1994 and by up to about 5 ms in
-  the 1970s and 1980s. Sidereal time and horizontal coordinates move by up to
-  70 mas, and horizontal positions of the Sun and the planets now agree with
-  IMCCE to 3 mas. `IERS.configure { |config| config.eop_source = :finals }`
-  keeps the previous values ([#363])
-* Apparent and topocentric positions of planets and deep-sky objects move by
-  up to 1.75″ near the Sun and a few milliarcseconds elsewhere ([#334])
-* The ephemeris must include the Sun (target `10`) to compute apparent and
-  topocentric positions of planets and deep-sky objects ([#334])
-* `Deflection.new` takes the observer's and the Sun's barycentric positions
-  (`observer_position:`, `sun_position:`) instead of `instant:` and `ephem:`
+* Instants built from UTC move by up to 0.9 s ([#333])
+* Apparent positions include light deflection, and the ephemeris must include
+  the Sun ([#334])
+* `Deflection.new` takes positions instead of the instant and the ephemeris
   ([#334])
-* Topocentric positions move by up to 0.4″ and their distances by up to
-  600 m. Horizontal coordinates of deep-sky objects without an ephemeris and
-  from `HorizontalTransformation` move by up to 0.32″ ([#353])
-* The astrometric, apparent and topocentric velocities of deep-sky objects
-  with proper motion, parallax and radial velocity, and
-  `StellarPropagation#velocity_vector` with an Earth frame, change sign. With
-  an ephemeris, those of deep-sky objects with only coordinates are the
-  opposite of the Earth's velocity instead of zero ([#354])
-* Propagated positions of stars with a negative proper motion move by up to
-  0.03″ over a few decades, and `AngularVelocity#milliarcseconds_per_year`
-  returns different values for negative angular velocities and for those
-  beyond a full turn per second ([#355])
-* `Angle#str(:dms)`, `Angle#str(:hms)`, `Dms#format` and `Hms#format` round
-  the seconds instead of truncating them, so the last digit can go up by
-  one. A value rounding up to a full turn prints as `+360° 0′ 0.0″` or
-  `24h 0m 0.0s` ([#359])
-* `SolarSystemBody#elongation` and greatest elongations are measured between
-  the astrometric directions of the body and the Sun, as IMCCE does, instead of
-  their apparent positions, and so are `#eastern?` and `#western?`.
-  Elongations move by up to 42″, and Venus's January 2025 greatest elongation
-  by 17 s. Venus's and Mercury's 2025 greatest elongations now match IMCCE to
-  a quarter of a second and 1e-6°. Without aberration and deflection to
-  compute, greatest elongation searches are about 3 times faster ([#366])
-* Greatest eclipse of a lunar eclipse is the least angular distance of the
-  Moon's centre from the axis of Earth's shadow, as IMCCE dates it, instead of
-  the least distance in kilometres. The Moon's distance changes during the
-  eclipse, so greatest eclipse moves by up to 12 s for penumbral eclipses and
-  5 s for partial ones, and now matches Opale within 0.8 s from 1973 to 2099.
-  The magnitudes, gamma and geometry at greatest eclipse follow ([#368])
-* Measure the phase angle at the body, as IMCCE does for apparent places,
-  between the Sun seen from the body when the light left it, aberrated by the
-  body's velocity around the Sun, and the centre of the Earth opposite the
-  apparent direction of the body. The triangle of Meeus used until now, built
-  from the apparent directions of the Sun and the body seen from the Earth,
-  left out the body's aberration. Phase angles of the planets move by up to
-  23″ and the Moon's by up to 0.84″, and all now match Opale within 1.3 mas.
-  Illuminated fractions move by up to 0.00005 and apparent magnitudes by up to
-  0.001 ([#371])
-* Lunar eclipse contacts and magnitudes use a lunar radius of 1737.9 km and
-  a 64.15 km atmosphere around Earth's shadow, fitted together against IMCCE
-  over the 290 eclipses from 1973 to 2099, instead of the IAU eclipse constant
-  k (1738.09 km) and 64 km fitted from 2026 to 2048. The second and third
-  contacts move by up to 7.3 s, the other contacts by up to 1.6 s, and every
-  contact now matches Opale within 1.3 s instead of 6.5 s. Umbral magnitudes
-  move by up to 0.0002 and penumbral ones by up to 0.0003. The kind of eclipse
-  changes only for one grazing the edge of the umbra or the penumbra by less
-  than 350 m ([#372])
+* Topocentric positions move by up to 0.4″ ([#353])
+* Star velocities change sign ([#354])
+* `AngularVelocity#milliarcseconds_per_year` changes for negative values and
+  beyond a full turn ([#355])
+* `Angle#str`, `Dms#format` and `Hms#format` round the seconds ([#359])
+* Raise the minimum `iers` version to 0.4.0, which reads Earth orientation from
+  the IERS EOP 20 C04 series ([#363])
+* Measure elongations between astrometric directions ([#366])
+* Date greatest lunar eclipse by angular distance from the shadow axis
+  ([#368])
+* Measure the phase angle at the body ([#371])
+* Use a lunar radius of 1737.9 km and a 64.15 km shadow atmosphere for lunar
+  eclipses ([#372])
+* Move the IAU 2000B nutation constants to `Nutation::IAU2000B` ([#389])
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334
@@ -438,29 +196,20 @@ _If you are upgrading: please see [UPGRADING.md]._
 
 ### Bug fixes
 
-* Compute atmospheric refraction with Bennett's formula, inverted to start
-  from the true altitude that Astronoby gives it, as NOVAS does. The
-  low-altitude formula used until now expects the apparent altitude but was
-  given the true one, so refraction was too large near the horizon, by 5′ at a
-  true altitude of 0° and 2.4′ at 1°, and the apparent horizon fell at a true
-  altitude of -47′ instead of the -34′ that rise and set times use. Below -1°
-  the refraction is now kept constant instead of growing up to 79′ ([#324])
-* Refract the limb rather than the centre in `AltitudeCrossingCalculator` with
-  `refraction: true` and a limb reference. Near the horizon, refraction changes
-  by a few arcminutes across the Sun's semi-diameter, which put upper-limb
-  crossings 20 to 30 seconds away from sunrise and sunset ([#324])
-* Raise the minimum `ephem` version from 0.5.1 to 0.5.2. Downloading IMCCE
-  kernels with `Ephem.download` or `Orientation.download` failed when
-  `Encoding.default_internal` was set, as it is in Rails apps ([#330])
+* Fix refraction near the horizon, now computed with Bennett's formula
+  inverted from the true altitude ([#324])
+* Refract the limb rather than the centre in `AltitudeCrossingCalculator`
+  ([#324])
+* Raise the minimum `ephem` version to 0.5.2, which fixes kernel downloads
+  when `Encoding.default_internal` is set ([#330])
 
 ### Features
 
-* Add `Temperature` and `Pressure` value objects, used for the observer's
+* Add `Temperature` and `Pressure` value objects for the observer's
   atmospheric conditions ([#324])
 * Add `Horizontal#refracted?` and `Horizontal#refract` ([#324])
-* Add `Airmass`, with `Horizontal#airmass` and `AltitudeExtreme#airmass`. It
-  uses Young (1994) for a true altitude and Kasten and Young (1989) for an
-  apparent one ([#323], [#329])
+* Add `Airmass`, with `Horizontal#airmass` and `AltitudeExtreme#airmass`
+  ([#323], [#329])
 * Add `AltitudeExtreme#refracted?` ([#329])
 
 ### Improvements
@@ -469,19 +218,10 @@ _If you are upgrading: please see [UPGRADING.md]._
 
 ### Backward-incompatible changes
 
-* Refracted altitudes are lower than before near the horizon, by up to 5′ at a
-  true altitude of 0°. Above 5° they move by less than 10″, and rise, set and
-  twilight times are unchanged ([#324])
-* `Observer` takes a `Temperature` for `temperature:` and a `Pressure` for
-  `pressure:`, and returns them from `#temperature` and `#pressure`. Passing a
-  number raises `IncompatibleArgumentsError` ([#324])
-* Remove `Observer::PRESSURE_AT_SEA_LEVEL`, `PASCAL_PER_MILLIBAR`,
-  `EARTH_GRAVITATIONAL_ACCELERATION`, `MOLAR_MASS_OF_AIR` and
-  `UNIVERSAL_GAS_CONSTANT` ([#324])
-* `Refraction` is a module with a single method,
-  `Refraction.angle(altitude:, observer:)`. `Refraction.new`, `#refract`,
-  `#refraction_angle`, `.correct_horizontal_coordinates` and the
-  `LOW_ALTITUDE_BODY_ANGLE` and `ZENITH` constants are removed ([#324])
+* Refracted altitudes are lower near the horizon, by up to 5′ at 0° ([#324])
+* `Observer` takes `Temperature` and `Pressure` objects ([#324])
+* Remove the atmospheric constants of `Observer` ([#324])
+* `Refraction` is a module with a single method, `Refraction.angle` ([#324])
 
 **Full Changelog**: https://github.com/rhannequin/astronoby/compare/v0.11.1...v0.12.0
 
@@ -497,17 +237,10 @@ _If you are upgrading: please see [UPGRADING.md]._
 
 ### Improvements
 
-* Raise the minimum `ephem` version from 0.5.0 to 0.5.1, which drops its
-  `minitar` dependency. `bundle audit` reports GHSA-r6vf-943r-2wvw against
-  every `minitar` release Astronoby could resolve, a path traversal when
-  extracting a crafted tarball on Windows. Astronoby was not exposed, since
-  `ephem` only read one known entry from IMCCE archives and wrote it to the
-  target path, but applications depending on Astronoby no longer get the
-  warning ([#325])
-* `Astronoby::Ephem.download` and `Astronoby::Orientation.download` now raise
-  `Ephem::DownloadError` when the server answers with an error, instead of
-  saving the error page as the kernel, and a failed download no longer leaves
-  a partial file behind or replaces an existing one ([#325])
+* Raise the minimum `ephem` version to 0.5.1, which drops `minitar` and its
+  security advisory ([#325])
+* Raise `Ephem::DownloadError` when a kernel download fails, without leaving a
+  partial file behind ([#325])
 * Use the lockfile's Bundler in CI ([#326])
 * Add recent Ruby patch releases to CI ([#327])
 
@@ -522,43 +255,22 @@ _If you are upgrading: please see [UPGRADING.md]._
 
 ### Bug fixes
 
-* Apply nutation after precession for a `DeepSkyObject` without an ephemeris.
-  The two rotations were composed in the wrong order, so the apparent position
-  was off by up to about 0.1 arcsecond depending on the date, and the velocity
-  had the same error. The rotation now matches ERFA and Skyfield, and is the
-  one used when an ephemeris is given. Without an ephemeris there is still no
-  aberration correction ([#316])
-* Let the rise, transit and set refinement move an estimate back in time. The
-  correction was clamped to be positive, so an estimate that overshot its event
-  could never be brought back, and settings and transits came out up to a few
-  minutes late depending on the window asked for ([#301])
+* Apply nutation after precession for a `DeepSkyObject` without an ephemeris
+  ([#316])
+* Let the rise, transit and set refinement move an estimate back in time
+  ([#301])
 * Refer equatorial coordinates to the epoch of the frame they come from
   ([#302])
-* Return real Barycentric Dynamical Time from `Instant#tdb`, which returned
-  Terrestrial Time unchanged. The two scales differ by up to about 1.7
-  milliseconds ([#304])
-* Keep ΔT at its last measured value past the end of the IERS series. `iers`
-  0.3.0 stopped attaching an `available_range` to the `OutOfRangeError` it
-  raises for an uncovered date, and the fallback read that absence as "no data
-  at all" and answered 0. Every date after the bundled series, currently
-  2027-09-04, was off by about 69 seconds ([#304])
-* Read the constellation data files as UTF-8, so that `Constellations::Finder`
-  and `Constellations::Repository` work when the default external encoding is
-  not UTF-8, as under `LANG=C`
+* Return Barycentric Dynamical Time from `Instant#tdb` ([#304])
+* Keep ΔT at its last measured value past the end of the IERS series ([#304])
+* Read the constellation data files as UTF-8
 
 ### Features
 
-* Add `HorizontalTransformation`, which converts equatorial coordinates at
-  J2000 epoch into horizontal coordinates for one observer and one instant. The
-  rotation and the sidereal time are computed once, which makes converting many
-  points, like the stars of a catalogue, about 70 times faster than going
-  through `DeepSkyObject#at(instant).observed_by(observer).horizontal`. Points
-  are treated as fixed directions, as for a `DeepSkyObject` without an
-  ephemeris. `refraction:` is an option ([#317])
-* Add `AltitudeCrossingCalculator`, which finds when a body reaches any
-  altitude, with unrounded instants, the crossing direction, a grazing flag and
-  the culminations. `refraction:` and `reference:` (`:center`, `:upper_limb`,
-  `:lower_limb`) are options ([#311])
+* Add `HorizontalTransformation` to convert many J2000 coordinates for one
+  observer and one instant ([#317])
+* Add `AltitudeCrossingCalculator` to find when a body reaches any altitude
+  ([#311])
 * Expose lunar eclipse shadow geometry at greatest eclipse and at every contact
   ([#300])
 * Add lunar eclipse local circumstances with `LunarEclipse#visibility_from`
@@ -567,17 +279,12 @@ _If you are upgrading: please see [UPGRADING.md]._
 
 ### Improvements
 
-* Cache Greenwich mean and apparent sidereal times when the cache is enabled.
-  The cache is still disabled by default, which is now stated in the README
+* Cache Greenwich mean and apparent sidereal times when the cache is enabled
   ([#320])
-* Compute the TAI and TDB time scales with the horologium gem, which owns the
-  scales that convert by definition or by model. UT1 stays in Astronoby
-  ([#304])
-* Read `Instant#tai` and `#tdb` as a `Rational`, which a `Float` Julian Date is
-  too coarse to hold ([#304])
+* Compute the TAI and TDB time scales with the horologium gem ([#304])
+* Read `Instant#tai` and `#tdb` as a `Rational` ([#304])
 * Evaluate `Precession` in TT, as SOFA and ERFA do ([#304])
-* Raise the minimum `iers` version from 0.1 to 0.3.1, which `horologium`
-  requires ([#304])
+* Raise the minimum `iers` version to 0.3.1 ([#304])
 * Share the rise and set horizon convention through `Astronoby::Horizon`
   ([#311])
 * Derive a lunar eclipse's magnitudes, axis distance and gamma from its
@@ -598,14 +305,8 @@ _If you are upgrading: please see [UPGRADING.md]._
 
 ### Backward-incompatible changes
 
-* `TwilightCalculator` is based on `AltitudeCrossingCalculator`. Times change
-  slightly: up to about 30 seconds at the standard angles, and up to about 100
-  seconds with `time_for_zenith_angle` and custom angles. The new values match
-  IMCCE, Horizons and Skyfield. Twilight that exists is returned when the Sun
-  doesn't rise or set, as in a polar night, instead of `nil`. Results are still
-  rounded to the second. `#event_on` is about 1.8 times slower than before,
-  because it solves for the real crossing instead of approximating the Sun's
-  position from a single evaluation ([#311])
+* `TwilightCalculator` is based on `AltitudeCrossingCalculator`, and twilight
+  times move by up to 100 s ([#311])
 * Equatorial coordinates carry the epoch of the frame they come from ([#302])
 * `Instant#tdb` returns real TDB, and `#tai` and `#tdb` return a `Rational`
   ([#304])
@@ -613,16 +314,12 @@ _If you are upgrading: please see [UPGRADING.md]._
 * `Util::Time.terrestrial_universal_time_delta` is replaced by `DeltaT.at`
   ([#295])
 * `EclipsePhase` is now `LunarEclipsePhase`, `LunarEclipse#greatest_eclipse` is
-  now `#greatest_eclipse_instant`, `LunarEclipse.new` no longer accepts the
-  magnitudes, gamma or shadow axis distance, and `LunarEclipsePhase#duration` is
-  no longer rounded ([#300], [#302])
+  now `#greatest_eclipse_instant`, and `LunarEclipse.new` takes fewer values
+  ([#300], [#302])
 * Remove `LunarEclipseVisibility#altitude_at` ([#302])
-* Lunar eclipse contacts are reduced with the IAU eclipse constant k. Contact
-  times may shift by a second or two, and magnitudes by up to about 0.001
-  ([#302])
+* Lunar eclipse contacts are reduced with the IAU eclipse constant k ([#302])
 * Bisect to a millisecond rather than to a second when locating an event in
-  time. Conjunction and opposition times may move by a fraction of a second, and
-  searches are about 20% slower ([#302])
+  time ([#302])
 
 **Full Changelog**: https://github.com/rhannequin/astronoby/compare/v0.10.0...v0.11.0
 
@@ -1248,7 +945,7 @@ _If you are upgrading: please see [UPGRADING.md]._
 [#35]: https://github.com/rhannequin/astronoby/pull/35
 [#36]: https://github.com/rhannequin/astronoby/pull/36
 [#37]: https://github.com/rhannequin/astronoby/pull/37
-[#28]: https://github.com/rhannequin/astronoby/pull/38
+[#38]: https://github.com/rhannequin/astronoby/pull/38
 [#39]: https://github.com/rhannequin/astronoby/pull/39
 [#40]: https://github.com/rhannequin/astronoby/pull/40
 

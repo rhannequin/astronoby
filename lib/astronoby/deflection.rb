@@ -44,14 +44,9 @@ module Astronoby
       distance = Math.sqrt(px * px + py * py + pz * pz)
       return @target_astrometric_position if distance.zero?
 
-      # The Sun is taken at the observation instant rather than when the light
-      # passed closest to it. Over the few minutes in between it moves by less
-      # than 7 km, which changes the deflection by less than 0.0001 mas.
       ox, oy, oz = @observer_position.map(&:m).to_a
       sx, sy, sz = @sun_position.map(&:m).to_a
 
-      # Unit vectors from observer to target (u), Sun to target (q) and Sun to
-      # observer (e)
       ux = px / distance
       uy = py / distance
       uz = pz / distance
@@ -83,9 +78,6 @@ module Astronoby
         (LIGHT_SPEED * LIGHT_SPEED * sun_to_observer_distance) /
         (1.0 + cos_sun) * distance
 
-      # Light from a target behind the solar disk never reaches the observer,
-      # and the formula grows without bound towards the centre of the disk.
-      # Fading it to zero from the limb keeps the position continuous.
       closest_approach = -cos_observer * sun_to_observer_distance
       if closest_approach.positive? && distance > closest_approach
         impact_parameter = sun_to_observer_distance *

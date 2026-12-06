@@ -72,8 +72,6 @@ module Astronoby
 
     private
 
-    # The orientation source for the body frame the kernel describes, read from
-    # the kernel rather than assumed.
     def orientation_source
       segment = @pck.segments.first
       raise OrientationError, "Orientation kernel has no segments" unless segment
@@ -81,8 +79,6 @@ module Astronoby
       @pck[segment.target]
     end
 
-    # Inertial -> principal-axis rotation from the binary kernel's Euler angles.
-    # The kernel is read at TDB, so its coverage is checked at TDB too.
     def principal_axis_rotation(instant)
       tdb_parts = instant.tdb_parts
       tdb = tdb_parts.sum
@@ -95,7 +91,6 @@ module Astronoby
       Matrix[*@source.matrix_at(*tdb_parts)]
     end
 
-    # Principal-axis -> mean-Earth rotation (constant), about the x, y, z axes.
     def mean_earth_rotation
       about_z, about_y, about_x = MEAN_EARTH_ALIGNMENT
       Rotation.about_x(-about_x) *

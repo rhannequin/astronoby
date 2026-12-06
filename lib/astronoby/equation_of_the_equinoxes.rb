@@ -69,10 +69,7 @@ module Astronoby
     # does, then share the same terms.
     DATE_PRECISION = 1e-7
 
-    # The last date and its complementary terms, kept together in a frozen
-    # Array so that threads never read the terms of another date. Placing an
-    # observer and computing an hour angle read the same date one after the
-    # other.
+    # Date and terms in one frozen Array, so threads never mix two dates
     @last = [nil, nil].freeze
 
     class << self

@@ -773,8 +773,6 @@ module Astronoby
       end
 
       def guess_from_segment(segment, f_low, target, low)
-        # The declination at the crossing depends on when it happens, so the
-        # time is refined once from the first estimate.
         tt = low
         2.times do
           declination = segment.declination_at(tt)

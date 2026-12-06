@@ -107,13 +107,12 @@ This frame is referred to the **true equator and true equinox of the date**. It
 represents the position of a celestial object as seen from the centre of the
 Earth. The following corrections are applied to the astrometric position:
 
-- **Light deflection**: gravitational deflection of light by the Sun
-  (Explanatory Supplement, Ch. 7.2.2), for every body except the Sun and the
-  Moon, and only when an ephemeris is available
-- **Aberration**: relativistic stellar aberration due to Earth's velocity
-  (Explanatory Supplement, Ch. 7.2.3)
-- **Precession**: IAU 2006 Fukushima-Williams precession-bias matrix
-- **Nutation**: IAU 2000B 77-term nutation model, or IAU 2006/2000A with
+- light deflection by the Sun (Explanatory Supplement, Ch. 7.2.2), for every
+  body except the Sun and the Moon, and only when an ephemeris is available
+- relativistic stellar aberration from Earth's velocity (Explanatory
+  Supplement, Ch. 7.2.3)
+- precession, with the IAU 2006 Fukushima-Williams precession-bias matrix
+- nutation, with the IAU 2000B 77-term model, or IAU 2006/2000A with
   `config.nutation_model = :iau2006a`
 
 The combined N \* PB matrix rotates the aberration-corrected GCRS position into
@@ -196,8 +195,8 @@ separation.str(:dms, precision: 0)
 
 The **TEME (True Equator, Mean Equinox)** frame is the output frame of the
 SGP4/SDP4 satellite orbit propagators. Unlike the five frames above, TEME is
-not part of the celestial body chain — it is constructed directly from SGP4
-output and provides its own conversion methods.
+not part of the celestial body chain. It is built directly from SGP4 output
+and provides its own conversion methods.
 
 TEME shares the true equator with the apparent frame but uses the mean equinox
 (tracked by GMST) instead of the true equinox (tracked by GAST). The
@@ -209,9 +208,10 @@ with `#to_ecef`.
 
 `Astronoby::Teme` provides three conversion methods:
 
-- `#to_ecef` - ECEF position and velocity, using R₃(GMST) and the ω×r
-  velocity correction. The returned `EcefCoordinates` object also provides
-  a `#geodetic` method to convert to WGS-84 geodetic coordinates
+- `#to_ecef` - ECEF position and velocity, rotated by GMST about the z
+  axis, with the velocity of the Earth's rotation removed. The returned
+  `EcefCoordinates` object also provides a `#geodetic` method to convert to
+  WGS-84 geodetic coordinates
   (`Astronoby::Coordinates::Geodetic`)
 - `#to_gcrs` - GCRS position and velocity (returns an `Astronoby::Astrometric`
   frame), using the transposed precession and nutation matrices
@@ -261,12 +261,12 @@ topocentric.horizontal.azimuth.str(:dms, precision: 0)
 
 `Astronoby::EarthRotation` provides standalone Earth rotation matrices:
 
-- `EarthRotation.matrix_for(instant)` — R₃(GAST), the apparent rotation
-  matrix (used for observer placement in the true-equinox frame)
-- `EarthRotation.mean_matrix_for(instant)` — R₃(GMST), the mean rotation
-  matrix (used for TEME ↔ ECEF conversions)
+- `EarthRotation.matrix_for(instant)`: the apparent rotation, by GAST, used to
+  place the observer in the true-equinox frame
+- `EarthRotation.mean_matrix_for(instant)`: the mean rotation, by GMST, used
+  for TEME to ECEF conversions
 
-Both return 3×3 orthogonal rotation matrices that transform ECEF coordinates
+Both return 3x3 orthogonal rotation matrices that transform ECEF coordinates
 into the corresponding celestial frame.
 
 ## Standard reference systems
@@ -274,32 +274,27 @@ into the corresponding celestial frame.
 The table below maps Astronoby's reference frames to standard IAU/IERS
 reference systems and lists the corrections applied at each step.
 
-| Astronoby frame | Standard system | Origin                  | Axes                                | Corrections applied                                                     |
-| --------------- | --------------- | ----------------------- | ----------------------------------- | ----------------------------------------------------------------------- |
-| Geometric       | BCRS            | Solar System barycentre | ICRS                                | None (raw ephemeris)                                                    |
-| Astrometric     | GCRS            | Earth centre            | ICRS                                | Light-time, origin shift                                                |
-| Mean of date    | —               | Earth centre            | Mean equator & equinox of date      | IAU 2006 precession (Fukushima-Williams, incl. frame bias)              |
-| Apparent        | —               | Earth centre            | True equator & equinox of date      | Light deflection, aberration, precession, IAU 2000B nutation            |
-| Topocentric     | —               | Observer                | True equator & equinox of date      | GAST earth rotation, IERS polar motion, observer position (WGS-84/ITRS) |
-| TEME            | —               | Earth centre            | True equator & mean equinox of date | SGP4/SDP4 output frame; converts to ECEF, GCRS, or topocentric          |
+| Astronoby frame | Standard system | Origin                  | Axes                                | Corrections applied                                                        |
+| --------------- | --------------- | ----------------------- | ----------------------------------- | -------------------------------------------------------------------------- |
+| Geometric       | BCRS            | Solar System barycentre | ICRS                                | None (raw ephemeris)                                                       |
+| Astrometric     | GCRS            | Earth centre            | ICRS                                | Light-time, origin shift                                                   |
+| Mean of date    |                 | Earth centre            | Mean equator & equinox of date      | IAU 2006 precession (Fukushima-Williams, incl. frame bias)                 |
+| Apparent        |                 | Earth centre            | True equator & equinox of date      | Light deflection, aberration, precession, IAU 2000B or 2006/2000A nutation |
+| Topocentric     |                 | Observer                | True equator & equinox of date      | GAST earth rotation, IERS polar motion, observer position (WGS-84/ITRS)    |
+| TEME            |                 | Earth centre            | True equator & mean equinox of date | SGP4/SDP4 output frame; converts to ECEF, GCRS, or topocentric             |
 
 ### Models and references
 
-- **Precession**: IAU 2006 P03, Fukushima-Williams parameterization including
-  ICRS frame bias (IERS Conventions 2010, Section 5.6.4; ERFA `eraPfw06` /
-  `eraFw2m`)
-- **Nutation**: IAU 2000B, 77-term truncation of the IAU 2000A model (IERS
-  Conventions 2010, Section 5.5.2). With `config.nutation_model = :iau2006a`,
-  IAU 2000A, 678 lunisolar and 687 planetary terms, adjusted for the IAU 2006
-  precession (IERS Conventions 2010, Section 5.6.2; ERFA `eraNut06a`)
-- **Light deflection**: Gravitational deflection by the Sun (Explanatory
-  Supplement to the Astronomical Almanac, Ch. 7.2.2)
-- **Aberration**: Relativistic stellar aberration (Explanatory Supplement to the
-  Astronomical Almanac, Ch. 7.2.3)
-- **Earth rotation**: Greenwich Apparent Sidereal Time (GAST) computed as GMST +
-  equation of equinoxes (IERS Conventions 2010, Section 5.5.7)
-- **Polar motion**: IERS Earth Orientation Parameters via the `iers` gem
-- **Observer coordinates**: WGS-84 geodetic to geocentric (ITRS/ECEF) conversion
+| Step                 | Model                                                                                                                  | Reference                                                         |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Precession           | IAU 2006 P03, Fukushima-Williams parameterization with the ICRS frame bias                                             | IERS Conventions 2010, 5.6.4; ERFA `eraPfw06`, `eraFw2m`          |
+| Nutation             | IAU 2000B, 77-term truncation of IAU 2000A                                                                             | IERS Conventions 2010, 5.5.2                                      |
+| Nutation (option)    | IAU 2000A, 678 lunisolar and 687 planetary terms, adjusted for IAU 2006, with `config.nutation_model = :iau2006a`      | IERS Conventions 2010, 5.6.2; ERFA `eraNut06a`                    |
+| Light deflection     | Gravitational deflection by the Sun                                                                                    | Explanatory Supplement to the Astronomical Almanac, 7.2.2         |
+| Aberration           | Relativistic stellar aberration                                                                                        | Explanatory Supplement to the Astronomical Almanac, 7.2.3         |
+| Earth rotation       | GAST as GMST plus the equation of the equinoxes                                                                        | IERS Conventions 2010, 5.5.7                                      |
+| Polar motion         | IERS Earth Orientation Parameters from the `iers` gem                                                                  |                                                                   |
+| Observer coordinates | WGS-84 geodetic to geocentric (ITRS/ECEF)                                                                              |                                                                   |
 
 ## See also
 

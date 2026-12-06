@@ -94,7 +94,7 @@ eclipse.penumbral.starting_geometry.position_angle.degrees # => 131.8 (P1)
 eclipse.total.starting_geometry.position_angle.degrees     # => 350.46 (U2)
 ```
 
-Note that IMCCE labels the end of the penumbral phase `P2`, where this documentation uses `P4`.
+IMCCE labels the end of the penumbral phase `P2`, where this documentation uses `P4`.
 
 ```rb
 penumbral_eclipse = sky
