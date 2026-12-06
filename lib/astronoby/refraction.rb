@@ -58,8 +58,6 @@ module Astronoby
 
       private
 
-      # One Newton step towards the refraction R, in degrees, that solves
-      # R = factor * Bennett(true altitude + R).
       def newton_step(refraction, true_altitude, factor)
         apparent_altitude = true_altitude + refraction
         shifted_altitude = apparent_altitude + 4.4

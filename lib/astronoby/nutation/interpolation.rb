@@ -73,8 +73,6 @@ module Astronoby
           false
         end
 
-        # The weight of each node is the product of the distances to the
-        # other nodes, built from the products before and after it.
         def interpolate(julian_date)
           position = julian_date / SPACING
           index = position.floor

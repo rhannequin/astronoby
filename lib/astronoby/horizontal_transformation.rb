@@ -77,8 +77,6 @@ module Astronoby
 
     private
 
-    # Equatorial coordinates of date, with the hour angle already known so that
-    # the sidereal time is not computed again.
     def apparent_equatorial(coordinates)
       declination = coordinates.declination
       right_ascension = coordinates.right_ascension

@@ -107,14 +107,11 @@ module Astronoby
     def move_to_head(entry)
       return if @head == entry
 
-      # Unlink
       entry.prev.next = entry.next if entry.prev
       entry.next.prev = entry.prev if entry.next
 
-      # Update tail if needed
       @tail = entry.prev if @tail == entry
 
-      # Insert as new head
       entry.prev = nil
       entry.next = @head
       @head.prev = entry if @head

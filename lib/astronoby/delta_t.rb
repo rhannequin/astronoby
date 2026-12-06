@@ -26,11 +26,6 @@ module Astronoby
 
       private
 
-      # IERS covers 1800 up to the end of its EOP series, and refuses anything
-      # outside. Rather than propagate that, we answer with the closest value
-      # we have: 0 before 1800, where ΔT is small next to the uncertainty on
-      # it, and the last measured value after the series, which drifts slowly
-      # enough to beat any extrapolation we could invent.
       def outside_available_range(error)
         last_measured = IERS::Data.finals_entries.last
         return 0 if last_measured.nil?

@@ -36,8 +36,8 @@ Astronoby::Venus::EQUATORIAL_RADIUS.meters
 ## Attributes of planets
 
 For all Solar System bodies, except the Sun and the Earth, the following
-attributes are available. Note that dynamic values are accessible through
-instance methods, while absolute values are accessible through class methods.
+attributes are available. Dynamic values are accessible through instance
+methods, and absolute values through class methods.
 
 ### `#angular_diameter`
 

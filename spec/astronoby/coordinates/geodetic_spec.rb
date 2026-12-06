@@ -2,7 +2,7 @@
 
 RSpec.describe Astronoby::Coordinates::Geodetic do
   describe ".from_ecef" do
-    # Location: Alhambra, Spain — 37.176°N, 3.588°W, 792m elevation
+    # Location: Alhambra, Spain, 37.176°N, 3.588°W, 792m elevation
     # ECEF computed by Astropy from_geodetic(lat=37.176, lon=-3.588, h=792)
     it "converts ECEF to geodetic at a mid-latitude location with elevation" do
       ecef = Astronoby::Distance.vector_from_meters(
@@ -26,7 +26,7 @@ RSpec.describe Astronoby::Coordinates::Geodetic do
       # Astropy: 792.000000001
     end
 
-    # Location: Longyearbyen, Svalbard — 78.2232°N, 15.6267°E, sea level
+    # Location: Longyearbyen, Svalbard, 78.2232°N, 15.6267°E, sea level
     # ECEF computed by Astropy from_geodetic(lat=78.2232, lon=15.6267, h=0)
     it "converts ECEF to geodetic at a high-latitude location" do
       ecef = Astronoby::Distance.vector_from_meters(
@@ -50,7 +50,7 @@ RSpec.describe Astronoby::Coordinates::Geodetic do
       # Astropy: -0.000000001
     end
 
-    # Location: Cape Town, South Africa — 33.9249°S, 18.4241°E, sea level
+    # Location: Cape Town, South Africa, 33.9249°S, 18.4241°E, sea level
     # ECEF computed by Astropy from_geodetic(lat=-33.9249, lon=18.4241, h=0)
     it "converts ECEF to geodetic in the southern hemisphere" do
       ecef = Astronoby::Distance.vector_from_meters(
@@ -73,7 +73,7 @@ RSpec.describe Astronoby::Coordinates::Geodetic do
       # Astropy: 0.000000001
     end
 
-    # Location: Dead Sea shore — 31.5°N, 35.5°E, -430m (below sea level)
+    # Location: Dead Sea shore, 31.5°N, 35.5°E, -430m (below sea level)
     # ECEF computed by Astropy from_geodetic(lat=31.5, lon=35.5, h=-430)
     it "converts ECEF to geodetic at negative elevation" do
       ecef = Astronoby::Distance.vector_from_meters(
@@ -100,7 +100,7 @@ RSpec.describe Astronoby::Coordinates::Geodetic do
 
     # Source:
     #  Title: Revisiting Spacetrack Report #3 (AIAA 2006-6753 Rev 2)
-    #  Appendix C — TEME Example (2004-04-06T07:51:28.386 UTC)
+    #  Appendix C, TEME Example (2004-04-06T07:51:28.386 UTC)
     #
     # Satellite in a ~3838 km altitude orbit. TEME position propagated by
     # SGP4, then converted to ECEF via Teme#to_ecef (Vallado formulation).

@@ -58,7 +58,7 @@ RSpec.describe Astronoby::Teme do
 
   # Source:
   #  Title: Revisiting Spacetrack Report #3 (AIAA 2006-6753 Rev 2)
-  #  Appendix C — TEME Example (2004-04-06T07:51:28.386 UTC)
+  #  Appendix C, TEME Example (2004-04-06T07:51:28.386 UTC)
   #
   # Satellite in a ~3838 km altitude orbit.
   describe "#to_ecef" do
