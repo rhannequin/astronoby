@@ -16,6 +16,7 @@ require_relative "illumination"
 require_relative "illumination_fixture"
 require_relative "illumination_comparison"
 require_relative "illumination_report"
+require_relative "json_report"
 
 module Accuracy
   EPHEMERIS_PATH = File.expand_path(
@@ -57,7 +58,7 @@ module Accuracy
       results = EventComparison.new(check, sky: sky).results
       EventReport.new(check, results).print
     end
-    results.all?(&:within_tolerance?)
+    results
   end
 
   def self.with_nutation_model(model)

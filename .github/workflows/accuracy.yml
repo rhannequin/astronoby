@@ -25,3 +25,12 @@ jobs:
         run: bundle install
       - name: Compare with the Opale fixtures
         run: bundle exec rake accuracy:compare
+        env:
+          ACCURACY_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Upload the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: accuracy-report
+          path: tmp/accuracy/report.json
+          if-no-files-found: warn
