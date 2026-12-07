@@ -1,0 +1,59 @@
+name: Opale version
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: opale-version
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    name: Check Opale's library version
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 4.0.10
+      - name: Install gems
+        run: bundle install
+      - name: Compare with the fixtures
+        run: bundle exec rake accuracy:opale_version
+      - name: Open or close the issue
+        run: |
+          file=tmp/accuracy/opale_version.json
+          library=$(jq -r .current.library "$file")
+          title=$(jq -r '.title // ""' "$file")
+          issues=$(gh issue list --state all --limit 100 \
+            --search "differs from the fixtures in:title" --json number,title,state)
+
+          echo "$issues" | jq -r --arg title "$title" '.[]
+            | select(.state == "OPEN")
+            | select(.title | test("^Opale library \\S+ differs from the fixtures$"))
+            | select(.title != $title)
+            | .number' |
+            while read -r number; do
+              gh issue close "$number" --comment "Opale now runs library $library."
+            done
+
+          if [ -z "$title" ]; then
+            exit 0
+          fi
+          known=$(echo "$issues" | jq --arg title "$title" 'map(select(.title == $title)) | length')
+          if [ "$known" != "0" ]; then
+            echo "An issue already exists: $title"
+            exit 0
+          fi
+          jq -r .body "$file" > tmp/accuracy/opale_version.md
+          gh issue create --title "$title" --body-file tmp/accuracy/opale_version.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
