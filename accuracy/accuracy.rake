@@ -33,12 +33,21 @@ namespace :accuracy do
       rescue => error
         report.add_error(check, error)
         errors << error
+        warn "#{check.name} raised #{error.class}: #{error.message}"
       end
     ensure
-      puts "Report written to #{report.write}"
+      interrupted = $!
+      begin
+        puts "Report written to #{report.write}"
+      rescue
+        raise unless interrupted
+
+        warn "Could not write the report: #{$!.message}"
+      end
     end
 
+    warn "Over tolerance: #{failed.map(&:name).join(", ")}" if failed.any?
     raise errors.first if errors.any?
-    abort "Over tolerance: #{failed.map(&:name).join(", ")}" if failed.any?
+    abort if failed.any?
   end
 end
