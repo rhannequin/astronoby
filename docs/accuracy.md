@@ -34,7 +34,9 @@ bundle exec rake accuracy:compare
 bundle exec rake accuracy:compare[apparent,horizontal]
 ```
 
-The task runs in CI on pushes to `main` and on pull requests.
+The task runs in CI on pushes to `main`, on pull requests and when a release is published.
+
+The task also writes the results to `tmp/accuracy/report.json`, for the checks it ran. The report gives the versions of Astronoby, Ruby, ephem, iers and horologium, the commit and whether the working tree had uncommitted changes, the ephemeris, and for each check the Opale endpoint, the fixture with the Opale versions and retrieval date it records, the configuration compared, and for each body and event the count, the maximum, root mean square and 99th percentile of each difference with its unit and tolerance. It is marked as complete when every check ran without error; a check that raised is recorded with its error. CI keeps it as the `accuracy-report` artifact of each run, with the pull request's head commit, although the code compared is that commit merged into `main`. It also attaches it to each GitHub release as `accuracy-report.json`, which [accuracy.siderealcode.net](https://accuracy.siderealcode.net/) is built from.
 
 Download the fixtures again from Opale (about 20 minutes for all of them, one request at a time with a pause of a second after each):
 

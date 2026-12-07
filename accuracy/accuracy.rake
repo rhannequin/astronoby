@@ -18,9 +18,23 @@ namespace :accuracy do
   task :compare do |_task, args|
     require_relative "accuracy"
 
+    FileUtils.rm_f(Accuracy::JsonReport::PATH)
+    checks = Accuracy.checks(args.extras)
     sky = Astronoby::Sky.load(Accuracy::EPHEMERIS_PATH)
-    failed = Accuracy.checks(args.extras).reject do |check|
-      Accuracy.compare(check, sky: sky)
+    report = Accuracy::JsonReport.new(partial: checks != Accuracy::CHECKS)
+    failed = []
+
+    begin
+      checks.each do |check|
+        results = Accuracy.compare(check, sky: sky)
+        report.add(check, results)
+        failed << check unless results.all?(&:within_tolerance?)
+      rescue => error
+        report.add_error(check, error)
+        raise
+      end
+    ensure
+      puts "Report written to #{report.write}"
     end
 
     abort "Over tolerance: #{failed.map(&:name).join(", ")}" if failed.any?
