@@ -28,6 +28,7 @@ jobs:
       - name: Compare with the fixtures
         run: bundle exec rake accuracy:opale_version
       - name: Open or close the issue
+        shell: bash
         run: |
           file=tmp/accuracy/opale_version.json
           library=$(jq -r .current.library "$file")
