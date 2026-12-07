@@ -21,8 +21,9 @@ namespace :accuracy do
     FileUtils.rm_f(Accuracy::JsonReport::PATH)
     checks = Accuracy.checks(args.extras)
     sky = Astronoby::Sky.load(Accuracy::EPHEMERIS_PATH)
-    report = Accuracy::JsonReport.new(partial: checks != Accuracy::CHECKS)
+    report = Accuracy::JsonReport.new(expected: Accuracy::CHECKS.map(&:name))
     failed = []
+    errors = []
 
     begin
       checks.each do |check|
@@ -31,12 +32,22 @@ namespace :accuracy do
         failed << check unless results.all?(&:within_tolerance?)
       rescue => error
         report.add_error(check, error)
-        raise
+        errors << error
+        warn "#{check.name} raised #{error.class}: #{error.message}"
       end
     ensure
-      puts "Report written to #{report.write}"
+      interrupted = $!
+      begin
+        puts "Report written to #{report.write}"
+      rescue
+        raise unless interrupted
+
+        warn "Could not write the report: #{$!.message}"
+      end
     end
 
-    abort "Over tolerance: #{failed.map(&:name).join(", ")}" if failed.any?
+    warn "Over tolerance: #{failed.map(&:name).join(", ")}" if failed.any?
+    raise errors.first if errors.any?
+    abort if failed.any?
   end
 end

@@ -17,6 +17,8 @@ jobs:
   compare:
     runs-on: ubuntu-24.04
     name: Compare with Opale
+    outputs:
+      report: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - name: checkout
         uses: actions/checkout@v7
@@ -31,6 +33,7 @@ jobs:
         env:
           ACCURACY_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Upload the report
+        id: upload
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
@@ -40,7 +43,7 @@ jobs:
 
   attach:
     needs: compare
-    if: ${{ !cancelled() && github.event_name == 'release' }}
+    if: ${{ !cancelled() && github.event_name == 'release' && needs.compare.outputs.report != '' }}
     runs-on: ubuntu-24.04
     name: Attach the report to the release
     permissions:
