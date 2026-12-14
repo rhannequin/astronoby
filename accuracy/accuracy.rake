@@ -39,4 +39,21 @@ namespace :accuracy do
 
     abort "Over tolerance: #{failed.map(&:name).join(", ")}" if failed.any?
   end
+
+  desc "Compare Opale's library version with the one the fixtures were " \
+    "retrieved with, and write tmp/accuracy/opale_version.json"
+  task :opale_version do
+    require_relative "opale_version"
+
+    result = Accuracy::OpaleVersion.new.check
+    path = File.expand_path("../tmp/accuracy/opale_version.json", __dir__)
+    FileUtils.mkdir_p(File.dirname(path))
+    File.write(path, JSON.pretty_generate(result.as_json) + "\n")
+
+    if result.library_changed?
+      puts result.title
+    else
+      puts "Opale library #{result.current.library} matches the fixtures"
+    end
+  end
 end

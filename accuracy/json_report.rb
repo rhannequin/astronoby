@@ -4,6 +4,7 @@ require "fileutils"
 require "json"
 require "open3"
 require "time"
+require_relative "fixture_source"
 
 module Accuracy
   class JsonReport
@@ -11,8 +12,6 @@ module Accuracy
     PATH = File.expand_path("../tmp/accuracy/report.json", __dir__)
     ROOT = File.expand_path("..", __dir__)
     DEPENDENCIES = %w[ephem iers horologium].freeze
-    FIXTURE_SOURCE =
-      /\A# Opale API (?<api>\S+), library (?<library>\S+), retrieved (?<retrieved>\S+)/
 
     def initialize(partial: false, generated_at: Time.now.utc)
       @partial = partial
@@ -198,14 +197,11 @@ module Accuracy
     end
 
     def fixture_source(path)
-      line = File.foreach(path).find { FIXTURE_SOURCE.match?(_1) }
-      match = line && FIXTURE_SOURCE.match(line)
-      raise "No Opale source line in #{relative(path)}" unless match
-
+      source = FixtureSource.read(path)
       {
-        api_version: match[:api],
-        library_version: match[:library],
-        retrieved_at: match[:retrieved]
+        api_version: source.api,
+        library_version: source.library,
+        retrieved_at: source.retrieved
       }
     end
 

@@ -47,6 +47,8 @@ bundle exec rake accuracy:fetch[topocentric,moon_phases]
 
 Event responses are kept in `tmp/accuracy` until their fixture is written, so a download that stops halfway and is started again within a day, while Opale's version is unchanged, does not request them again. A request Opale takes more than two minutes to answer is not sent again.
 
+Every Monday, CI runs `bundle exec rake accuracy:opale_version`, which asks Opale's `/status` endpoint for its library version and compares it with the one the fixtures record. When they differ, it opens an issue to download the fixtures again, once per library version: an issue closed without fetching is not opened again until the library changes once more. When the versions match again, or a newer library replaces the one an open issue names, that issue is closed. A new API version alone does not open one. GitHub turns off scheduled workflows after 60 days without activity in the repository; the Actions tab turns this one back on.
+
 UT1 values for past dates get revised, so the UTC layers can move slightly from one download to the next.
 
 ## Results
