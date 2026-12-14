@@ -13,8 +13,8 @@ module Accuracy
     ROOT = File.expand_path("..", __dir__)
     DEPENDENCIES = %w[ephem iers horologium].freeze
 
-    def initialize(partial: false, generated_at: Time.now.utc)
-      @partial = partial
+    def initialize(expected:, generated_at: Time.now.utc)
+      @expected = expected.sort
       @generated_at = generated_at
       @checks = []
     end
@@ -42,7 +42,7 @@ module Accuracy
       {
         schema_version: SCHEMA_VERSION,
         generated_at: @generated_at.iso8601,
-        complete: !@partial && @checks.none? { _1.key?(:error) },
+        complete: complete?,
         subject: {
           name: "astronoby",
           version: Astronoby::VERSION,
@@ -193,7 +193,12 @@ module Accuracy
     end
 
     def significant(value)
-      value && Float(format("%.6g", value))
+      Float(format("%.6g", value)) if value&.finite?
+    end
+
+    def complete?
+      @checks.map { _1[:name] }.sort == @expected &&
+        @checks.none? { _1.key?(:error) }
     end
 
     def fixture_source(path)
