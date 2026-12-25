@@ -12,7 +12,7 @@ GEM
   specs:
     ast (2.4.3)
     benchmark (0.5.0)
-    csv (3.3.7)
+    csv (3.3.8)
     diff-lcs (1.6.2)
     ephem (0.6.0)
       zlib (~> 3.2)
