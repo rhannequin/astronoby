@@ -64,7 +64,7 @@ RSpec.describe Astronoby::TwilightCalculator do
 
   describe "#evening_civil_twilight_time" do
     it "returns a time" do
-      date = Date.today
+      date = Date.new(2025, 1, 1)
       ephem = test_ephem_sun
       observer = Astronoby::Observer.new(
         latitude: Astronoby::Angle.zero,
@@ -124,7 +124,7 @@ RSpec.describe Astronoby::TwilightCalculator do
 
   describe "#morning_nautical_twilight_time" do
     it "returns a time" do
-      date = Date.today
+      date = Date.new(2025, 1, 1)
       ephem = test_ephem_sun
       observer = Astronoby::Observer.new(
         latitude: Astronoby::Angle.zero,
@@ -184,7 +184,7 @@ RSpec.describe Astronoby::TwilightCalculator do
 
   describe "#evening_nautical_twilight_time" do
     it "returns a time" do
-      date = Date.today
+      date = Date.new(2025, 1, 1)
       ephem = test_ephem_sun
       observer = Astronoby::Observer.new(
         latitude: Astronoby::Angle.zero,
@@ -244,7 +244,7 @@ RSpec.describe Astronoby::TwilightCalculator do
 
   describe "#morning_astronomical_twilight_time" do
     it "returns a time" do
-      date = Date.today
+      date = Date.new(2025, 1, 1)
       ephem = test_ephem_sun
       observer = Astronoby::Observer.new(
         latitude: Astronoby::Angle.zero,
@@ -304,7 +304,7 @@ RSpec.describe Astronoby::TwilightCalculator do
 
   describe "#evening_astronomical_twilight_time" do
     it "returns a time" do
-      date = Date.today
+      date = Date.new(2025, 1, 1)
       ephem = test_ephem_sun
       observer = Astronoby::Observer.new(
         latitude: Astronoby::Angle.zero,

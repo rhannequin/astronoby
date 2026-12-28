@@ -431,7 +431,7 @@ RSpec.describe Astronoby::Sun do
 
   describe "#angular_diameter" do
     it "returns an Angle" do
-      time = Time.now
+      time = Time.utc(2025, 1, 1)
       instant = Astronoby::Instant.from_time(time)
       ephem = test_ephem_sun
       sun = described_class.new(instant: instant, ephem: ephem)
@@ -505,7 +505,7 @@ RSpec.describe Astronoby::Sun do
 
   describe "#equation_of_time" do
     it "returns a Duration" do
-      time = Time.now
+      time = Time.utc(2025, 1, 1)
       instant = Astronoby::Instant.from_time(time)
       ephem = test_ephem_sun
       sun = described_class.new(instant: instant, ephem: ephem)
