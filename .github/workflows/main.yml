@@ -10,9 +10,6 @@ on:
 permissions:
   contents: read
 
-env:
-  COVERAGE: true
-
 jobs:
   build:
     runs-on: ubuntu-24.04
