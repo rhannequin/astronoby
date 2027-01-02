@@ -53,7 +53,7 @@ UT1 values for past dates get revised, so the UTC layers can move slightly from 
 
 ## Results
 
-Fixtures retrieved on 2026-11-27, from Opale API 2026.11.09 and library 2026.10.3, compared with ephem 0.6.0, iers 0.4.0 and horologium 0.2.0. Maximum differences:
+Fixtures retrieved on 2026-11-27, from Opale API 2026.11.09 and library 2026.10.3, compared with ephem 0.6.1, iers 0.4.1 and horologium 0.2.1. Maximum differences:
 
 | Layer | Sun | Moon | Planets |
 |---|---|---|---|
@@ -143,7 +143,7 @@ The reference data lives in `accuracy/fixtures`, one CSV file per set, with the 
 
 ### Results
 
-Compared with ephem 0.6.0, iers 0.4.0 and horologium 0.2.0:
+Compared with ephem 0.6.1, iers 0.4.1 and horologium 0.2.1:
 
 | Set | Events | Maximum | Root mean square |
 |---|---|---|---|

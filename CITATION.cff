@@ -6,8 +6,8 @@ type: software
 authors:
   - family-names: Hannequin
     given-names: Rémy
-version: "0.12.0"
-date-released: 2026-11-24
+version: "0.13.0"
+date-released: 2027-01-02
 license: MIT
 repository-code: "https://github.com/rhannequin/astronoby"
 url: "https://github.com/rhannequin/astronoby"
