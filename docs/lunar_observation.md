@@ -21,7 +21,7 @@ libration.longitude.str(:dms) # => "-2° 5′ 4.4181″"
 libration.latitude.str(:dms)  # => "+0° 28′ 45.9582″"
 ```
 
-By default this is the analytic optical plus physical libration from Meeus's series. Compared with the lunar orientation integrated in the JPL DE solution (as reported by JPL Horizons), the libration in longitude and the position angle of the axis agree to within a few arcseconds, while the libration in latitude agrees to about 0.02 degrees. That residual is the well known difference between the mean lunar equator used by the classical Meeus method and the DE mean-Earth frame. It is eliminated by loading an orientation kernel.
+By default this is the analytic optical plus physical libration from Meeus's series. Compared with the lunar orientation integrated in the JPL DE solution (as reported by JPL Horizons), the libration in longitude and the position angle of the axis agree to within about 25 arcseconds, while the libration in latitude agrees to about 0.03 degrees. That residual is the well known difference between the mean lunar equator used by the classical Meeus method and the DE mean-Earth frame. It is eliminated by loading an orientation kernel.
 
 ## Arcsecond accuracy with an orientation kernel
 

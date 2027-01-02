@@ -101,7 +101,7 @@ module Astronoby
 
     # @return [Integer] hash value
     def hash
-      [@seconds, self.class].hash
+      [@seconds.to_f, self.class].hash
     end
 
     # @param other [Astronoby::Duration] duration to compare with

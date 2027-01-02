@@ -23,9 +23,7 @@ module Astronoby
     # @param time [Numeric] time in hours
     # @return [Numeric] normalized time in hours
     def self.normalize_time(time)
-      time += Constants::HOURS_PER_DAY if time.negative?
-      time -= Constants::HOURS_PER_DAY if time > Constants::HOURS_PER_DAY
-      time
+      time % Constants::HOURS_PER_DAY
     end
 
     # @param type [Symbol] :mean or :apparent

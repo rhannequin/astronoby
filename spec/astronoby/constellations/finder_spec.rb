@@ -378,5 +378,14 @@ RSpec.describe Astronoby::Constellations::Finder do
         expect(constellation.abbreviation).to eq(abbreviation)
       end
     end
+
+    it "finds Ursa Minor at the north celestial pole" do
+      pole = Astronoby::Coordinates::Equatorial.new(
+        right_ascension: Astronoby::Angle.zero,
+        declination: Astronoby::Angle.from_degrees(90)
+      )
+
+      expect(described_class.find(pole).abbreviation).to eq("UMi")
+    end
   end
 end

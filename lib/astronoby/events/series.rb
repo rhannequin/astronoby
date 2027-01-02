@@ -40,6 +40,8 @@ module Astronoby
       # @return [Array] the events in the range, sorted by time
       # @raise [Astronoby::UnsupportedFormatError] if a time is neither an
       #   Instant, a Time nor a Date
+      # @raise [Astronoby::IncompatibleArgumentsError] if the range ends
+      #   before it starts
       # @raise [::Ephem::OutOfRangeError] if the ephemeris covers no part of
       #   the range
       def between(start_time, end_time, utc_offset: 0)
@@ -49,6 +51,10 @@ module Astronoby
           instant_from(end_time, utc_offset)
         else
           midnight(end_time.next_day, utc_offset)
+        end
+        if end_instant < start_instant
+          raise IncompatibleArgumentsError,
+            "The end of the range must not be before its start"
         end
 
         events_in(
@@ -94,6 +100,12 @@ module Astronoby
         start_instant = instant_from(start_time, utc_offset)
         start_tt = start_instant.tt
         limit = start_tt + @horizon
+        if @first_tt && start_tt < @first_tt
+          raise ::Ephem::OutOfRangeError.new(
+            "The ephemeris starts after #{start_instant.to_time}",
+            [start_tt]
+          )
+        end
         if @last_tt
           if start_tt > @last_tt
             raise ::Ephem::OutOfRangeError.new(

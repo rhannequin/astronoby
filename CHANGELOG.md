@@ -56,6 +56,29 @@ _If you are upgrading: please see [UPGRADING.md]._
 * Add the complementary terms of the equation of the equinoxes to Greenwich
   apparent sidereal time ([#390])
 * Use the exact change in light time for topocentric positions ([#391])
+* Find apsides and greatest elongations next to the start or the end of the
+  ephemeris ([#402])
+* Fix ecliptic longitudes above 86° of declination and for directions on an
+  equatorial axis ([#402])
+* Return horizontal coordinates at the zenith and for an observer at a pole
+  ([#402])
+* Give the whole name of constellations named with two words, such as Ursa
+  Major ([#402])
+* Find the constellation of the north celestial pole ([#402])
+* Keep `Sun#equation_of_time` within minutes after the March equinox ([#402])
+* Give the same sidereal time for a `Time` in any time zone ([#402])
+* Take UT1 from ΔT for sidereal times outside the Earth orientation data,
+  which stepped by 0.35 s after the last prediction ([#402])
+* Keep sidereal times outside the Earth orientation data under 24 hours
+  ([#402])
+* Apply the proper motion of a deep-sky object without a radial velocity
+  ([#402])
+* Close the orientation kernel with `Sky#close`, and the kernels already
+  opened when `Sky.load` fails ([#402])
+* Give equal hashes to equal angles, distances, velocities, durations and
+  instants built from integers and floats ([#402])
+* Empty the cache with `Astronoby.reset_configuration!` and when the cache is
+  disabled in `Astronoby.configure` ([#402])
 
 ### Features
 
@@ -87,6 +110,9 @@ _If you are upgrading: please see [UPGRADING.md]._
   `Astronoby.configuration.nutation_model = :iau2006a` ([#389])
 * Add `Nutation.reset` to forget the nutation angles already computed
   ([#389])
+* Accept a `Time` in `Sky::Target#at` ([#402])
+* Add `Angle.atan2` ([#402])
+* Add `Hms#sign` ([#402])
 * Accept `precession_matrix:` and `nutation_matrix:` in
   `Apparent.build_from_astrometric`, and `precession_matrix:` in
   `MeanOfDate.build_from_geometric` ([#345])
@@ -152,6 +178,12 @@ will be removed in 0.14.0 ([#350], [#384]):
 * Use a lunar radius of 1737.9 km and a 64.15 km shadow atmosphere for lunar
   eclipses ([#372])
 * Move the IAU 2000B nutation constants to `Nutation::IAU2000B` ([#389])
+* Raise for an event series range that ends before it starts, and for an
+  event series read from before the ephemeris ([#402])
+* Raise for an `Observer` whose latitude, longitude or elevation is not a
+  value object, or whose latitude is beyond a pole ([#402])
+* Apply a negative hour of `Angle.from_hms` to the whole angle, and show the
+  sign of a negative angle in `Angle#str(:hms)` and `Hms#format` ([#402])
 
 **Full Changelog**: https://github.com/rhannequin/astronoby/compare/v0.12.0...v0.13.0
 
@@ -196,6 +228,7 @@ will be removed in 0.14.0 ([#350], [#384]):
 [#391]: https://github.com/rhannequin/astronoby/pull/391
 [#393]: https://github.com/rhannequin/astronoby/pull/393
 [#395]: https://github.com/rhannequin/astronoby/pull/395
+[#402]: https://github.com/rhannequin/astronoby/pull/402
 
 ## 0.12.0 - 2026-11-24
 

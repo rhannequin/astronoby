@@ -39,7 +39,7 @@ module Astronoby
     #
     # @example
     #   JulianDate.from_time(Time.utc(2000, 1, 1, 12, 0, 0))
-    #   # => 2451545.0
+    #   # => (2451545/1)
     def self.from_time(time)
       time.to_datetime.ajd
     end

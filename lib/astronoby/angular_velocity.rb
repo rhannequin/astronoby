@@ -83,7 +83,7 @@ module Astronoby
 
     # @return [Integer] hash value
     def hash
-      [@radians_per_second, self.class].hash
+      [@radians_per_second.to_f, self.class].hash
     end
 
     # @param other [Astronoby::AngularVelocity] angular velocity to compare with

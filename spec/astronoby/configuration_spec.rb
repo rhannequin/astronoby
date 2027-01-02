@@ -27,6 +27,28 @@ RSpec.describe Astronoby::Configuration do
     end
   end
 
+  describe "::reset_configuration!" do
+    it "empties the cache" do
+      Astronoby.configuration.cache_enabled = true
+      Astronoby.cache.fetch([:anything]) { 1 }
+
+      Astronoby.reset_configuration!
+
+      expect(Astronoby::Cache.instance.size).to eq(0)
+    end
+  end
+
+  describe "::configure" do
+    it "empties the cache when it disables it" do
+      Astronoby.configuration.cache_enabled = true
+      Astronoby.cache.fetch([:anything]) { 1 }
+
+      Astronoby.configure { |config| config.cache_enabled = false }
+
+      expect(Astronoby::Cache.instance.size).to eq(0)
+    end
+  end
+
   describe "#nutation_model" do
     it "is IAU 2000B by default" do
       expect(described_class.new.nutation_model).to eq(:iau2000b)

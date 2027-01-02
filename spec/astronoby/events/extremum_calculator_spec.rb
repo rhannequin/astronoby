@@ -852,6 +852,26 @@ RSpec.describe Astronoby::ExtremumCalculator do
       expect(times.uniq.length).to eq(times.length)
     end
 
+    it "returns an event found in the first sampling step first" do
+      calculator = described_class.new(
+        body: Astronoby::Earth,
+        primary_body: Astronoby::Sun,
+        ephem: test_ephem_inpop_2000_2050
+      )
+
+      events = calculator.periapsis_events_between(
+        Time.utc(2000, 1, 2),
+        Time.utc(2003, 2, 1)
+      )
+
+      expect(events.map { _1.instant.to_time.to_date }).to eq([
+        Date.new(2000, 1, 3),
+        Date.new(2001, 1, 4),
+        Date.new(2002, 1, 2),
+        Date.new(2003, 1, 4)
+      ])
+    end
+
     it "does not create events exactly at range boundaries" do
       ephem = test_ephem_inpop
       extremum_calculator = described_class.new(

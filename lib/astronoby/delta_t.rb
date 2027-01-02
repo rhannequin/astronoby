@@ -13,6 +13,8 @@ module Astronoby
       def at(instant)
         case instant
         when Numeric
+          return last_measured_delta_t if after_last_measured?(instant)
+
           IERS::DeltaT.at(jd: instant).delta_t
         when ::Time, ::Date, ::DateTime
           IERS::DeltaT.at(instant).delta_t
@@ -25,6 +27,25 @@ module Astronoby
       end
 
       private
+
+      MODIFIED_JULIAN_DATE_OFFSET = 2_400_000.5
+      private_constant :MODIFIED_JULIAN_DATE_OFFSET
+
+      def after_last_measured?(julian_date)
+        last_measured = IERS::Data.finals_entries.last
+        !last_measured.nil? &&
+          julian_date - MODIFIED_JULIAN_DATE_OFFSET > last_measured.mjd
+      end
+
+      def last_measured_delta_t
+        last_measured = IERS::Data.finals_entries.last
+        unless @last_measured.equal?(last_measured)
+          @last_measured_delta_t =
+            IERS::DeltaT.at(mjd: last_measured.mjd).delta_t
+          @last_measured = last_measured
+        end
+        @last_measured_delta_t
+      end
 
       def outside_available_range(error)
         last_measured = IERS::Data.finals_entries.last

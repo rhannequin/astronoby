@@ -118,7 +118,7 @@ module Astronoby
 
     # @return [Integer] hash value
     def hash
-      [meters, self.class].hash
+      [meters.to_f, self.class].hash
     end
 
     # @param other [Astronoby::Distance] distance to compare with

@@ -12,8 +12,10 @@ module Astronoby
     #   right ascension
     # @param proper_motion_dec [Astronoby::AngularVelocity, nil] Proper motion
     #   in declination
-    # @param parallax [Astronoby::Angle, nil] Parallax angle
-    # @param radial_velocity [Astronoby::Velocity, nil] Radial velocity
+    # @param parallax [Astronoby::Angle, nil] Parallax angle, without which
+    #   the proper motion is not applied
+    # @param radial_velocity [Astronoby::Velocity, nil] Radial velocity, zero
+    #   when not given
     def initialize(
       equatorial_coordinates:,
       proper_motion_ra: nil,
@@ -35,7 +37,7 @@ module Astronoby
     end
 
     # @param instant [Astronoby::Instant] Instant of the observation
-    # @param ephem [Astronoby::Ephemeris, nil] Ephemeris to use for Earth
+    # @param ephem [Astronoby::Ephem, nil] Ephemeris to use for Earth
     #   position calculation, deprecated: use {Astronoby::Sky#[]} instead
     # @return [Astronoby::DeepSkyObjectPosition] Position of the deep-sky object
     #   at the given instant
