@@ -70,7 +70,7 @@ Two planet samples behind the solar disk are left out of the topocentric and hor
 
 ### Time argument of the ephemeris
 
-Astronoby reads the ephemeris at TDB, as Opale does, with the Julian date split in two Floats. TDB differs from TT by up to 1.7 ms, in which Mercury moves up to 18 m around the barycentre, so reading at TT put the planets up to 81 m away from Opale.
+Astronoby reads the ephemeris at TDB, as Opale does, with the Julian date split in two Floats. TDB differs from TT by up to 1.7 ms, in which Mercury moves up to 100 m around the barycentre, so reading at TT put the distances of the planets up to 81 m away from Opale's.
 
 The light time is subtracted from that split TDB, and not from a single Float Julian date, which resolves about 40 µs. In that time the Moon moves about 1.2 m around the barycentre, 0.65 mas seen from the Earth, and a retarded instant rounded to a Float put the astrometric Moon up to 1.3 mas away from Opale.
 
@@ -84,7 +84,7 @@ What remains in the apparent and topocentric layers is the precession. Opale's t
 
 ### Polar motion of the observer
 
-Astronoby applies polar motion when it places the observer in the celestial frame, as the IERS Conventions do. Opale does not. The observer moves by about 12 m, which changes the topocentric range by up to 16 m and moves the Moon by up to 9 mas. Without polar motion, every range would be within 0.2 m, and with the IAU 2006/2000A nutation the topocentric Moon would be within 0.63 mas, as close as the Sun.
+Astronoby applies polar motion when it places the observer in the celestial frame, as the IERS Conventions do. Opale does not. The observer moves by up to 17 m, which changes the topocentric range by up to 16 m and moves the Moon by up to 9 mas. Without polar motion, every range would be within 0.2 m, and with the IAU 2006/2000A nutation the topocentric Moon would be within 0.63 mas, as close as the Sun.
 
 ### Sidereal time
 
@@ -94,7 +94,7 @@ In horizontal coordinates, the hour angle is the apparent sidereal time minus th
 
 ### UT1
 
-Opale and Astronoby both read UT1 for past dates from the IERS EOP 20 C04 series, Astronoby through iers 0.4. With `IERS.configure { |config| config.eop_source = :finals }`, UT1 comes from finals2000A, which differs from C04 by up to about 4.7 ms in the 1970s and 1980s and by tens of microseconds since 1994, and the horizontal layer goes up to 69 mas.
+Opale and Astronoby both read UT1 for past dates from the IERS EOP 20 C04 series, Astronoby through iers 0.4. With `IERS.configure { |config| config.eop_source = :finals }`, UT1 comes from finals2000A, which differs from C04 by up to about 4.7 ms in the 1970s and 1980s and by tens of microseconds since 1994, and the horizontal layer goes up to 67 mas.
 
 ### Behind the solar disk
 
@@ -162,7 +162,7 @@ No event is missing on either side, including the polar day and night at 78.2° 
 
 #### Rising and setting
 
-Opale rises and sets the centre of the Sun and of the Moon at a true altitude of -36′36″, the horizontal refraction of Radau's tables. `LocalSky#risings` and `#settings` follow the upper limb at -34′, the convention of most almanacs, which puts sunrise about 100 s earlier and sunset about 100 s later. The comparison asks Astronoby for Opale's convention with `crossings(target.center, Altitude.true(degrees: -36.6 / 60))`.
+Opale rises and sets the centre of the Sun and of the Moon at a true altitude of -36′36″, the horizontal refraction of Radau's tables. `LocalSky#risings` and `#settings` follow the upper limb at -34′, the convention of most almanacs, which puts sunrise earlier and sunset later, by about 55 s on the equator and 80 to 105 s in Paris. The comparison asks Astronoby for Opale's convention with `crossings(target.center, Altitude.true(degrees: -36.6 / 60))`.
 
 #### Perihelia and aphelia
 
@@ -170,7 +170,7 @@ Mercury's perihelia and aphelia are within 0.09 s of Opale's. The other planets 
 
 #### Moon phases
 
-Moon phases are within the rounding of Opale's times until about 2020, then the difference grows to about 1 s by 2035 and 2.1 s by 2099, changing sign within the year. The seasons, oppositions, elongations and lunar apsides do not show it.
+Moon phases are almost within the rounding of Opale's times around 2000, then the difference grows to about 1 s by 2035 and 2.1 s by 2099, changing sign within the year. It also grows before 2000, to about 0.8 s in the 1970s. The seasons, oppositions, elongations and lunar apsides do not show it.
 
 Opale's own positions show the same difference. Finding the phases from the apparent geocentric longitudes of the Moon and the Sun given by Opale's `/v1/positions` endpoint, in the ecliptic of date, gives the instants Astronoby finds, within 0.03 s on the dates checked, and they differ from `/v1/phenomena/moonphases` just as Astronoby does:
 
