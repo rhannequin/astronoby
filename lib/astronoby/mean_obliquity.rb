@@ -8,7 +8,6 @@ module Astronoby
     #  https://syrte.obspm.fr/iau2006/aa03_412_P03.pdf
 
     EPOCH_OF_REFERENCE = JulianDate::DEFAULT_EPOCH
-    OBLIQUITY_OF_REFERENCE = 23.4392794
 
     # Computes the mean obliquity of the ecliptic at the given instant.
     #

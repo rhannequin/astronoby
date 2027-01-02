@@ -151,6 +151,7 @@ will be removed in 0.14.0 ([#350], [#384]):
 * Move the IAU 2000B nutation constants to `Nutation::IAU2000B` ([#389])
 * Remove the unused `Util::Maths.quadratic_maximum` and
   `Util::Maths.linear_interpolate` ([#401])
+* Remove the unused `MeanObliquity::OBLIQUITY_OF_REFERENCE` ([#401])
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334
