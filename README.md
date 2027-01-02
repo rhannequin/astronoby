@@ -7,9 +7,10 @@ the planets and the stars are, as seen from the centre of the Earth or from an
 observer on its surface, and when the events they produce happen.
 
 Positions are read from [IMCCE] or [NASA/JPL] ephemerides and reduced with the
-current IAU and IERS models. Given the same ephemeris, they agree with the
-Paris Observatory to a few milliarcseconds, and events to about a second, see
-[Precision](#precision).
+current [IAU] and [IERS] models. Given the same ephemeris, they agree with the
+Paris Observatory within 10 milliarcseconds. Events agree within about two
+seconds, except the perihelia and aphelia of Jupiter and the planets beyond
+it, which are up to 23 seconds apart, see [Precision](#precision).
 
 ## Features
 
@@ -195,6 +196,8 @@ rooms and mailing lists is expected to follow the [code of conduct].
 [CHANGELOG]: https://github.com/rhannequin/astronoby/blob/main/CHANGELOG.md
 [UPGRADING]: https://github.com/rhannequin/astronoby/blob/main/UPGRADING.md
 [IMCCE]: https://www.imcce.fr
+[IAU]: https://www.iau.org
+[IERS]: https://www.iers.org
 [Opale]: https://opale.imcce.fr/
 [JPL Horizons]: https://ssd.jpl.nasa.gov/horizons.cgi
 [Stellarium]: https://stellarium.org
