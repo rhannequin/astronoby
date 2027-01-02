@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.13.0 - 2027-01-02
 
 _If you are upgrading: please see [UPGRADING.md]._
 
@@ -127,6 +127,7 @@ _If you are upgrading: please see [UPGRADING.md]._
 * Keep the list of supported kernel types in Astronoby ([#360])
 * Add a `CITATION.cff` ([#361])
 * Raise the minimum `ephem` version to 0.6.0 ([#362])
+* Raise the minimum `horologium` version to 0.2.0 ([#388])
 * Compare each step of the reduction with Opale in CI, see `docs/accuracy.md`
   ([#365])
 * Compare events with Opale's phenomena ([#367])
@@ -134,6 +135,8 @@ _If you are upgrading: please see [UPGRADING.md]._
 * Time the event searches of `Sky` and `LocalSky` in the performance benchmark
   ([#369])
 * Compare phase angles and illuminated fractions with Opale ([#370])
+* Write the comparison with Opale to a JSON report, attached to each GitHub
+  release and shown on https://accuracy.siderealcode.net ([#393], [#395])
 
 ### Deprecations
 
@@ -182,6 +185,8 @@ will be removed in 0.14.0 ([#350], [#384]):
 * Apply a negative hour of `Angle.from_hms` to the whole angle, and show the
   sign of a negative angle in `Angle#str(:hms)` and `Hms#format` ([#402])
 
+**Full Changelog**: https://github.com/rhannequin/astronoby/compare/v0.12.0...v0.13.0
+
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334
 [#345]: https://github.com/rhannequin/astronoby/pull/345
@@ -221,6 +226,8 @@ will be removed in 0.14.0 ([#350], [#384]):
 [#389]: https://github.com/rhannequin/astronoby/pull/389
 [#390]: https://github.com/rhannequin/astronoby/pull/390
 [#391]: https://github.com/rhannequin/astronoby/pull/391
+[#393]: https://github.com/rhannequin/astronoby/pull/393
+[#395]: https://github.com/rhannequin/astronoby/pull/395
 [#402]: https://github.com/rhannequin/astronoby/pull/402
 
 ## 0.12.0 - 2026-11-24

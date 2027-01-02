@@ -7,7 +7,7 @@ changes to it as long as a major version has not been released.
 If you are already using Astronoby and wish to follow the changes to its
 public API, please read the upgrading notes for each release.
 
-## Unreleased
+## Upgrading from 0.12.0 to 0.13.0
 
 ### `ephem:` and the calculators are deprecated in favour of `Sky`
 
@@ -71,8 +71,10 @@ The new methods differ from the old ones in a few ways:
   finish)` or `from(start)`, the last one returning a lazy enumerator.
 - Events carry an unrounded `Astronoby::Instant` instead of a `Time` rounded to
   the second. `instant.to_time.round` gives the former value.
-- Risings, transits and settings come grouped by pass, as `Astronoby::Pass`
-  objects dated by their transit, instead of in three separate arrays.
+- `rise_transit_set` returns risings, transits and settings in one list sorted
+  by time, as `Astronoby::RiseTransitSetCrossing` objects with a `kind`,
+  instead of in three separate arrays. `passes` groups them by passage, as
+  `Astronoby::Pass` objects dated by their transit.
 - Twilights are `Astronoby::TwilightCrossing` objects with a `kind`, `dawn?`
   and `dusk?`, instead of six named times.
 - Crossings take an `Astronoby::Altitude`, apparent or true, instead of an
