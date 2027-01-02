@@ -2,20 +2,48 @@
 
 [![Tests](https://github.com/rhannequin/astronoby/workflows/Ruby/badge.svg)](https://github.com/rhannequin/astronoby/actions?query=workflow%3ARuby)
 
-Ruby library that provides a useful API for computing astronomical calculations.
+Ruby library for astronomy and astrometry. It computes where the Sun, the Moon,
+the planets and the stars are, as seen from the centre of the Earth or from an
+observer on its surface, and when the events they produce happen.
 
-Some algorithms are based on the following astrometry books:
-* _Astronomical Algorithms_ by Jean Meeus
-* _Celestial Calculations_ by J. L. Lawrence
-* _Practical Astronomy with your Calculator or Spreadsheet_ by Peter
-  Duffet-Smith and Jonathan Zwart
+Positions are read from [IMCCE] or [NASA/JPL] ephemerides and reduced with the
+current IAU and IERS models. Given the same ephemeris, they agree with the
+Paris Observatory to a few milliarcseconds, and events to about a second, see
+[Precision](#precision).
 
-Solar System bodies' positions are computed based on ephemerides from the
-[IMCCE] or [NASA/JPL]. The library also supports Earth-orbiting satellite
-tracking through the [TEME] reference frame, suitable for use with SGP4/SDP4
-orbit propagators.
+## Features
+
+- Positions of the Sun, the Moon and the planets at every step of the
+  reduction: geometric, astrometric, mean of date, apparent and topocentric,
+  in equatorial, ecliptic and horizontal coordinates
+- Stars and deep-sky objects, with proper motion, parallax and radial velocity
+- Rise, transit and set times, twilights, culminations and crossings of any
+  altitude, with or without refraction
+- Equinoxes and solstices, Moon phases, lunar eclipses, conjunctions,
+  oppositions, greatest elongations, perigees and apogees, perihelia and
+  aphelia
+- Phase angle, illuminated fraction, magnitude, angular diameter and
+  constellation of a body, and the libration of the Moon
+- Time scales (UTC, TAI, TT, TDB) and mean and apparent sidereal time
+- The [TEME] reference frame, to track Earth-orbiting satellites with an
+  SGP4/SDP4 orbit propagator
+
+## Models
+
+- IAU 2006 precession, with the IAU 2000B nutation or the full IAU 2006/2000A
+  one
+- Earth rotation from the IERS Conventions (2010), with UT1 and polar motion
+  measured by the IERS
+- Light time, relativistic light deflection by the Sun and aberration
+- Atmospheric refraction from Bennett's formula
+
+Some algorithms come from _Astronomical Algorithms_ by Jean Meeus,
+_Celestial Calculations_ by J. L. Lawrence and _Practical Astronomy with your
+Calculator or Spreadsheet_ by Peter Duffett-Smith and Jonathan Zwart.
 
 ## Content
+- [Features](#features)
+- [Models](#models)
 - [Installation](#installation)
 - [Usage Documentation](#usage-documentation)
 - [Precision](#precision)

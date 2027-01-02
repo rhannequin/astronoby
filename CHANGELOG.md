@@ -149,6 +149,8 @@ will be removed in 0.14.0 ([#350], [#384]):
 * Use a lunar radius of 1737.9 km and a 64.15 km shadow atmosphere for lunar
   eclipses ([#372])
 * Move the IAU 2000B nutation constants to `Nutation::IAU2000B` ([#389])
+* Remove the unused `Util::Maths.quadratic_maximum` and
+  `Util::Maths.linear_interpolate`
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334

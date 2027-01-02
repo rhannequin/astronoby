@@ -1,8 +1,5 @@
 # frozen_string_literal: true
 
-# TODO: This needs to be improved by receiving an instant instead of an Epoch
-# as these coefficients work with TT (Terrestrial Time).
-
 module Astronoby
   # Computes the mean obliquity of the ecliptic using the IAU 2006 P03 model.
   class MeanObliquity
