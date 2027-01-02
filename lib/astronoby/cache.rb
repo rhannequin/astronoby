@@ -205,7 +205,7 @@ module Astronoby
 
       # Round terrestrial time to specified precision
       # @param tt [Numeric] Terrestrial time value
-      # @param precision [Numeric] Precision in seconds
+      # @param precision [Integer] Decimal places of a day
       # @return [Numeric] Rounded time value
       def round_terrestrial_time(tt, precision)
         return tt if precision <= 0

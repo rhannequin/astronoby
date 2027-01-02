@@ -122,6 +122,16 @@ RSpec.describe Astronoby::Events::Series do
         }
     end
 
+    it "raises for a range that ends before it starts" do
+      series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) { [] }
+
+      expect { series.between(Time.utc(2025, 10, 5), Time.utc(2025, 10, 1)) }
+        .to raise_error(
+          Astronoby::IncompatibleArgumentsError,
+          "The end of the range must not be before its start"
+        )
+    end
+
     it "raises for an end that is neither an Instant, a Time nor a Date" do
       series = described_class.new(window: 1, horizon: 10, time_of: :itself.to_proc) { [] }
 
@@ -281,6 +291,21 @@ RSpec.describe Astronoby::Events::Series do
 
       expect { series.from(start).first }
         .to raise_error(::Ephem::OutOfRangeError) { |error|
+          expect(error.out_of_range_times).to eq([start.tt])
+        }
+    end
+
+    it "raises when the start is before the first time the ephemeris covers" do
+      start = instant_at(Time.utc(2025, 10, 1))
+      series = described_class.new(
+        window: 1,
+        horizon: 10,
+        time_of: :itself.to_proc,
+        coverage: [start.tt + 1, start.tt + 10]
+      ) { [] }
+
+      expect { series.from(start) }
+        .to raise_error(::Ephem::OutOfRangeError, /starts after 2025-10-01/) { |error|
           expect(error.out_of_range_times).to eq([start.tt])
         }
     end

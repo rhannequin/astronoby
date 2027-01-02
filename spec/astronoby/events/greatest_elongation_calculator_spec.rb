@@ -19,6 +19,20 @@ RSpec.describe Astronoby::GreatestElongationCalculator do
       expect(from_instants.map(&:instant)).to eq(from_times.map(&:instant))
     end
 
+    it "searches up to the end of the ephemeris" do
+      ephem = Astronoby::Ephem.new(test_ephem_inpop_full)
+      calculator = described_class.new(body: Astronoby::Mercury, ephem: ephem)
+      coverage_end = ephem.coverage.last
+
+      events = calculator.greatest_elongation_events_between(
+        Astronoby::Instant.from_terrestrial_time(coverage_end - 40),
+        Astronoby::Instant.from_terrestrial_time(coverage_end)
+      )
+
+      expect(events.map { _1.instant.to_time.to_date })
+        .to eq([Date.new(2102, 5, 28)])
+    end
+
     it "finds Venus' 2025 morning and evening elongations" do
       ephem = test_ephem_inpop_2000_2050
       calculator = described_class.new(body: Astronoby::Venus, ephem: ephem)

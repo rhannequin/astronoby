@@ -131,14 +131,16 @@ module Astronoby
       nutation = Nutation.new(instant: instant).nutation_in_longitude
       obliquity = TrueObliquity.at(@instant)
 
+      degrees = l0 -
+        Constants::EQUATION_OF_TIME_CONSTANT -
+        right_ascension.degrees +
+        nutation.degrees * obliquity.cos
+      half_circle = Constants::DEGREES_PER_CIRCLE / 2
+      degrees = (degrees + half_circle) % Constants::DEGREES_PER_CIRCLE -
+        half_circle
+
       seconds = (
-        Angle
-          .from_degrees(
-            l0 -
-              Constants::EQUATION_OF_TIME_CONSTANT -
-              right_ascension.degrees +
-              nutation.degrees * obliquity.cos
-          ).hours * Constants::SECONDS_PER_HOUR
+        Angle.from_degrees(degrees).hours * Constants::SECONDS_PER_HOUR
       ).round
       Duration.from_seconds(seconds)
     end

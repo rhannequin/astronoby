@@ -17,6 +17,12 @@ RSpec.describe Astronoby::Constellations::Repository do
       end
     end
 
+    it "gives the whole name of a constellation named with two words" do
+      expect(described_class.get("UMa").name).to eq("Ursa Major")
+      expect(described_class.get("LMi").name).to eq("Leo Minor")
+      expect(described_class.get("TrA").name).to eq("Triangulum Australe")
+    end
+
     it "returns nil for an invalid abbreviation" do
       expect(described_class.get("Xyz")).to be_nil
     end

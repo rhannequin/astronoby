@@ -5,7 +5,7 @@ require "iers"
 module Astronoby
   # Greenwich Mean Sidereal Time (GMST). Computed from UTC using the IERS
   # Conventions 2010 ERA-based expression, with a polynomial fallback for
-  # dates outside the IERS EOP data range.
+  # dates outside the IERS EOP data range, where UT1 is derived from ΔT.
   class GreenwichMeanSiderealTime < GreenwichSiderealTime
     JULIAN_CENTURIES_EXPONENTS = [
       6.697374558,
@@ -17,6 +17,9 @@ module Astronoby
 
     UT_TO_SIDEREAL_RATIO = 1.002737909
 
+    UNIX_EPOCH_JULIAN_DATE = Rational("2440587.5")
+    private_constant :UNIX_EPOCH_JULIAN_DATE
+
     # Creates GMST from UTC using the IERS Conventions 2010 ERA-based
     # expression.
     #
@@ -24,9 +27,10 @@ module Astronoby
     #  Title: IERS Conventions (2010)
     #  Chapter: 5.5.7 - ERA based expressions for Greenwich Sidereal Time
     #
-    # @param utc [Time] the UTC time
+    # @param utc [Time] the time, in any time zone
     # @return [Astronoby::GreenwichMeanSiderealTime]
     def self.from_utc(utc)
+      utc = utc.getutc unless utc.utc?
       Astronoby.cache.fetch(CacheKey.generate_for_utc(:gmst, utc)) do
         date = utc.to_date
         gmst_hours = begin
@@ -52,6 +56,7 @@ module Astronoby
     # @param utc [Time] the UTC time
     # @return [Numeric] GMST in hours
     def self.from_utc_polynomial(utc)
+      utc = utc.getutc
       julian_day = utc.to_date.ajd
       t = (julian_day - JulianDate::J2000) / Constants::DAYS_PER_JULIAN_CENTURY
       t0 = (
@@ -62,10 +67,23 @@ module Astronoby
 
       ut_in_hours = utc.hour +
         utc.min / Constants::MINUTES_PER_HOUR +
-        (utc.sec + utc.subsec) / Constants::SECONDS_PER_HOUR
+        (utc.sec + utc.subsec + ut1_minus_utc(utc)) /
+          Constants::SECONDS_PER_HOUR
 
       UT_TO_SIDEREAL_RATIO * ut_in_hours + t0
     end
+
+    def self.ut1_minus_utc(utc)
+      julian_date = utc.to_r / 86_400 + UNIX_EPOCH_JULIAN_DATE
+      tt_minus_utc = Horologium::Scales::TT::SECONDS_AHEAD_OF_TAI +
+        LeapSeconds.at(julian_date)
+      tt_julian_date = julian_date.to_f +
+        tt_minus_utc / Constants::SECONDS_PER_DAY
+      tt_minus_utc - DeltaT.at(tt_julian_date)
+    rescue IERS::OutOfRangeError
+      0
+    end
+    private_class_method :ut1_minus_utc
 
     # @param date [Date] the calendar date
     # @param time [Numeric] GMST in hours

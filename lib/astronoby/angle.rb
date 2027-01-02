@@ -58,12 +58,14 @@ module Astronoby
       # @param hour [Numeric] hours component
       # @param minute [Numeric] minutes component
       # @param second [Numeric] seconds component
-      # @return [Astronoby::Angle] a new Angle
+      # @return [Astronoby::Angle] a new Angle, negative when any component
+      #   is negative
       def from_hms(hour, minute, second)
-        hours = hour +
-          minute / Constants::MINUTES_PER_HOUR +
-          second / Constants::SECONDS_PER_HOUR
-        from_hours(hours)
+        sign = [hour, minute, second].any?(&:negative?) ? -1 : 1
+        hours = hour.abs +
+          minute.abs / Constants::MINUTES_PER_HOUR +
+          second.abs / Constants::SECONDS_PER_HOUR
+        from_hours(sign * hours)
       end
 
       # @param degree [Numeric] degrees component (sign determines overall sign)
@@ -97,6 +99,14 @@ module Astronoby
       def atan(ratio)
         radians = Math.atan(ratio)
         from_radians(radians)
+      end
+
+      # @param y [Numeric] the ordinate
+      # @param x [Numeric] the abscissa
+      # @return [Astronoby::Angle] the direction of the point (x, y) from the
+      #   x axis, in [0, 2π)
+      def atan2(y, x)
+        from_radians(Math.atan2(y, x) % Constants::RADIANS_PER_CIRCLE)
       end
     end
 
@@ -173,7 +183,7 @@ module Astronoby
 
     # @return [Integer] hash value
     def hash
-      [radians, self.class].hash
+      [radians.to_f, self.class].hash
     end
 
     # @param other [Astronoby::Angle] angle to compare with
@@ -233,7 +243,7 @@ module Astronoby
         absolute_decimal_minutes - absolute_decimal_minutes.floor
       )
 
-      Hms.new(hrs, minutes, seconds)
+      Hms.new(hrs, minutes, seconds, sign: hours.negative? ? "-" : "+")
     end
   end
 end

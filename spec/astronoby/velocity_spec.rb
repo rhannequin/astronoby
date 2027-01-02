@@ -258,6 +258,12 @@ RSpec.describe Astronoby::Velocity do
   end
 
   describe "hash equality" do
+    it "finds a velocity built from an integer with one built from a float" do
+      map = {described_class.from_meters_per_second(10) => :velocity}
+
+      expect(map[described_class.from_meters_per_second(10.0)]).to eq :velocity
+    end
+
     it "returns the same hash for equal velocities" do
       velocity1 = described_class.from_meters_per_second(1)
       velocity2 = described_class.from_meters_per_second(1)

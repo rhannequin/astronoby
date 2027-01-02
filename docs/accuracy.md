@@ -84,7 +84,7 @@ What remains in the apparent and topocentric layers is the precession. Opale's t
 
 ### Polar motion of the observer
 
-Astronoby applies polar motion when it places the observer in the celestial frame, as the IERS Conventions do. Opale does not. The observer moves by about 12 m, which changes the topocentric range by up to 16 m and moves the Moon by up to 9 mas. Without polar motion, every range would be within 0.2 m, and with the IAU 2006/2000A nutation the topocentric Moon would be within 0.63 mas, as close as the Sun.
+Unlike Opale, Astronoby applies polar motion when it places the observer in the celestial frame, as the IERS Conventions do. This moves the observer by about 12 m, which changes the topocentric range by up to 16 m and moves the Moon by up to 9 mas. Without polar motion, every range would be within 0.2 m, and with the IAU 2006/2000A nutation the topocentric Moon would be within 0.63 mas, as close as the Sun.
 
 ### Sidereal time
 
@@ -102,7 +102,7 @@ Two UTC samples have a planet 0.14° to 0.17° from the centre of the Sun, behin
 
 ### UT1 before 1973
 
-The Earth orientation values that Astronoby reads start on 1973-01-02. Before that, Greenwich mean sidereal time falls back to a polynomial in UTC, which takes UTC for UT1. UT1 - UTC reached -0.45 s in 1972, enough to move horizontal positions by up to 7″. The UTC samples start in 1973 for that reason.
+The Earth orientation values that Astronoby reads start on 1973-01-02. Before that, and after the last predicted value, Greenwich mean sidereal time falls back to a polynomial in UT1, with UT1 taken from ΔT. The polynomial is within a few milliseconds of the IERS expression, and ΔT is only estimated before 1973 and held at its last value after the predictions. The UTC samples start in 1973 for that reason.
 
 ## Illumination
 

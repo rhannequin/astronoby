@@ -65,7 +65,7 @@ time. By convention, the hour angle is usually displayed in hours.
 longitude = Astronoby::Angle.from_degrees(2)
 
 equatorial.compute_hour_angle(longitude: longitude, time: time).str(:hms)
-# => "23h 27m 54.192s"
+# => "23h 27m 54.1892s"
 ```
 
 ## Ecliptic
@@ -91,8 +91,8 @@ They have two main angular attributes:
 
 ### Latitude
 
-The ecliptic latitude measures the angular distance of an object along the
-ecliptic from the primary direction.
+The ecliptic latitude measures the angular distance of an object from the
+ecliptic towards the north (positive) or south (negative) ecliptic pole.
 
 ```rb
 sky = Astronoby::Sky.load("tmp/inpop19a.bsp")
@@ -108,8 +108,8 @@ ecliptic.latitude.str(:dms)
 
 ### Longitude
 
-The ecliptic latitude measures the angular distance of an object from the
-ecliptic towards the north (positive) or south (negative) ecliptic pole.
+The ecliptic longitude measures the angular distance of an object along the
+ecliptic from the primary direction.
 
 ```rb
 ecliptic.longitude.str(:dms)
@@ -144,7 +144,7 @@ saturn = sky.saturn.at(instant)
 horizontal = saturn.observed_by(observer).horizontal
 
 horizontal.altitude.str(:dms)
-# => "+28° 46′ 38.3158″"
+# => "+28° 46′ 38.311″"
 ```
 
 ### Azimuth
@@ -154,7 +154,7 @@ eastward.
 
 ```rb
 horizontal.azimuth.str(:dms)
-# => "+171° 19′ 37.9819″"
+# => "+171° 19′ 37.9366″"
 ```
 
 ### Refraction
@@ -173,7 +173,7 @@ path at the zenith. It is 1 at the zenith, about 2 at 30° of altitude and about
 
 ```rb
 horizontal.airmass.value
-# => 2.067817889128023
+# => 2.0678179704788193
 ```
 
 It uses the formula that matches the altitude: Young (1994) for the true

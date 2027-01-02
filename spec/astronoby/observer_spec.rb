@@ -117,6 +117,64 @@ RSpec.describe Astronoby::Observer do
     end
   end
 
+  describe "#latitude" do
+    it "raises an error when given a number" do
+      expect {
+        described_class.new(latitude: 48.8, longitude: Astronoby::Angle.zero)
+      }.to raise_error(
+        Astronoby::IncompatibleArgumentsError,
+        "Expected latitude to be an Astronoby::Angle, got 48.8"
+      )
+    end
+
+    it "accepts the poles" do
+      observer = described_class.new(
+        latitude: Astronoby::Angle.from_degrees(-90),
+        longitude: Astronoby::Angle.zero
+      )
+
+      expect(observer.latitude.degrees).to eq(-90)
+    end
+
+    it "raises an error beyond the poles" do
+      expect {
+        described_class.new(
+          latitude: Astronoby::Angle.from_degrees(100),
+          longitude: Astronoby::Angle.zero
+        )
+      }.to raise_error(
+        Astronoby::IncompatibleArgumentsError,
+        "Expected latitude to be between -90° and 90°, got +100° 0′ 0.0″"
+      )
+    end
+  end
+
+  describe "#longitude" do
+    it "raises an error when given a number" do
+      expect {
+        described_class.new(latitude: Astronoby::Angle.zero, longitude: 2.3)
+      }.to raise_error(
+        Astronoby::IncompatibleArgumentsError,
+        "Expected longitude to be an Astronoby::Angle, got 2.3"
+      )
+    end
+  end
+
+  describe "#elevation" do
+    it "raises an error when given a number" do
+      expect {
+        described_class.new(
+          latitude: Astronoby::Angle.zero,
+          longitude: Astronoby::Angle.zero,
+          elevation: 100
+        )
+      }.to raise_error(
+        Astronoby::IncompatibleArgumentsError,
+        "Expected elevation to be an Astronoby::Distance, got 100"
+      )
+    end
+  end
+
   describe "#pressure" do
     it "returns the pressure at the observer's elevation" do
       observer = described_class.new(

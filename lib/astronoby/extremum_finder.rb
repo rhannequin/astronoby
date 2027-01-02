@@ -38,11 +38,13 @@ module Astronoby
 
     # @api private
     def extrema_by_rate(start_jd, end_jd, type:, rate_at:)
-      candidates = find_candidates(start_jd, end_jd, type)
+      samples = collect_samples(start_jd, end_jd)
+      candidates = find_local_extrema(samples, type) +
+        find_edge_extrema(samples, type, rate_at)
       refined = candidates.map do |candidate|
         refine_by_rate(candidate, type, rate_at)
       end
-      refined = remove_duplicates(refined.compact)
+      refined = remove_duplicates(refined.compact.sort_by { _1[:jd] })
       filter_boundary_artifacts(refined, start_jd, end_jd)
     end
 
@@ -82,6 +84,24 @@ module Astronoby
         }
       end
 
+      candidates
+    end
+
+    def find_edge_extrema(samples, type, rate_at)
+      return [] if samples.length < 2
+
+      sign = (type == :maximum) ? 1 : -1
+      candidates = []
+      first, second = samples.first(2)
+      if (first[:value] <=> second[:value]) == sign &&
+          (rate_at.call(first[:jd] + RATE_STEP_IN_DAYS) <=> 0) == sign
+        candidates << {start_jd: first[:jd], end_jd: second[:jd]}
+      end
+      before_last, last = samples.last(2)
+      if (last[:value] <=> before_last[:value]) == sign &&
+          (rate_at.call(last[:jd] - RATE_STEP_IN_DAYS) <=> 0) == -sign
+        candidates << {start_jd: before_last[:jd], end_jd: last[:jd]}
+      end
       candidates
     end
 

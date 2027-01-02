@@ -76,6 +76,39 @@ RSpec.describe Astronoby::DeepSkyObjectPosition do
       # Stellarium: +285° 19′ 11.6″
     end
 
+    it "takes a missing radial velocity as zero" do
+      instant = Astronoby::Instant.from_time(Time.utc(2025, 10, 1))
+      equatorial_coordinates = Astronoby::Coordinates::Equatorial.new(
+        right_ascension: Astronoby::Angle.from_hms(18, 36, 56.33635),
+        declination: Astronoby::Angle.from_dms(38, 47, 1.2802),
+        epoch: Astronoby::JulianDate::J2000
+      )
+      proper_motion = {
+        proper_motion_ra: Astronoby::AngularVelocity
+          .from_milliarcseconds_per_year(200.94),
+        proper_motion_dec: Astronoby::AngularVelocity
+          .from_milliarcseconds_per_year(286.23),
+        parallax: Astronoby::Angle.from_degree_arcseconds(130.23 / 1000.0)
+      }
+
+      without_radial_velocity = described_class.new(
+        instant: instant,
+        equatorial_coordinates: equatorial_coordinates,
+        **proper_motion
+      )
+      at_rest = described_class.new(
+        instant: instant,
+        equatorial_coordinates: equatorial_coordinates,
+        radial_velocity: Astronoby::Velocity.zero,
+        **proper_motion
+      )
+
+      expect(without_radial_velocity.astrometric.position)
+        .to eq(at_rest.astrometric.position)
+      expect(without_radial_velocity.astrometric.equatorial.declination)
+        .not_to eq(equatorial_coordinates.declination)
+    end
+
     it "computes the correct velocity" do
       time = Time.utc(2025, 10, 1)
       instant = Astronoby::Instant.from_time(time)
