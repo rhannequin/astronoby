@@ -89,9 +89,17 @@ rounded and cached.
 
 With the default precision of `9`, geometric positions within 86 microseconds
 share an entry. That includes the iterations of the light-time correction, so
-astrometric and later positions with the cache enabled can differ from those
-without it by up to about 1 m for Mercury, 0.003 mas. The figures
-of the [accuracy documentation](accuracy.md) are without the cache.
+astrometric positions with the cache enabled can differ from those without it
+by up to about 1 m for Mercury, 0.003 mas.
+
+With the default precision of `2`, instants within 14.4 minutes of each other
+can share the same nutation and precession, computed for the first one read.
+Apparent and topocentric positions of the others can then be off by up to about
+4 mas. This is more than the difference between the two nutation models
+described below: to benefit from `:iau2006a`, leave the cache disabled or set
+the `:nutation` and `:precession` precisions to `5`, which brings it under
+0.01 mas. The figures of the
+[accuracy documentation](accuracy.md) are without the cache.
 
 ## Cache size
 

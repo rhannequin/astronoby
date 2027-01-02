@@ -130,6 +130,25 @@ of the disk, use `crossings`, described on the [Altitude crossings page].
 
 Instants are not rounded: `instant.to_time.round` gives the time to the second.
 
+## Near the poles
+
+Risings and settings are searched between a transit and the lower culminations
+around it. Within about 2° of the poles, the Moon's altitude can change more
+from its motion around the Earth than from the Earth's rotation. It can then
+rise after its transit or set before it, and `passes`, `rise_transit_set`, `risings`
+and `settings` miss these events. The same can happen to the Sun and the
+planets, much closer to the poles.
+
+`crossings` finds all of them. For the Moon, give it the altitude of the
+standard horizon and the upper limb:
+
+```rb
+local_sky.crossings(
+  sky.moon.upper_limb,
+  Astronoby::Altitude.true(degrees: -34 / 60.0)
+)
+```
+
 [Local sky page]: local_sky.md
 [Observer page]: observer.md
 [Altitude crossings page]: altitude_crossings.md
