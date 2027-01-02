@@ -150,7 +150,7 @@ will be removed in 0.14.0 ([#350], [#384]):
   eclipses ([#372])
 * Move the IAU 2000B nutation constants to `Nutation::IAU2000B` ([#389])
 * Remove the unused `Util::Maths.quadratic_maximum` and
-  `Util::Maths.linear_interpolate`
+  `Util::Maths.linear_interpolate` ([#401])
 
 [#333]: https://github.com/rhannequin/astronoby/pull/333
 [#334]: https://github.com/rhannequin/astronoby/pull/334
@@ -191,6 +191,7 @@ will be removed in 0.14.0 ([#350], [#384]):
 [#389]: https://github.com/rhannequin/astronoby/pull/389
 [#390]: https://github.com/rhannequin/astronoby/pull/390
 [#391]: https://github.com/rhannequin/astronoby/pull/391
+[#401]: https://github.com/rhannequin/astronoby/pull/401
 
 ## 0.12.0 - 2026-11-24
 
