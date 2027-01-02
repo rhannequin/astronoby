@@ -2,20 +2,49 @@
 
 [![Tests](https://github.com/rhannequin/astronoby/workflows/Ruby/badge.svg)](https://github.com/rhannequin/astronoby/actions?query=workflow%3ARuby)
 
-Ruby library that provides a useful API for computing astronomical calculations.
+Ruby library for astronomy and astrometry. It computes where the Sun, the Moon,
+the planets and the stars are, as seen from the centre of the Earth or from an
+observer on its surface, and when the events they produce happen.
 
-Some algorithms are based on the following astrometry books:
-* _Astronomical Algorithms_ by Jean Meeus
-* _Celestial Calculations_ by J. L. Lawrence
-* _Practical Astronomy with your Calculator or Spreadsheet_ by Peter
-  Duffet-Smith and Jonathan Zwart
+Positions are read from [IMCCE] or [NASA/JPL] ephemerides and reduced with the
+current [IAU] and [IERS] models. Given the same ephemeris, they agree with the
+Paris Observatory within 10 milliarcseconds. Events agree within about two
+seconds, except the perihelia and aphelia of Jupiter and the planets beyond
+it, which are up to 23 seconds apart, see [Precision](#precision).
 
-Solar System bodies' positions are computed based on ephemerides from the
-[IMCCE] or [NASA/JPL]. The library also supports Earth-orbiting satellite
-tracking through the [TEME] reference frame, suitable for use with SGP4/SDP4
-orbit propagators.
+## Features
+
+- Positions of the Sun, the Moon and the planets at every step of the
+  reduction: geometric, astrometric, mean of date, apparent and topocentric,
+  in equatorial, ecliptic and horizontal coordinates
+- Stars and deep-sky objects, with proper motion, parallax and radial velocity
+- Rise, transit and set times, twilights, culminations and crossings of any
+  altitude, with or without refraction
+- Equinoxes and solstices, Moon phases, lunar eclipses, conjunctions,
+  oppositions, greatest elongations, perigees and apogees, perihelia and
+  aphelia
+- Phase angle, illuminated fraction, magnitude, angular diameter and
+  constellation of a body, and the libration of the Moon
+- Time scales (UTC, TAI, TT, TDB) and mean and apparent sidereal time
+- The [TEME] reference frame, to track Earth-orbiting satellites with an
+  SGP4/SDP4 orbit propagator
+
+## Models
+
+- IAU 2006 precession, with the IAU 2000B nutation or the full IAU 2006/2000A
+  one
+- Earth rotation from the IERS Conventions (2010), with UT1 and polar motion
+  measured by the IERS
+- Light time, relativistic light deflection by the Sun and aberration
+- Atmospheric refraction from Bennett's formula
+
+Some algorithms come from _Astronomical Algorithms_ by Jean Meeus,
+_Celestial Calculations_ by J. L. Lawrence and _Practical Astronomy with your
+Calculator or Spreadsheet_ by Peter Duffett-Smith and Jonathan Zwart.
 
 ## Content
+- [Features](#features)
+- [Models](#models)
 - [Installation](#installation)
 - [Usage Documentation](#usage-documentation)
 - [Precision](#precision)
@@ -80,9 +109,9 @@ described in the [UPGRADING] document.
 Given the same ephemeris, positions of the Sun, the Moon and the planets agree
 with [Opale], the ephemeris service of the Paris Observatory (LTE, formerly
 IMCCE), to a few milliarcseconds at every step of the reduction: within
-0.02 mas and 2 cm for geometric and astrometric positions, 7 mas for apparent
-positions between 1900 and 2100, and 3 mas for horizontal coordinates of the
-Sun and the planets between 1973 and 2026 (13 mas for the Moon). Seasons,
+0.02 mas and 2 cm for geometric and astrometric positions, 7.1 mas for apparent
+positions between 1900 and 2100, and 0.86 mas for horizontal coordinates of the
+Sun and the planets between 1973 and 2026 (9.3 mas for the Moon). Seasons,
 greatest elongations, oppositions, lunar perigees and apogees, and rise,
 transit, set and twilight times agree with Opale's phenomena to well under a
 second. Phase angles of the Moon and the planets agree within 0.02 mas, and
@@ -167,6 +196,8 @@ rooms and mailing lists is expected to follow the [code of conduct].
 [CHANGELOG]: https://github.com/rhannequin/astronoby/blob/main/CHANGELOG.md
 [UPGRADING]: https://github.com/rhannequin/astronoby/blob/main/UPGRADING.md
 [IMCCE]: https://www.imcce.fr
+[IAU]: https://www.iau.org
+[IERS]: https://www.iers.org
 [Opale]: https://opale.imcce.fr/
 [JPL Horizons]: https://ssd.jpl.nasa.gov/horizons.cgi
 [Stellarium]: https://stellarium.org

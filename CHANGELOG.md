@@ -175,6 +175,9 @@ will be removed in 0.14.0 ([#350], [#384]):
 * Use a lunar radius of 1737.9 km and a 64.15 km shadow atmosphere for lunar
   eclipses ([#372])
 * Move the IAU 2000B nutation constants to `Nutation::IAU2000B` ([#389])
+* Remove the unused `Util::Maths.quadratic_maximum` and
+  `Util::Maths.linear_interpolate` ([#401])
+* Remove the unused `MeanObliquity::OBLIQUITY_OF_REFERENCE` ([#401])
 * Raise for an event series range that ends before it starts, and for an
   event series read from before the ephemeris ([#402])
 * Raise for an `Observer` whose latitude, longitude or elevation is not a
@@ -221,6 +224,7 @@ will be removed in 0.14.0 ([#350], [#384]):
 [#389]: https://github.com/rhannequin/astronoby/pull/389
 [#390]: https://github.com/rhannequin/astronoby/pull/390
 [#391]: https://github.com/rhannequin/astronoby/pull/391
+[#401]: https://github.com/rhannequin/astronoby/pull/401
 [#402]: https://github.com/rhannequin/astronoby/pull/402
 
 ## 0.12.0 - 2026-11-24

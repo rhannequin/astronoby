@@ -281,6 +281,16 @@ south.
 `Nutation::IAU2000B::PLANETARY_DPSI` and `Nutation::IAU2000B::PLANETARY_DEPS`.
 The terms are Floats instead of Integers, still in 0.1 microarcseconds.
 
+### `Util::Maths.quadratic_maximum` and `Util::Maths.linear_interpolate` are removed
+
+The library no longer used them, and they have no replacement. If you call
+them, copy them from 0.12.0 into your own code.
+
+### `MeanObliquity::OBLIQUITY_OF_REFERENCE` is removed
+
+Use `MeanObliquity.obliquity_of_reference`, which returns the mean obliquity
+at J2000.0 as an `Angle`.
+
 ## Upgrading from 0.11.1 to 0.12.0
 
 ### Refraction has changed near the horizon

@@ -1,8 +1,5 @@
 # frozen_string_literal: true
 
-# TODO: This needs to be improved by receiving an instant instead of an Epoch
-# as these coefficients work with TT (Terrestrial Time).
-
 module Astronoby
   # Computes the mean obliquity of the ecliptic using the IAU 2006 P03 model.
   class MeanObliquity
@@ -11,7 +8,6 @@ module Astronoby
     #  https://syrte.obspm.fr/iau2006/aa03_412_P03.pdf
 
     EPOCH_OF_REFERENCE = JulianDate::DEFAULT_EPOCH
-    OBLIQUITY_OF_REFERENCE = 23.4392794
 
     # Computes the mean obliquity of the ecliptic at the given instant.
     #
