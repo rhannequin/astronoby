@@ -10,7 +10,7 @@ module Astronoby
         #  Edition: MIT Press
         #  Chapter: 4 - Orbits and Coordinate Systems
         def adjustement_for_arctangent(y, x, angle)
-          return angle if y.positive? && x.positive?
+          return angle if !y.negative? && x.positive?
 
           if y.negative? && x.positive?
             return Angle.from_degrees(

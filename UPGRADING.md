@@ -128,8 +128,8 @@ Astronoby::Deflection.new(
 # After
 Astronoby::Deflection.new(
   target_astrometric_position: position,
-  observer_position: Astronoby::Earth.geometric(ephem: ephem, instant: instant).position,
-  sun_position: Astronoby::Sun.geometric(ephem: ephem, instant: instant).position
+  observer_position: sky.earth.at(instant).geometric.position,
+  sun_position: sky.sun.at(instant).geometric.position
 )
 ```
 
@@ -248,6 +248,31 @@ seconds to the precision instead of truncating them, so the last digit can go
 up by one. A rounding to 60 carries into the minutes and the degrees or hours,
 and a value rounding up to a full turn prints as `+360° 0′ 0.0″` or
 `24h 0m 0.0s`.
+
+### Event series check their range
+
+`between` raises `Astronoby::IncompatibleArgumentsError` when the range ends
+before it starts, for every series. The series of `Sky` targets and
+`sky.seasons` used to return an empty array.
+
+`from` raises `Ephem::OutOfRangeError` when it starts before the first date
+the ephemeris covers, for every series. Some of them used to start at the
+first date covered.
+
+### `Observer` checks its latitude, longitude and elevation
+
+`Observer.new` raises `Astronoby::IncompatibleArgumentsError` when the
+latitude or the longitude is not an `Astronoby::Angle`, when the elevation is
+not an `Astronoby::Distance`, and when the latitude is beyond 90° north or
+south.
+
+### A negative hour applies to the whole angle
+
+`Angle.from_hms(-1, 30, 0)` is now -1.5 hours instead of -0.5, like
+`Angle.from_dms`. A negative minute or second does the same, so
+`Angle.from_hms(-1, -30, 0)` is still -1.5 hours. `Angle#str(:hms)` and
+`Hms#format` show the sign of a negative angle: `"-1h 30m 0.0s"` instead of
+`"1h 30m 0.0s"`.
 
 ### IAU 2000B nutation constants have moved
 

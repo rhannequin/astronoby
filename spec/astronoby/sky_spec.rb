@@ -19,6 +19,19 @@ RSpec.describe Astronoby::Sky do
       )
     end
 
+    it "closes the kernels already opened when another one fails to load" do
+      kernel = test_ephem
+      allow(kernel).to receive(:close)
+      allow(Astronoby::Ephem).to receive(:load).with("first.bsp")
+        .and_return(kernel)
+      allow(Astronoby::Ephem).to receive(:load).with("missing.bsp")
+        .and_raise(Errno::ENOENT)
+
+      expect { described_class.load("first.bsp", "missing.bsp") }
+        .to raise_error(Errno::ENOENT)
+      expect(kernel).to have_received(:close)
+    end
+
     it "loads the lunar orientation kernel" do
       instant = Astronoby::Instant.from_time(Time.utc(2025, 10, 1))
       sky = described_class.load(
@@ -188,6 +201,16 @@ RSpec.describe Astronoby::Sky do
       sky.close
 
       expect(kernel).to have_received(:close)
+    end
+
+    it "closes the orientation kernel" do
+      orientation = test_orientation
+      allow(orientation).to receive(:close)
+      sky = described_class.new(test_ephem, orientation: orientation)
+
+      sky.close
+
+      expect(orientation).to have_received(:close)
     end
 
     it "forgets this fiber's snapshot of the sky" do

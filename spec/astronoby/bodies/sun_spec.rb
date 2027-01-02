@@ -515,6 +515,27 @@ RSpec.describe Astronoby::Sun do
       expect(equation_of_time).to be_a Astronoby::Duration
     end
 
+    it "keeps growing steadily once the Sun has passed the March equinox" do
+      ephem = test_ephem_sun
+      before_equinox = described_class.new(
+        instant: Astronoby::Instant.from_time(Time.utc(2025, 3, 20, 6)),
+        ephem: ephem
+      )
+      after_equinox = described_class.new(
+        instant: Astronoby::Instant.from_time(Time.utc(2025, 3, 21)),
+        ephem: ephem
+      )
+      two_days_later = described_class.new(
+        instant: Astronoby::Instant.from_time(Time.utc(2025, 3, 22, 6)),
+        ephem: ephem
+      )
+
+      expect(after_equinox.equation_of_time.seconds).to be_between(
+        before_equinox.equation_of_time.seconds,
+        two_days_later.equation_of_time.seconds
+      )
+    end
+
     # Source:
     #  Title: Practical Astronomy with your Calculator or Spreadsheet
     #  Authors: Peter Duffett-Smith and Jonathan Zwart

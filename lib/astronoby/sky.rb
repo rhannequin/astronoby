@@ -38,10 +38,14 @@ module Astronoby
     # @param orientation [String, nil] binary PCK lunar orientation kernel
     # @return [Astronoby::Sky]
     def self.load(*paths, orientation: nil)
-      new(
-        *paths.map { |path| Ephem.load(path) },
-        orientation: orientation && Orientation.load(orientation)
-      )
+      kernels = []
+      paths.each { |path| kernels << Ephem.load(path) }
+      orientation &&= Orientation.load(orientation)
+      new(*kernels, orientation: orientation)
+    rescue
+      kernels.each(&:close)
+      orientation.close if orientation.is_a?(Orientation)
+      raise
     end
 
     # @param kernels [Array<::Ephem::SPK>] loaded SPK kernels; at a date
@@ -65,6 +69,26 @@ module Astronoby
     # @api private
     attr_reader :ephem
 
+    # @!method sun
+    #   @return [Astronoby::Sky::Target] the Sun
+    # @!method mercury
+    #   @return [Astronoby::Sky::Target] Mercury
+    # @!method venus
+    #   @return [Astronoby::Sky::Target] Venus
+    # @!method earth
+    #   @return [Astronoby::Sky::Target] Earth
+    # @!method moon
+    #   @return [Astronoby::Sky::Target] the Moon
+    # @!method mars
+    #   @return [Astronoby::Sky::Target] Mars
+    # @!method jupiter
+    #   @return [Astronoby::Sky::Target] Jupiter
+    # @!method saturn
+    #   @return [Astronoby::Sky::Target] Saturn
+    # @!method uranus
+    #   @return [Astronoby::Sky::Target] Uranus
+    # @!method neptune
+    #   @return [Astronoby::Sky::Target] Neptune
     BODIES.each_key do |name|
       define_method(name) { @targets.fetch(name) }
     end
@@ -116,7 +140,7 @@ module Astronoby
       snapshot
     end
 
-    # Closes the kernels and forgets this fiber's snapshot of the sky. A
+    # Closes the kernels, the orientation kernel included, and forgets this fiber's snapshot of the sky. A
     # snapshot kept by another fiber holds the sky until that fiber asks a sky
     # for another one.
     #
@@ -125,6 +149,7 @@ module Astronoby
       sky, _snapshot = Thread.current[:astronoby_sky_snapshot]
       Thread.current[:astronoby_sky_snapshot] = nil if sky.equal?(self)
       @ephem.close
+      @orientation&.close
     end
 
     def inspect

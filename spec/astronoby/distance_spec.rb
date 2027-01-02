@@ -217,6 +217,12 @@ RSpec.describe Astronoby::Distance do
   end
 
   describe "hash equality" do
+    it "finds a distance built from an integer with one built from a float" do
+      map = {described_class.from_meters(1000) => :distance}
+
+      expect(map[described_class.from_meters(1000.0)]).to eq :distance
+    end
+
     it "returns the same hash for equal distances" do
       distance1 = described_class.from_meters(1)
       distance2 = described_class.from_meters(1)

@@ -8,7 +8,7 @@
 sky = Astronoby::Sky.load("tmp/de440s.bsp")
 ```
 
-A sky can read several SPK kernels as one. Each date is read from the first kernel that covers it, so a short excerpt given first is completed by a longer kernel given after it.
+A sky can read several SPK kernels as one. Each date is read from the first kernel that covers it, so a short excerpt given first is completed by a longer kernel given after it. Positions are available wherever a kernel covers the body. Event series are searched over the dates at which the kernels cover every body they hold, so a body missing from the longer kernel limits them to the shorter one.
 
 ```rb
 sky = Astronoby::Sky.load("tmp/de440s.bsp", "tmp/extra.bsp")

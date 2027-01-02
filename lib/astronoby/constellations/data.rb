@@ -27,7 +27,7 @@ module Astronoby
 
       def self.constellation_names
         @constellation_names ||=
-          read_file("constellation_names.dat").map(&:split)
+          read_file("constellation_names.dat").map { _1.split(" ", 2) }
       end
 
       def self.read_file(filename)

@@ -22,7 +22,8 @@ Once caching is enabled, it will be used for the following parts of the library
 with default precision values:
 
 - [Geometric positions]
-- [Topocentric positions] when computing rising/transit/setting times
+- [Topocentric positions] when computing rising/transit/setting times with the
+  deprecated `RiseTransitSetCalculator`
 - [Moon phases]
 - Nutation
 - Precession
@@ -51,8 +52,8 @@ precision.
 It is possible to change the precision value for the following:
 
 - Geometric position, default: `9`
-- Topocentric position when computing rising/transit/setting times
-  (`:rise_transit_set`), default: `9`
+- Topocentric position when computing rising/transit/setting times with the
+  deprecated `RiseTransitSetCalculator` (`:rise_transit_set`), default: `9`
 - Nutation, default: `2`
 - Precession, default: `2`
 

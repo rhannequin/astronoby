@@ -62,6 +62,15 @@ RSpec.describe Astronoby::GreenwichSiderealTime do
         # Skyfield: 8h 36m 45.9086s
       end
 
+      it "gives the same GMST and date for a time in another time zone" do
+        utc = Time.utc(2025, 3, 1, 1, 0, 0)
+
+        gmst = described_class.from_utc(utc.getlocal("-10:00"))
+
+        expect(gmst.time).to eq(described_class.from_utc(utc).time)
+        expect(gmst.date).to eq(Date.new(2025, 3, 1))
+      end
+
       context "when the date is outside the IERS EOP data range" do
         it "falls back to the polynomial formula" do
           utc = Time.utc(1962, 7, 24, 0, 0, 0)
@@ -70,6 +79,34 @@ RSpec.describe Astronoby::GreenwichSiderealTime do
 
           expect(gmst.time.to_i).to eq(20)
           expect(gmst.type).to eq(:mean)
+        end
+
+        it "gives the same GMST for a time in another time zone" do
+          utc = Time.utc(2035, 3, 1, 1, 0, 0)
+
+          gmst = described_class.from_utc(utc.getlocal("+10:00"))
+
+          expect(gmst.time).to eq(described_class.from_utc(utc).time)
+        end
+
+        it "stays under 24 hours" do
+          utc = Time.utc(2035, 9, 21, 23, 59, 30)
+
+          gmst = described_class.from_utc(utc)
+
+          expect(gmst.time).to be_between(0, 0.1)
+        end
+
+        it "does not step at the end of the IERS EOP data" do
+          modified_julian_date_epoch = Time.utc(1858, 11, 17)
+          last_entry = modified_julian_date_epoch +
+            IERS::Data.eop_entries.last.mjd * 86400
+
+          last_covered = described_class.from_utc(last_entry).time
+          first_uncovered = described_class.from_utc(last_entry + 1).time
+
+          sidereal_seconds = ((first_uncovered - last_covered) % 24) * 3600
+          expect(sidereal_seconds).to be_within(0.01).of(1.0027)
         end
       end
     end

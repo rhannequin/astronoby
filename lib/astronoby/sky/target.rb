@@ -22,10 +22,13 @@ module Astronoby
         @body = body
       end
 
-      # @param instant [Astronoby::Instant] the time instant
+      # @param instant [Astronoby::Instant, Time] the time instant
       # @return [Astronoby::SolarSystemBody, Astronoby::DeepSkyObjectPosition]
       #   the body at the instant
+      # @raise [Astronoby::UnsupportedFormatError] if instant is neither an
+      #   Instant nor a Time
       def at(instant)
+        instant = Instant.from(instant)
         if @body.is_a?(DeepSkyObject)
           @body.position_at(instant, ephem: @sky.ephem)
         else

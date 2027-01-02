@@ -35,6 +35,9 @@ vega_with_proper_motion = Astronoby::DeepSkyObject.new(
 )
 ```
 
+The proper motion is applied when both of its components and the parallax are
+given. The radial velocity is optional and taken as zero when it is missing.
+
 From a `DeepSkyObject` instance, it is possible to get the position of the
 body at a given instant. Taken from a sky (`sky[object]`), the position is more
 precise: Earth and the Sun are read from the sky's ephemeris, so that

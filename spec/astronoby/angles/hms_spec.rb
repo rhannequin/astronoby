@@ -36,6 +36,12 @@ RSpec.describe Astronoby::Hms do
       expect(hms.format(precision: 0)).to eq("11h 0m 0s")
     end
 
+    it "shows the sign of a negative angle" do
+      hms = described_class.new(1, 30, 0.0, sign: "-")
+
+      expect(hms.format).to eq("-1h 30m 0.0s")
+    end
+
     it "does not wrap a rounding to a full circle" do
       hms = described_class.new(23, 59, 59.99996)
 

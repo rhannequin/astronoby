@@ -16,7 +16,7 @@ local_sky = sky.over(observer)
 Each method of the local sky returns an `Astronoby::Events::Series`, which searches nothing until it is read with one of these:
 
 - `on(date, utc_offset: 0)` returns the events of a civil day, from midnight to the next midnight in the given offset.
-- `between(start, finish, utc_offset: 0)` returns the events between two instants (or `Time` objects), both ends included. A `Date` stands for its whole civil day: a start date for its midnight, an end date up to the next midnight.
+- `between(start, finish, utc_offset: 0)` returns the events between two instants (or `Time` objects), both ends included. It raises `Astronoby::IncompatibleArgumentsError` when the range ends before it starts. A `Date` stands for its whole civil day: a start date for its midnight, an end date up to the next midnight.
 - `from(start, utc_offset: 0)` returns a lazy enumerator that searches one day at a time, as events are asked for, from an instant, a `Time`, or the midnight of a `Date`. Started at the instant of an event, it gives that event first.
 
 ```rb
@@ -57,7 +57,7 @@ pass.setting.to_time.round
 # => 2025-10-02 04:50:04 UTC
 ```
 
-`rising` is `nil` when the target does not rise between the previous transit and this one, and `setting` when it does not set before the next transit: for a circumpolar star, or on the first day of the midnight sun. A target that dips below the horizon for a few minutes, such as the Moon near the polar circles, ends one pass with that setting and starts the next one with that rising.
+`rising` is `nil` when the target does not rise between the previous transit and this one, and `setting` when it does not set before the next transit: for a circumpolar star, or on the first day of the midnight sun. Both are `nil` for a target that stays below the horizon, and either can be `nil` next to the start or the end of the ephemeris, where the search stops. A target that dips below the horizon for a few minutes, such as the Moon near the polar circles, ends one pass with that setting and starts the next one with that rising.
 
 Risings and settings follow each body's standard horizon, as on the [Rise, transit and setting times page]: the upper limb of the Sun and the Moon, refraction included.
 

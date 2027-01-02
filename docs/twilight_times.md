@@ -7,7 +7,8 @@ during full night.
 We usually define 4 moments when talking about twilight:
 
 - sunrise/sunset: right when the Sun goes above the horizon or right after it
-  goes below the horizon. The Sun's horizon angle is 0°.
+  goes below the horizon. The Sun's upper limb is on the horizon, with its
+  centre 50′ below it once refraction is taken into account.
 - civil twilight: when the horizon angle is between 0° and -6°. Usually, during
   this time, artificial light is not needed yet.
 - nautical twilight: when the horizon angle is between -6° and -12°. When the

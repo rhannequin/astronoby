@@ -98,11 +98,7 @@ module Astronoby
       w = matrix_b * s
 
       Coordinates::Equatorial.new(
-        right_ascension: Util::Trigonometry.adjustement_for_arctangent(
-          Angle.from_radians(w[1]),
-          Angle.from_radians(w[0]),
-          Angle.atan(w[1] / w[0])
-        ),
+        right_ascension: Angle.atan2(w[1], w[0]),
         declination: Angle.asin(w[2]),
         epoch: epoch
       )

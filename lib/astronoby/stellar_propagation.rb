@@ -83,11 +83,7 @@ module Astronoby
     #   coordinates
     def equatorial_coordinates
       @equatorial_coordinates ||= begin
-        right_ascension = Util::Trigonometry.adjustement_for_arctangent(
-          position.y.m,
-          position.x.m,
-          Angle.atan(position.y.m / position.x.m)
-        )
+        right_ascension = Angle.atan2(position.y.m, position.x.m)
         declination = Angle.asin(position.z.m / position.magnitude.m)
 
         Coordinates::Equatorial.new(
