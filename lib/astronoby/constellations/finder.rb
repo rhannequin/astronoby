@@ -17,9 +17,10 @@ module Astronoby
           .bsearch_index { _1 >= ra_hours }
         dec_index = Data
           .sorted_declinations
-          .bsearch_index { _1 > dec_degrees }
+          .bsearch_index { _1 > dec_degrees } ||
+          Data.sorted_declinations.size - 1
 
-        return if ra_index.nil? || dec_index.nil?
+        return if ra_index.nil?
 
         abbreviation_index = Data.radec_to_index.dig(ra_index, dec_index)
 

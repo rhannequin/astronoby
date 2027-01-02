@@ -42,7 +42,11 @@ module Astronoby
     # @return [Astronoby::Orientation]
     # @raise [Astronoby::OrientationError] if the kernel has no orientation data
     def self.load(target)
-      new(::Ephem::PCK.open(target))
+      pck = ::Ephem::PCK.open(target)
+      new(pck)
+    rescue OrientationError
+      pck.close
+      raise
     end
 
     # @param pck [::Ephem::PCK] an opened binary PCK

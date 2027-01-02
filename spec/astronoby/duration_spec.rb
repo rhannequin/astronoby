@@ -235,6 +235,12 @@ RSpec.describe Astronoby::Duration do
   end
 
   describe "hash equality" do
+    it "finds a duration built from an integer with one built from a float" do
+      map = {described_class.from_seconds(60) => :duration}
+
+      expect(map[described_class.from_seconds(60.0)]).to eq :duration
+    end
+
     it "returns the same hash for equal durations" do
       duration1 = described_class.from_seconds(1)
       duration2 = described_class.from_seconds(1)

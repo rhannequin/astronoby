@@ -23,8 +23,10 @@ module Astronoby
     #   right ascension
     # @param proper_motion_dec [Astronoby::AngularVelocity, nil] Proper motion
     #   in declination
-    # @param parallax [Astronoby::Angle, nil] Parallax angle
-    # @param radial_velocity [Astronoby::Velocity, nil] Radial velocity
+    # @param parallax [Astronoby::Angle, nil] Parallax angle, without which
+    #   the proper motion is not applied
+    # @param radial_velocity [Astronoby::Velocity, nil] Radial velocity, zero
+    #   when not given
     # @param deep_sky_object [Astronoby::DeepSkyObject, nil] the body definition
     def initialize(
       instant:,
@@ -131,7 +133,7 @@ module Astronoby
     end
 
     def use_stellar_propagation?
-      @proper_motion_ra && @proper_motion_dec && @parallax && @radial_velocity
+      @proper_motion_ra && @proper_motion_dec && @parallax
     end
 
     def stellar_propagation
@@ -140,7 +142,7 @@ module Astronoby
         proper_motion_ra: @proper_motion_ra,
         proper_motion_dec: @proper_motion_dec,
         parallax: @parallax,
-        radial_velocity: @radial_velocity,
+        radial_velocity: @radial_velocity || Velocity.zero,
         instant: @instant,
         earth_geometric: @earth_geometric
       )

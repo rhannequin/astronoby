@@ -19,6 +19,24 @@ RSpec.describe Astronoby::Sky::Target do
       )
     end
 
+    it "takes a Time as well as an instant" do
+      time = Time.utc(2025, 10, 1)
+      sky = Astronoby::Sky.new(test_ephem)
+
+      mars = sky.mars.at(time)
+
+      expect(mars.instant).to eq(Astronoby::Instant.from_time(time))
+    end
+
+    it "raises for anything but an instant or a Time" do
+      sky = Astronoby::Sky.new(test_ephem)
+
+      expect { sky.mars.at(Date.new(2025, 10, 1)) }.to raise_error(
+        Astronoby::UnsupportedFormatError,
+        /Expected an Astronoby::Instant or a Time/
+      )
+    end
+
     it "gives the Moon the sky's orientation kernel" do
       instant = Astronoby::Instant.from_time(Time.utc(2025, 10, 1))
       orientation = test_orientation
@@ -112,7 +130,7 @@ RSpec.describe Astronoby::Sky::Target do
       sky = Astronoby::Sky.new(test_ephem)
 
       conjunction = sky.mercury.conjunctions
-        .from(Astronoby::Instant.from_time(Time.utc(2025, 1, 1)))
+        .from(Astronoby::Instant.from_time(Time.utc(2025, 1, 2)))
         .first
 
       expect(conjunction).to be_superior
@@ -147,7 +165,7 @@ RSpec.describe Astronoby::Sky::Target do
       sky = Astronoby::Sky.new(test_ephem)
 
       elongation = sky.venus.greatest_elongations
-        .from(Astronoby::Instant.from_time(Time.utc(2025, 1, 1)))
+        .from(Astronoby::Instant.from_time(Time.utc(2025, 1, 2)))
         .first
 
       expect(elongation).to be_eastern
@@ -223,7 +241,7 @@ RSpec.describe Astronoby::Sky::Target do
       within_month = sky.moon.perigees
         .between(Time.utc(2025, 1, 1), Time.utc(2025, 2, 1))
       searched_from = sky.moon.perigees
-        .from(Astronoby::Instant.from_time(Time.utc(2025, 1, 1)))
+        .from(Astronoby::Instant.from_time(Time.utc(2025, 1, 2)))
         .first
 
       expect(searched_from.instant).to eq(within_month.first.instant)
@@ -360,6 +378,30 @@ RSpec.describe Astronoby::Sky::Target do
       #           2049-11-01T03:25:50.7Z
       # Skyfield, zero of the geometric radial velocity:
       #           2042-09-03T12:24:47.00Z, 2050-06-29T15:35:48.13Z
+    end
+
+    it "find a perihelion next to the end of the ephemeris" do
+      sky = Astronoby::Sky.new(test_ephem_inpop)
+
+      perihelia = sky.earth.perihelia
+        .between(Time.utc(2025, 12, 1), Time.utc(2026, 1, 4))
+
+      expect(perihelia.map { _1.instant.to_time.round }).to eq([
+        Time.utc(2026, 1, 3, 17, 15, 38)
+      ])
+      # IMCCE: 2026-01-03T17:15:38.1Z
+    end
+
+    it "do not depend on the range searched next to the start of the ephemeris" do
+      sky = Astronoby::Sky.new(test_ephem_inpop_2000_2050)
+
+      within_month = sky.earth.perihelia
+        .between(Time.utc(2000, 1, 3), Time.utc(2000, 2, 1))
+      within_two_years = sky.earth.perihelia
+        .between(Time.utc(2000, 1, 3), Time.utc(2002, 1, 1))
+
+      expect(within_month.size).to eq(1)
+      expect(within_two_years.first.instant).to eq(within_month.first.instant)
     end
 
     it "do not depend on the range searched" do

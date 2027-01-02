@@ -50,19 +50,8 @@ module Astronoby
       def self.from_position_vector(position, epoch: JulianDate::DEFAULT_EPOCH)
         return zero(epoch: epoch) if position.zero?
 
-        term1 = position.z.m
-        term2 = position.magnitude.m
-        declination = Angle.asin(term1 / term2)
-
-        term1 = position.y.m
-        term2 = position.x.m
-        angle = Angle.atan(term1 / term2)
-        right_ascension =
-          Astronoby::Util::Trigonometry.adjustement_for_arctangent(
-            term1,
-            term2,
-            angle
-          )
+        declination = Angle.asin(position.z.m / position.magnitude.m)
+        right_ascension = Angle.atan2(position.y.m, position.x.m)
 
         new(
           declination: declination,
@@ -95,17 +84,12 @@ module Astronoby
         ha = @hour_angle || compute_hour_angle(time: time, longitude: longitude)
         t0 = @declination.sin * latitude.sin +
           @declination.cos * latitude.cos * ha.cos
-        altitude = Angle.asin(t0)
-
-        t1 = @declination.sin - latitude.sin * altitude.sin
-        t2 = t1 / (latitude.cos * altitude.cos)
-        t2 = t2.clamp(-1, 1)
-        azimuth = Angle.acos(t2)
-
-        if ha.sin.positive?
-          azimuth =
-            Angle.from_degrees(Constants::DEGREES_PER_CIRCLE - azimuth.degrees)
-        end
+        altitude = Angle.asin(t0.clamp(-1, 1))
+        azimuth = Angle.atan2(
+          -@declination.cos * ha.sin,
+          @declination.sin * latitude.cos -
+            @declination.cos * latitude.sin * ha.cos
+        )
 
         Horizontal.new(
           azimuth: azimuth,
@@ -129,17 +113,16 @@ module Astronoby
       #   (true-of-date apparent and topocentric places).
       # @return [Astronoby::Coordinates::Ecliptic] ecliptic coordinates
       def to_ecliptic(instant:, obliquity: MeanObliquity.at(instant))
-        y = Angle.from_radians(
-          @right_ascension.sin * obliquity.cos +
-          @declination.tan * obliquity.sin
+        longitude = Angle.atan2(
+          @right_ascension.sin * @declination.cos * obliquity.cos +
+            @declination.sin * obliquity.sin,
+          @right_ascension.cos * @declination.cos
         )
-        x = Angle.from_radians(@right_ascension.cos)
-        r = Angle.atan(y.radians / x.radians)
-        longitude = Util::Trigonometry.adjustement_for_arctangent(y, x, r)
-
         latitude = Angle.asin(
-          @declination.sin * obliquity.cos -
-          @declination.cos * obliquity.sin * @right_ascension.sin
+          (
+            @declination.sin * obliquity.cos -
+            @declination.cos * obliquity.sin * @right_ascension.sin
+          ).clamp(-1, 1)
         )
 
         Ecliptic.new(

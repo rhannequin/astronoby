@@ -24,6 +24,23 @@ RSpec.describe Astronoby::Coordinates::Equatorial do
       expect(coordinates.declination.str(:dms)).to eq("+35° 15′ 51.8029″")
     end
 
+    it "gives the direction of each equatorial axis" do
+      one = Astronoby::Distance.from_au(1)
+      zero = Astronoby::Distance.zero
+
+      toward_equinox = described_class
+        .from_position_vector(Astronoby::Vector[one, zero, zero])
+      toward_six_hours = described_class
+        .from_position_vector(Astronoby::Vector[zero, one, zero])
+      toward_eighteen_hours = described_class
+        .from_position_vector(Astronoby::Vector[zero, -one, zero])
+
+      expect(toward_equinox.right_ascension.hours).to eq(0)
+      expect(toward_six_hours.right_ascension.hours).to be_within(1e-12).of(6)
+      expect(toward_eighteen_hours.right_ascension.hours)
+        .to be_within(1e-12).of(18)
+    end
+
     context "when the distance is null" do
       it "returns a new instance with zero angles" do
         position = Astronoby::Vector[
@@ -207,7 +224,65 @@ RSpec.describe Astronoby::Coordinates::Equatorial do
     end
   end
 
+  describe "#to_horizontal" do
+    it "gives an azimuth of 180° plus the hour angle at the north pole" do
+      observer = Astronoby::Observer.new(
+        latitude: Astronoby::Angle.from_degrees(90),
+        longitude: Astronoby::Angle.zero
+      )
+
+      horizontal = described_class.new(
+        right_ascension: Astronoby::Angle.zero,
+        declination: Astronoby::Angle.from_degrees(20),
+        hour_angle: Astronoby::Angle.from_degrees(45)
+      ).to_horizontal(time: Time.utc(2025, 1, 1), observer: observer)
+
+      expect(horizontal.azimuth.degrees).to be_within(1e-9).of(225)
+      expect(horizontal.altitude.degrees).to be_within(1e-9).of(20)
+    end
+
+    it "gives an altitude of 90° at the zenith" do
+      observer = Astronoby::Observer.new(
+        latitude: Astronoby::Angle.from_degrees(-88.2),
+        longitude: Astronoby::Angle.zero
+      )
+
+      horizontal = described_class.new(
+        right_ascension: Astronoby::Angle.zero,
+        declination: Astronoby::Angle.from_degrees(-88.2),
+        hour_angle: Astronoby::Angle.zero
+      ).to_horizontal(time: Time.utc(2025, 1, 1), observer: observer)
+
+      expect(horizontal.altitude.degrees).to be_within(1e-6).of(90)
+    end
+  end
+
   describe "#to_ecliptic" do
+    it "puts the equinox at the origin of the ecliptic" do
+      instant = Astronoby::Instant
+        .from_terrestrial_time(Astronoby::JulianDate::J2000)
+
+      ecliptic = described_class.zero.to_ecliptic(instant: instant)
+
+      expect(ecliptic.longitude.degrees).to eq(0)
+      expect(ecliptic.latitude.degrees).to eq(0)
+    end
+
+    it "puts the celestial pole at a longitude of 90° and a latitude of 90° minus the obliquity" do
+      instant = Astronoby::Instant
+        .from_terrestrial_time(Astronoby::JulianDate::J2000)
+      obliquity = Astronoby::MeanObliquity.at(instant)
+
+      ecliptic = described_class.new(
+        right_ascension: Astronoby::Angle.from_hours(3),
+        declination: Astronoby::Angle.from_degrees(90)
+      ).to_ecliptic(instant: instant)
+
+      expect(ecliptic.longitude.degrees).to be_within(1e-9).of(90)
+      expect(ecliptic.latitude.degrees)
+        .to be_within(1e-9).of(90 - obliquity.degrees)
+    end
+
     # Source:
     #  Title: Celestial Calculations
     #  Author: J. L. Lawrence

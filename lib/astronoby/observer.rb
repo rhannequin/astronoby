@@ -4,6 +4,7 @@ module Astronoby
   class Observer
     DEFAULT_ELEVATION = Distance.zero
     DEFAULT_TEMPERATURE = Temperature.from_celsius(10)
+    MAXIMUM_LATITUDE_IN_DEGREES = 90
 
     # @return [Astronoby::Angle] geographic latitude
     attr_reader :latitude
@@ -35,8 +36,9 @@ module Astronoby
     # @param pressure [Astronoby::Pressure, nil] atmospheric pressure at the
     #   observer's location, derived from the elevation and the temperature by
     #   default
-    # @raise [Astronoby::IncompatibleArgumentsError] if the temperature or the
-    #   pressure is not a value object
+    # @raise [Astronoby::IncompatibleArgumentsError] if the latitude, the
+    #   longitude, the elevation, the temperature or the pressure is not a
+    #   value object, or if the latitude is beyond 90° north or south
     def initialize(
       latitude:,
       longitude:,
@@ -45,9 +47,9 @@ module Astronoby
       temperature: DEFAULT_TEMPERATURE,
       pressure: nil
     )
-      @latitude = latitude
-      @longitude = longitude
-      @elevation = elevation
+      @latitude = ensure_latitude!(latitude)
+      @longitude = ensure_value_object!(:longitude, longitude, Angle)
+      @elevation = ensure_value_object!(:elevation, elevation, Distance)
       @utc_offset = utc_offset
       @temperature = ensure_value_object!(:temperature, temperature, Temperature)
       @pressure = ensure_value_object!(
@@ -129,6 +131,15 @@ module Astronoby
 
       raise IncompatibleArgumentsError,
         "Expected #{name} to be an #{klass}, got #{value.inspect}"
+    end
+
+    def ensure_latitude!(latitude)
+      ensure_value_object!(:latitude, latitude, Angle)
+      return latitude if latitude.degrees.abs <= MAXIMUM_LATITUDE_IN_DEGREES
+
+      raise IncompatibleArgumentsError,
+        "Expected latitude to be between -90° and 90°, " \
+        "got #{latitude.str(:dms)}"
     end
 
     def polar_motion_matrix_for(instant)

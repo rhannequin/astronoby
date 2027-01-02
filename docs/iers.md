@@ -23,6 +23,9 @@ Before 1800, Delta T is not available and Astronoby returns 0. After the end of
 the bundled data, Astronoby uses the last known Delta T value, which remains a
 reasonable approximation for dates in the near future.
 
+Outside the dates the Earth orientation data covers, Greenwich Mean Sidereal
+Time is computed from a polynomial in UT1, with UT1 taken from Delta T.
+
 ## Updating data
 
 The bundled data can be refreshed to extend coverage into the future:

@@ -161,6 +161,42 @@ RSpec.describe Astronoby::Angle do
     end
   end
 
+  describe "::from_hms" do
+    it "applies a negative hour to the whole angle" do
+      angle = described_class.from_hms(-1, 30, 0)
+
+      expect(angle.hours).to be_within(1e-12).of(-1.5)
+    end
+
+    it "keeps the value of components that are all negative" do
+      angle = described_class.from_hms(-1, -30, 0)
+
+      expect(angle.hours).to be_within(1e-12).of(-1.5)
+    end
+
+    it "applies a negative minute to the whole angle" do
+      angle = described_class.from_hms(0, -30, 0)
+
+      expect(angle.hours).to be_within(1e-12).of(-0.5)
+    end
+  end
+
+  describe "::atan2" do
+    it "gives the direction of a point in each quadrant, from 0° to 360°" do
+      expect(described_class.atan2(1, 1).degrees).to be_within(1e-12).of(45)
+      expect(described_class.atan2(1, -1).degrees).to be_within(1e-12).of(135)
+      expect(described_class.atan2(-1, -1).degrees).to be_within(1e-12).of(225)
+      expect(described_class.atan2(-1, 1).degrees).to be_within(1e-12).of(315)
+    end
+
+    it "gives the direction of a point on each axis" do
+      expect(described_class.atan2(0, 1).degrees).to eq(0)
+      expect(described_class.atan2(1, 0).degrees).to eq(90)
+      expect(described_class.atan2(0, -1).degrees).to eq(180)
+      expect(described_class.atan2(-1, 0).degrees).to eq(270)
+    end
+  end
+
   describe "#radians" do
     it "returns the angle value in radian unit" do
       radians = described_class.new(Math::PI).radians
@@ -387,6 +423,12 @@ RSpec.describe Astronoby::Angle do
   end
 
   describe "hash equality" do
+    it "finds an angle built from an integer with one built from a float" do
+      map = {described_class.zero => :angle}
+
+      expect(map[described_class.from_degrees(0.0)]).to eq :angle
+    end
+
     it "makes an angle foundable as a Hash key" do
       angle1 = Astronoby::Angle.from_degrees(180)
       angle1_bis = Astronoby::Angle.from_degrees(180)
@@ -520,6 +562,12 @@ RSpec.describe Astronoby::Angle do
         angle = described_class.from_hms(12, 34, 59.6)
 
         expect(angle.str(:hms, precision: 0)).to eq "12h 35m 0s"
+      end
+
+      it "keeps the sign of a negative angle" do
+        angle = described_class.from_hours(-1.5)
+
+        expect(angle.str(:hms)).to eq "-1h 30m 0.0s"
       end
     end
 

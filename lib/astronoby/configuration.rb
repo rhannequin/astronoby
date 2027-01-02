@@ -44,8 +44,9 @@ module Astronoby
 
     # Configure cache precision for specific calculation types
     # @param type [Symbol] The calculation type
-    # @param precision [Numeric] Precision in rounding of terrestrial time
-    # @return [Numeric] the precision for the given type
+    # @param precision [Integer] Decimal places of a day the terrestrial time
+    #   is rounded to
+    # @return [Integer] the precision for the given type
     def cache_precision(type, precision = nil)
       if precision.nil?
         @cache_precisions[type] || DEFAULT_PRECISIONS[:geometric]
@@ -79,7 +80,7 @@ module Astronoby
     # Reset cache instance (useful for testing or configuration changes)
     # @return [void]
     def reset_cache!
-      cache.clear
+      Cache.instance.clear
     end
   end
 
@@ -107,10 +108,11 @@ module Astronoby
       configuration.cache
     end
 
-    # Reset configuration to defaults
+    # Reset configuration to defaults and empty the cache
     # @return [void]
     def reset_configuration!
       @configuration = Configuration.new
+      Cache.instance.clear
     end
   end
 end

@@ -386,6 +386,13 @@ RSpec.describe Astronoby::Instant do
   end
 
   describe "hash equality" do
+    it "finds an instant built from an integer with one built from a float" do
+      map = {described_class.from_terrestrial_time(2460796) => :instant}
+
+      expect(map[described_class.from_terrestrial_time(2460796.0)])
+        .to eq :instant
+    end
+
     it "makes an instant foundable as a Hash key" do
       instant1 = described_class.from_time(Time.utc(2025, 1, 1))
       instant1_bis = described_class.from_time(Time.utc(2025, 1, 1))

@@ -332,7 +332,7 @@ module Astronoby
     #
     # @return [Integer] hash value
     def hash
-      [@terrestrial_time, self.class].hash
+      [@terrestrial_time.to_f, self.class].hash
     end
 
     # Compare this instant with another
